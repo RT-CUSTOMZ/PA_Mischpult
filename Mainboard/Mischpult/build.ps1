@@ -68,7 +68,7 @@ $commonFlags = @(
 if ($Configuration -eq "Debug") {
     $configurationFlags = @("-DDEBUG", "-DF_CPU=32000000UL", "-O1", "-g2")
 } else {
-    $configurationFlags = @("-DNDEBUG", "-Os")
+    $configurationFlags = @("-DNDEBUG", "-DF_CPU=32000000UL", "-Os")
 }
 
 $sourceFiles = Get-ChildItem -LiteralPath $projectPath -Filter "*.c" -File | Sort-Object Name

@@ -24,6 +24,7 @@
 #include "display.h"
 #include "dsp.h"
 #include "dmx.h"
+#include "dmx_compose.h"
 #include <avr/io.h>
 #include <stdio.h>
 #include <util/delay.h>
@@ -263,15 +264,18 @@ _Bool draw_dmx_menu(void)
 		eDIP_AE(9,0);							//Touch Button Border
 		eDIP_AJ(5,185,24,210,0,"",0);			//Internal USB Button Graphic
 		eDIP_AJ(60,185,25,211,0,"",0);		//External DMX Button Graphic
-		eDIP_AJ(115,185,26,212,0,"",0);		//Sound 2 Light Button Graphic
 		eDIP_AJ(225,185,27,214,0,"",0);		//Work Light Button Graphic
 		eDIP_AR(0);								//End Button Group 2
-		eDIP_AJ(170,185,39,232,0,"",0);		//Analog Input Button Graphic
-		
+		eDIP_AJ(115,185,26,212,213,"",0);		//Output select (former Sound 2 Light): inverted = colors to Strobe output
+		eDIP_AJ(170,185,39,232,233,"",0);		//Link Button Graphic
+
 		eDIP_AP(pushed_dmx,1);					//Invert active DMX source
 
 		if(selected_linked){
 			 eDIP_AP(232,1);		//Invert linked function if selected
+		}
+		if(dmx_compose_get_target() == DMX_OUT_STROBE){
+			 eDIP_AP(212,1);		//Invert output select if colors go to the Strobe output
 		}
 			
 		eDIP_UI(5,20,28);						//Draw Brightness Bar Graphic

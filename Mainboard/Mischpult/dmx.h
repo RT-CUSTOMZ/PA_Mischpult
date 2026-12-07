@@ -15,59 +15,30 @@
 * Based on ATxMega256A3U µController
 *
 * Module: DMX.h
-* Declarations for DMX processing
+* Settings of the DMX page and DMX input selection
 *
 */
 
 #ifndef DMX_H_
 #define DMX_H_
 
-#include "Mathe.h"
+#include <stdint.h>
 
-#define dmxchannels 512
-
-//DMX address of the MacroFlasher 
-#define flash_red_ch 300
-#define flash_green_ch 301
-#define flash_blue_ch 302
-
-void start_dmx(unsigned char *dmxdata, unsigned int length);
-
+//Input selection buttons
 void dmx_internal(void);
-void dmx_select_internal_usb_mux(unsigned int source);
 void dmx_external(void);
-void dmx_worklight(void);
 
-void flash_white(void);
-void flash_white_linked(void);
-void flash_white_overall(void);
+//USB DMX interface on the setup page
+void dmx_select_internal_usb_mux(unsigned int source);
+enum{MADRIX,FTDI};
 
-void flash_puke(void);
-void flash_puke_linked(void);
-void flash_puke_overall(void);
-
-void flash_color(void);
-void flash_color_linked(void);
-void flash_color_overall(void);
-
-void solid_color(void);
-void solid_color_linked(void);
-void solid_color_overall(void);
-
+//Sliders on the DMX page
 void level_brightness(unsigned char slider);
 void level_red(unsigned char slider);
 void level_blue(unsigned char slider);
 void level_green(unsigned char slider);
 void frequency(unsigned char slider);
 
-void switchdmxinput(unsigned char source);
-
-//Enumeration for DMX signal routing via SP3T switches
-enum{PA_INTERNAL,PA_EXTERNAL,PA_USB,STRB_INTERNAL,STRB_EXTERNAL,STRB_USB};
-enum{MADRIX,FTDI};
-	
-extern unsigned char global_pa_source;
-extern unsigned char global_strb_source;
 extern unsigned char internal_dmx_source;
 
 extern unsigned char global_brightness;
@@ -81,8 +52,5 @@ extern _Bool toogle_green;
 extern _Bool toogle_blue;
 extern _Bool toogle_solid;
 extern _Bool toogle_worklight;
-extern _Bool toogle_s2l;
-
-extern unsigned char dmx_output[512];
 
 #endif /* DMX_H_ */

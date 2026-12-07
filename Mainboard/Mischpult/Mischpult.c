@@ -34,6 +34,7 @@
 #include "dmx.h"
 #include "dmx_tx.h"
 #include "dmx_rx.h"
+#include "dmx_compose.h"
 #include "adc.h"
 #include "UART.h"
 #include "Mathe.h"
@@ -160,7 +161,6 @@ _delay_ms(3000);													//Wait 3 seconds to give display time to boot up
 
 PORTA.OUTSET = PIN6_bm;												//Pin A6 to High = Enable Line-Out
 
-switchdmxinput(PA_INTERNAL);										//Switch DMX output to USB/Internal as Default
 
 draw_audio_menu();													//draw audio menu as default start-up page
 switchdspinput(3,3);												//select USB as default start-up audio source
@@ -175,14 +175,7 @@ while(1)															//now we can read buttons back
 		spectrum(1);												//Read and update display spectrum graphs
 
 	}
-	if (toogle_worklight)											//If work light has been selected
-	{
-		dmx_worklight();											//Constant DMX output to enable work lights
-	}
-	
-	
-	//Pass the received DMX frames on and add the display color settings
-	solid_color();
+	dmx_compose();													//Build the next DMX output frames when the transmitter is ready
 	if (!(PORTD.IN & (1<<6)))										//wait for SBUF signal from display to get low to indicate touch interaction
 	{
 		

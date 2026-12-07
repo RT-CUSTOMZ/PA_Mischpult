@@ -34,6 +34,7 @@
 #include "draw.h"
 #include "dsp.h"
 #include "dmx.h"
+#include "dmx_compose.h"
 
 
 //----------- Global-Variables ----------//
@@ -403,113 +404,117 @@ _Bool react_A(void)
 				draw_setup_menu();
 				break;
 				
+				/*
+				* DMX page buttons (graphics in draw_dmx_menu, DMX frames built in dmx_compose.c)
+				* 210 / 211      input USB / XLR (radio group with work light)
+				* 212 / 213      output select on / off: generated colors to Strobe / PA output
+				* 214            work light
+				* 215 / 216 / 217  Flash / Puke / Strobe pressed, 220 / 221 / 222 released
+				* 223 - 226      R / G / B / Solid on, 227 - 230 off
+				* 232 / 233      Link on / off
+				* 240 / 242      USB interface Madrix / FTDI (setup page)
+				*/
 				case 210:
 				dmx_internal();
-				//Since the release code for the work light button will never be executed we need to disable work light here
-				//Also need to disable Sound 2 Light function
+				//The work light has no release code, selecting an input ends it
 				toogle_worklight = 0;
-				toogle_s2l = 0;
 				pushed_dmx = 210;
 				break;
-				
+
 				case 211:
 				dmx_external();
-				//Since the release code for the work light button will never be executed we need to disable work light here
-				//Also need to disable Sound 2 Light function
+				//The work light has no release code, selecting an input ends it
 				toogle_worklight = 0;
-				toogle_s2l = 0;
 				pushed_dmx = 211;
 				break;
-				
-			
+
+				case 212:
+				dmx_compose_target(DMX_OUT_STROBE);
+				break;
+
+				case 213:
+				dmx_compose_target(DMX_OUT_PA);
+				break;
+
 				case 214:
-				//Enable work light DMX output
-				//Also need to disable Sound 2 Light function
 				toogle_worklight = 1;
-				toogle_s2l = 0;
-				//Mark button as active
 				pushed_dmx = 214;
 				break;
-				
+
 				case 215:
-				flash_white();
+				dmx_compose_effect(DMX_FX_FLASH);
 				break;
-				
+
 				case 216:
-				flash_puke();
+				dmx_compose_effect(DMX_FX_PUKE);
 				break;
-				
+
 				case 217:
-				flash_color();
+				dmx_compose_effect(DMX_FX_STROBE);
 				break;
-				
-				
+
+				case 220:
+				case 221:
+				case 222:
+				dmx_compose_effect(DMX_FX_NONE);
+				break;
+
 				case 223:
-				//Set flag for red color output in solid_color function
 				toogle_red = 1;
 				selected_red = 223;
 				break;
-								
+
 				case 224:
-				//Set flag for green color output in solid_color function
 				toogle_green = 1;
 				selected_green = 224;
 				break;
-								
+
 				case 225:
-				//Set flag for blue color output in solid_color function
 				toogle_blue = 1;
 				selected_blue = 225;
 				break;
-								
+
 				case 226:
-				//Set flag for solid color output in solid_color function
 				toogle_solid = 1;
 				selected_solid_color = 226;
 				break;
-				
+
 				case 227:
-				//Clear flag for solid color output in solid_color function
 				toogle_red = 0;
 				selected_red = 0;
 				break;
-								
+
 				case 228:
-				//Clear flag for solid color output in solid_color function
 				toogle_green = 0;
 				selected_green = 0;
 				break;
-												
+
 				case 229:
-				//Clear flag for solid color output in solid_color function
 				toogle_blue = 0;
 				selected_blue = 0;
 				break;
-																
+
 				case 230:
-				//Clear flag for solid color output in solid_color function
-				toogle_solid =0;
+				toogle_solid = 0;
 				selected_solid_color = 0;
 				break;
-				
+
 				case 232:
 				selected_linked = 1;
 				break;
-				
+
 				case 233:
 				selected_linked = 0;
 				break;
-				
-				//Set Mux for USB DMX Input to Madrix NEO 
+
 				case 240:
 				dmx_select_internal_usb_mux(MADRIX);
 				break;
-				
-				//Set Mux for USB DMX Input to FTDI Open DMX
+
 				case 242:
 				dmx_select_internal_usb_mux(FTDI);
 				break;
-				
+
 				default:
 				//At unknown button code do nothing
 				break;
