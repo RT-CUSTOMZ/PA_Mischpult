@@ -24,11 +24,13 @@
 
 void UsartC0_init(void){
 	
-	//configure USARTC0 for DMX output
+	//configure USARTC0 for DMX
 	// Pin from USARTC0 TxD C3 set to output
 	PORTC.DIRSET = PIN3_bm;
 	// Pin from USARTC0 TxD C3 to high
 	PORTC.OUTSET = PIN3_bm;
+	// Pin from USARTC0 RxD C2 set to input
+	PORTC.DIRCLR = PIN2_bm;
 	// Asynchronous Modus
 	USARTC0.CTRLC = (USARTC0.CTRLC & ~USART_CMODE_gm ) | USART_CMODE_ASYNCHRONOUS_gc;
 	// No parity
@@ -37,17 +39,23 @@ void UsartC0_init(void){
 	USARTC0.CTRLC = (USARTC0.CTRLC & ~USART_CHSIZE_gm ) | USART_CHSIZE_8BIT_gc;
 	// 2 stop bits
 	USARTC0.CTRLC = (USARTC0.CTRLC & ~USART_SBMODE_bm) | (0x01<<3);
-	// 100 kBaud
-	USARTC0.BAUDCTRLA = 19;
-	// 100 kBaud
-	USARTC0.BAUDCTRLB =(0 << USART_BSCALE0_bp)|(19 >> 8);
+	// 250 kBaud
+	USARTC0.BAUDCTRLA = 07;
+	// 250 kBaud
+	USARTC0.BAUDCTRLB =(0 << USART_BSCALE0_bp)|(07 >> 8);
+	// Set interrupt level of RX Int to low
+	USARTC0.CTRLA = (USARTC0.CTRLA & ~USART_RXCINTLVL_gm) | USART_RXCINTLVL_MED_gc;
 	// activate USARTC1
-	USARTC0.CTRLB = USART_TXEN_bm;
+	USARTC0.CTRLB = USART_TXEN_bm | USART_RXEN_bm;
 }
 
 void UsartC1_init(void){
 	
-	//configure USART C1 for DMX reception from external sources
+	//configure USARTC1 for DMX
+	// Pin from USARTC1 TxD C7 set to output
+	PORTC.DIRSET = PIN7_bm;
+	// Pin from USARTC1 TxD C7 to high
+	PORTC.OUTSET = PIN7_bm;
 	// Pin from USARTC1 RxD C6 set to input
 	PORTC.DIRCLR = PIN6_bm;
 	// Asynchronous Modus
@@ -65,6 +73,5 @@ void UsartC1_init(void){
 	// Set interrupt level of RX Int to low
 	USARTC1.CTRLA = (USARTC1.CTRLA & ~USART_RXCINTLVL_gm) | USART_RXCINTLVL_MED_gc;
 	// activate USARTC1
-	USARTC1.CTRLB = USART_RXEN_bm;
-	
+	USARTC1.CTRLB = USART_TXEN_bm | USART_RXEN_bm;
 }

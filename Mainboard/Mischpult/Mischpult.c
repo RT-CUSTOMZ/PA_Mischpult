@@ -84,18 +84,30 @@ void PLL_init(void)
 void Port_init(void)
 {
 		//Set Port Directions
-		PORTA.DIR &= ~PIN1_bm;									//Pin A0 as Input for ADC
+		PORTA.DIR |= PIN0_bm;									//Pin A0 as Output for the Madrix / FTDI USB MUX
+		PORTA.DIR &= ~PIN1_bm;									//Pin A1 as Input for ADC
 		PORTA.DIR |= PIN6_bm;									//Pin A6 as Output to enable Line-Out IC
+		PORTC.DIR &= ~PIN2_bm;									//Pin C2 as Input for DMX signal from FTDI
+		PORTC.DIR |= PIN3_bm;									//Pin C3 as Output for primary PA DMX output
+		PORTC.DIR |= PIN4_bm;									//Pin C4 as Output for audio mute signal
 		PORTC.DIR |= PIN5_bm;									//Pin C5 as Output to reset DSP
+		PORTC.DIR &= ~PIN6_bm;									//Pin C6 as Input for DMX signal from external DMX sources
+		PORTC.DIR |= PIN7_bm;									//Pin C7 as Output to secondary DMX output marked "Strobe"
 		PORTD.DIR |= PIN0_bm;									//Pin D0 as Output for audio switch
 		PORTD.DIR |= PIN1_bm;									//Pin D1 as Output for audio switch
 		PORTD.DIR |= PIN5_bm;									//PIN D5 as Output for Error Display Comm LED
 		PORTD.DIR &= ~PIN6_bm;									//Pin D6 as Input for Display SBUF Interrupt
 		PORTD.DIR |= PIN7_bm;									//Pin D7 as Output
-		PORTE.DIR |= PIN6_bm;									//Pin E6 as Output
-		PORTE.DIR |= PIN7_bm;									//Pin E7 as Output
+		PORTE.DIR |= PIN4_bm;									//Pin E4 as MUX control Output DMX_STROBE_CTRL1 
+		PORTE.DIR |= PIN5_bm;									//Pin E4 as MUX control Output DMX_STROBE_CTRL2 
+		PORTE.DIR |= PIN6_bm;									//Pin E6 as MUX control Output DMX_PAOUT_CTRL1 
+		PORTE.DIR |= PIN7_bm;									//Pin E7 as MUX control Output DMX_PAOUT_CTRL2 
+		
 		//Set Output Levels
+		PORTA.OUTSET |= PIN0_bm;								//Pin A0 to high to select Madrix as default internal DMX source
+		PORTC.OUTSET |= PIN3_bm;								//PIN C3 to high to set DMX_PAOUT to the default high bus state
 		PORTC.OUTCLR = PIN5_bm;									//Pin C5 to Low = Force Reset DSP
+		PORTC.OUTSET |= PIN7_bm;								//PIN C7 to high to set DMX_STROBE to the default high bus state
 		PORTD.OUTCLR = PIN7_bm;									//Pin D7 to Low = Force Reset Display
 		PORTE.OUTSET |= PIN6_bm;								//Port E to Output and High for routing Uart to SP3T Output
 }
@@ -114,99 +126,78 @@ void Timer_init(void){
 
 int main(void)
 {
-	Clock_init();												//Start-Up external crystal
-	PLL_init();													//Use PLL to generate 32 MHz tact from external crystal
-	Port_init();												//Configurations of GPIO
-	Timer_init();												//Set Timer for DSP data update interval
-	UsartC0_init();												//Configure USART C0 used for DMX transmission	
-	UsartC1_init();												//Configure USART C1 used for reception of external DMX signals					
-	ADCA_init();												//Configure ADC Input used for random number generation
-	
-	/* Initialize SL2 ring buffers for High, Mid and Low frequencies with 0 */
-	InitFloatAvg(&FilterS2LHighValues,0);
-	InitFloatAvg(&FilterS2LMidValues,0);
-	InitFloatAvg(&FilterS2LLowValues,0);
-	
-	/* Initialize TWI master. */
-	TWI_MasterInit(&twiLCD, &TWIE, TWI_MASTER_INTLVL_LO_gc, TWI_BAUDSETTING);
-	TWI_MasterInit(&twiDSP, &TWIC, TWI_MASTER_INTLVL_LO_gc, TWI_BAUDSETTING);
-	
-	/* Enable LO interrupt level. */
-	PMIC.CTRL |= PMIC_LOLVLEN_bm + PMIC_MEDLVLEN_bm;
-	sei();
+Clock_init();												//Start-Up external crystal
+PLL_init();													//Use PLL to generate 32 MHz tact from external crystal
+Port_init();												//Configurations of GPIO
+Timer_init();												//Set Timer for DSP data update interval
+UsartC0_init();												//Configure USART C0 used for DMX FTDI reception and DMX_PAOUT transmission
+UsartC1_init();												//Configure USART C1 used for external DMX source reception and DMX_STROBE transmission
 
 
-	_delay_ms(100);														//Wait a little bit longer
+/* Initialize TWI master. */
+TWI_MasterInit(&twiLCD, &TWIE, TWI_MASTER_INTLVL_LO_gc, TWI_BAUDSETTING);
+TWI_MasterInit(&twiDSP, &TWIC, TWI_MASTER_INTLVL_LO_gc, TWI_BAUDSETTING);
 
-	
-	PORTC.OUTSET = PIN5_bm;												//Pin C5 to High = Release DSP from reset
-	
-	_delay_ms(100);														//Wait again for voltage supply to stabilize
-	
-	PORTD.OUTSET = PIN7_bm;												//Pin D7 to High = Release display from reset
-	
-	_delay_ms(3000);													//Wait 3 seconds to give display time to boot up
-	
-	PORTA.OUTSET = PIN6_bm;												//Pin A6 to High = Enable Line-Out
-	
-	switchdmxinput(PA_INTERNAL);										//Switch DMX output to USB/Internal as Default
-																		
-	draw_audio_menu();													//draw audio menu as default start-up page
-	switchdspinput(3,3);												//select USB as default start-up audio source	
-		
+/* Enable LO interrupt level. */
+PMIC.CTRL |= PMIC_LOLVLEN_bm + PMIC_MEDLVLEN_bm;
+sei();
 
-	while(1)															//now we can read buttons back
+
+_delay_ms(100);														//Wait a little bit longer
+
+
+PORTC.OUTSET = PIN5_bm;												//Pin C5 to High = Release DSP from reset
+
+_delay_ms(100);														//Wait again for voltage supply to stabilize
+
+PORTD.OUTSET = PIN7_bm;												//Pin D7 to High = Release display from reset
+
+_delay_ms(3000);													//Wait 3 seconds to give display time to boot up
+
+PORTA.OUTSET = PIN6_bm;												//Pin A6 to High = Enable Line-Out
+
+switchdmxinput(PA_INTERNAL);										//Switch DMX output to USB/Internal as Default
+
+draw_audio_menu();													//draw audio menu as default start-up page
+switchdspinput(3,3);												//select USB as default start-up audio source
+
+
+while(1)															//now we can read buttons back
+{
+	if(selected_menu==1 && update_equilizer)						//Check if the audio menu is displayed
 	{
-		if(selected_menu==1 && update_equilizer)						//Check if the audio menu is displayed
-		{	
-			update_equilizer = 0;										//Clear update eq. bit until next timer event
-			vumeter(1);													//Read and update display VU Meter graphs
-			spectrum(1);												//Read and update display spectrum graphs
+		update_equilizer = 0;										//Clear update eq. bit until next timer event
+		vumeter(1);													//Read and update display VU Meter graphs
+		spectrum(1);												//Read and update display spectrum graphs
 
-		}
-		if (toogle_worklight)											//If work light has been selected				
-		{
-			dmx_worklight();											//Constant DMX output to enable work lights
-		}
+	}
+	if (toogle_worklight)											//If work light has been selected
+	{
+		dmx_worklight();											//Constant DMX output to enable work lights
+	}
+	
+	
+	//Else check if DMX shall be generated internally
+	if(global_pa_source == PA_INTERNAL || toogle_solid || toogle_red || toogle_blue || toogle_green)
+	{
+		solid_color();												//Generate DMX output according to display settings
 		
-		if(toogle_s2l==1 && update_spectrum)							//If s2l is activated execute all 100 ms, but
-		{
-			//only do the s2l when no other internal dmx function is activated
-			if (!toogle_solid && !toogle_red && !toogle_blue && !toogle_green)
-			{
-			update_spectrum = 0;										//Clear update spectrum bit until next timer event
-			spectrum(0);												//Sample a spectrum from the DSP but do not update display
-			AddToFloatAvg(&FilterS2LHighValues,twiDSP.readData[5]);		//Add right channels to band specific mean values
-			AddToFloatAvg(&FilterS2LHighValues,twiDSP.readData[12]);
-			AddToFloatAvg(&FilterS2LMidValues,twiDSP.readData[3]);
-			AddToFloatAvg(&FilterS2LMidValues,twiDSP.readData[10]);		//Add left channels to band specific mean values
-			AddToFloatAvg(&FilterS2LLowValues,twiDSP.readData[0]);
-			AddToFloatAvg(&FilterS2LLowValues,twiDSP.readData[7]);
-			s2l_output();												//Output sound 2 light via DMX
-			}
-		}
+	}
+	if (!(PORTD.IN & (1<<6)))										//wait for SBUF signal from display to get low to indicate touch interaction
+	{
 		
-		//Else check if DMX shall be generated internally
-		if(global_pa_source == PA_INTERNAL || toogle_solid || toogle_red || toogle_blue || toogle_green)		
+		if(checkbuf())												//check display transmission buffer
 		{
-			solid_color();												//Generate DMX output according to display settings
-			
-		}
-		if (!(PORTD.IN & (1<<6)))										//wait for SBUF signal from display to get low to indicate touch interaction
-		{
-			
-			if(checkbuf())												//check display transmission buffer
+			if(answerdecode())
 			{
-				if(answerdecode())
-				{
-					CheckComm(1);										//Display answers right
-				}
-				else
-				CheckComm(0);											//Display not answering
-				
+				CheckComm(1);										//Display answers right
 			}
+			else
+			CheckComm(0);											//Display not answering
+			
 		}
 	}
+}
 }
 
 /*
@@ -260,6 +251,47 @@ ISR(DMA_CH1_vect)
 	DMA_complete = 1;
 }
 
+
+//Interrupt Vector for DMX reception from external DMX source
+ISR (USARTC0_RXC_vect){
+	static unsigned int dmx_channel_rx_count = 0;		//Let's count the DMX channels
+	static unsigned char dmx_valid = 0;					//And check if DMX is valid
+	unsigned char tmp = 0;								//Tmp is never wrong
+
+	tmp =  USARTC0.DATA;								//Store currently received byte into tmp variable
+
+	if(DMX_data_valid) return;							//If no function uses the collected data quit isr
+
+	if(USARTC0.STATUS & USART_FERR_bm)					//Check for framing error as start of DMX transmission
+	{
+		//DMX_data_valid = 0;
+		dmx_channel_rx_count = 0;						//Start to count at first channel
+		if(tmp == 0)									//Check if first value was a 0 which is the start code for normal DMX transmissions
+		{
+			dmx_valid = 1;								//OK DMX was valid
+		}
+		else
+		{
+			dmx_valid = 0;								//First byte was not a DMX start code so wait for the next frame error
+		}
+		return;
+	}
+
+	if(dmx_valid)										//DMX was valid so we can process the other 512 channels
+	{
+		dmx_buffer[dmx_channel_rx_count] = tmp;			//Copy the received channel byte into the correct position of our DMX reception buffer
+		if(dmx_channel_rx_count < 512)					//Repeat until we have gathered all 512 channels
+		{
+			dmx_channel_rx_count++;
+		}
+		else
+		{
+			DMX_data_valid = 1;							//When the complete DMX frame has been received mark data as valid
+			dmx_valid = 0;								//Restart at next framing error
+		}
+		return;
+	}
+}
 
 
 //Interrupt Vector for DMX reception from external DMX source

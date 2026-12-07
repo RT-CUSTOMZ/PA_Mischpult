@@ -421,15 +421,7 @@ _Bool react_A(void)
 				pushed_dmx = 211;
 				break;
 				
-				case 212:
-				dmx_s2l();
-				//Enable sound 2 light execution
-				//Since the release code for the work light button will never be executed we need to disable work light here
-				toogle_worklight = 0;
-				toogle_s2l = 1;
-				pushed_dmx = 212;
-				break;
-				
+			
 				case 214:
 				//Enable work light DMX output
 				//Also need to disable Sound 2 Light function
@@ -506,6 +498,16 @@ _Bool react_A(void)
 				
 				case 233:
 				selected_linked = 0;
+				break;
+				
+				//Set Mux for USB DMX Input to Madrix NEO 
+				case 240:
+				dmx_select_internal_usb_mux(MADRIX);
+				break;
+				
+				//Set Mux for USB DMX Input to FTDI Open DMX
+				case 242:
+				dmx_select_internal_usb_mux(FTDI);
 				break;
 				
 				default:

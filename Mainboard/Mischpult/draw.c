@@ -196,11 +196,11 @@ _Bool draw_audio_menu(void)
 	eDIP_UI(0,130,21);							//Draw Volume Bar Graphic
 	eDIP_AR(2);									//Button Group 2
 	eDIP_AE(9,0);								//Touch Button Border
-	eDIP_AJ(5,185,8,190,195,"",0);				//Digital Input Button Graphic
-	eDIP_AJ(60,185,9,191,196,"",0);				//USB Sound Button Graphic
-	eDIP_AJ(115,185,10,192,197,"",0);			//XLR Audio Button Graphic
-	eDIP_AJ(170,185,11,193,198,"",0);			//Analog Input Button Graphic
-	eDIP_AJ(225,185,12,194,199,"",0);			//Blue tooth Button Graphic
+	eDIP_AJ(5,185,8,190,0,"",0);				//Digital Input Button Graphic
+	eDIP_AJ(60,185,9,191,0,"",0);				//USB Sound Button Graphic
+	eDIP_AJ(115,185,10,192,0,"",0);			//XLR Audio Button Graphic
+	eDIP_AJ(170,185,11,193,0,"",0);			//Analog Input Button Graphic
+	eDIP_AJ(225,185,12,194,0,"",0);			//Blue tooth Button Graphic
 	eDIP_AR(0);									//End Button Group 2
 
 	eDIP_AP(pushed_audio,1);					//Invert selected audio source
@@ -261,12 +261,12 @@ _Bool draw_dmx_menu(void)
 		eDIP_UI(0,0,30);						//Draw Master Bar Graphic
 		eDIP_AR(3);								//Button Group 2
 		eDIP_AE(9,0);							//Touch Button Border
-		eDIP_AJ(5,185,24,210,215,"",0);			//Internal USB Button Graphic
-		eDIP_AJ(60,185,25,211,216,"",0);		//External DMX Button Graphic
-		eDIP_AJ(115,185,26,212,217,"",0);		//Sound 2 Light Button Graphic
-		eDIP_AJ(225,185,27,214,219,"",0);		//Work Light Button Graphic
+		eDIP_AJ(5,185,24,210,0,"",0);			//Internal USB Button Graphic
+		eDIP_AJ(60,185,25,211,0,"",0);		//External DMX Button Graphic
+		eDIP_AJ(115,185,26,212,0,"",0);		//Sound 2 Light Button Graphic
+		eDIP_AJ(225,185,27,214,0,"",0);		//Work Light Button Graphic
 		eDIP_AR(0);								//End Button Group 2
-		eDIP_AJ(170,185,39,232,233,"",0);		//Analog Input Button Graphic
+		eDIP_AJ(170,185,39,232,0,"",0);		//Analog Input Button Graphic
 		
 		eDIP_AP(pushed_dmx,1);					//Invert active DMX source
 
@@ -291,22 +291,22 @@ _Bool draw_dmx_menu(void)
 		_delay_ms(200);							//Wait for Display to clear internal buffer 
 		
 		
-		eDIP_AJ(115,20,36,223,227,"",0);		//R Button
+		eDIP_AJ(115,20,36,223,0,"",0);		//R Button
 			if (selected_red != 0)				//Invert the red color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_red,1);
 			}
-		eDIP_AJ(115,50,37,224,228,"",0);		//G Button
+		eDIP_AJ(115,50,37,224,0,"",0);		//G Button
 			if (selected_green != 0)			//Invert the green color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_green,1);
 			}
-		eDIP_AJ(115,80,38,225,229,"",0);		//B Button
+		eDIP_AJ(115,80,38,225,0,"",0);		//B Button
 			if (selected_blue != 0)				//Invert the blue color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_blue,1);
 			}
-		eDIP_AJ(236,20,35,226,230,"",0);		//Solid Color Button
+		eDIP_AJ(236,20,35,226,0,"",0);		//Solid Color Button
 			if (selected_solid_color != 0)		//Invert the solid color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_solid_color,1);
@@ -335,11 +335,11 @@ _Bool draw_setup_menu(void)
 	draw_basic_frame(202);
 	eDIP_AR(4);
 	eDIP_AE(9,0);
-	eDIP_AK(10,180,60,230,210,215,"Audio",5);
-	eDIP_AK(70,180,120,230,211,216,"DMX",3);
-	eDIP_AK(130,180,180,230,212,217,"System",6);
-	eDIP_AK(190,180,240,230,213,218,"Info",4);
+	eDIP_AJ(40,20,40,240,0,"",0);
+	eDIP_AJ(150,20,41,242,0,"",0);
 	eDIP_AR(0);
+	
+	eDIP_AP(internal_dmx_source,1);
 	
 	selected_menu = 3;
 	
