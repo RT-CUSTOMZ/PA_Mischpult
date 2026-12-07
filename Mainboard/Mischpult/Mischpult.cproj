@@ -214,6 +214,18 @@
     <Compile Include="dmx.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="dmx_tx.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="dmx_tx.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="dmx_rx.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="dmx_rx.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="draw.c">
       <SubType>compile</SubType>
     </Compile>

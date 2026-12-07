@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: DMX.c 
 * Includes all function regarding DMX transmission and reception
@@ -28,7 +28,10 @@
 #include "Mathe.h"
 #include "twi_master_driver.h"
 #include "draw.h"
+#include "dmx_tx.h"
+#include "dmx_rx.h"
 #include <stdlib.h>
+#include <string.h>
 #include <avr/io.h>
 #include <util/delay.h>
 
@@ -44,17 +47,6 @@ _Bool toogle_blue = 0;
 _Bool toogle_solid = 0;
 _Bool toogle_worklight = 0;
 _Bool toogle_s2l = 0;
-volatile _Bool DMX_data_valid = 0;
-volatile _Bool DMA_complete = 0;
-
-
-//Buffer used as reception storage during UART dmx reception
-volatile unsigned char dmx_buffer[512]={0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 
 //Buffer in which dmx frame is copied for flasher manipulation 
@@ -79,126 +71,38 @@ unsigned char global_strb_source=STRB_INTERNAL;
 unsigned char internal_dmx_source=240;
 
 
-//Configure DMA to transfer data from DMX buffer into USART buffer
-void dma_set(unsigned char *dmxdata, unsigned int length){
-	
-	// activate single buffer, burst size 1Byte
-	DMA.CTRL = DMA_CH_ENABLE_bm; 
-	
-	//Modus transaction, increase and decrease, Burst
-	DMA.CH0.ADDRCTRL = DMA_CH_SRCRELOAD_TRANSACTION_gc | DMA_CH_SRCDIR_INC_gc| DMA_CH_DESTRELOAD_NONE_gc | DMA_CH_DESTDIR_FIXED_gc;
+//Copy a newly received frame into dmx_output (index = DMX channel, channel 512 not held by the old buffer)
+static void dmx_copy_input(void)
+{
+	static uint8_t last_seq;
+	uint8_t seq;
+	const uint8_t *frame = dmx_rx_acquire(&seq);
 
-	// Trigger Source is USARTC0 trigger if data buffer is empty
-	DMA.CH0.TRIGSRC = DMA_CH_TRIGSRC_USARTC0_DRE_gc;
-
-	//Set number of dmx channels to transfer
-	DMA.CH0.TRFCNT = length;
-
-	//8Bit source register
-	DMA.CH0.SRCADDR0  =(((uint16_t)(dmxdata))>>0*8)&0xFF;
-	DMA.CH0.SRCADDR1  =(((uint16_t)(dmxdata))>>1*8)&0xFF;
-	DMA.CH0.SRCADDR2  = 0;
-
-	//8Bit target register at USARTC1
-	DMA.CH0.DESTADDR0 = ((uint16_t) &USARTC0.DATA >>0*8)&0xFF;
-	DMA.CH0.DESTADDR1 = ((uint16_t) &USARTC0.DATA >>1*8)&0xFF;
-	DMA.CH0.DESTADDR2 = 0;
-	
-	//Set CH0 transmission completed interrupt level to low
-	DMA.CH0.CTRLB |= DMA_CH_TRNINTLVL_LO_gc;
+	if (seq != last_seq)
+	{
+		memcpy(&dmx_output[1], frame + 1, DMX_CHANNELS - 1);
+		last_seq = seq;
+	}
+	dmx_rx_release();
 }
 
 
-//Configure DMA to transfer data from DMX buffer into USART buffer
-void dma_bytecopy(unsigned char *dmxsource, unsigned char *dmxtarget, unsigned int length){
-	
-	// Enable DMA controller
-	DMA.CTRL = DMA_CH_ENABLE_bm;
-	
-	//Modus reload after block, increase addresses
-	DMA.CH1.ADDRCTRL = DMA_CH_SRCRELOAD_BLOCK_gc | DMA_CH_SRCDIR_INC_gc| DMA_CH_DESTRELOAD_BLOCK_gc | DMA_CH_DESTDIR_INC_gc;
-
-	// Softwaretrigger only
-	DMA.CH1.TRIGSRC = DMA_CH_TRIGSRC_OFF_gc;
-
-	//How many bytes we want to copy
-	DMA.CH1.TRFCNT = length;
-
-	//8Bit source register
-	DMA.CH1.SRCADDR0  =(((uint16_t)(dmxsource))>>0*8)&0xFF;
-	DMA.CH1.SRCADDR1  =(((uint16_t)(dmxsource))>>1*8)&0xFF;
-	DMA.CH1.SRCADDR2  =0;
-
-	//8Bit target register at USARTC1
-	DMA.CH1.DESTADDR0 = (((uint16_t)(dmxtarget))>>0*8)&0xFF;
-	DMA.CH1.DESTADDR1 = (((uint16_t)(dmxtarget))>>1*8)&0xFF;
-	DMA.CH1.DESTADDR2 = 0;
-	
-	//Set CH1 transmission completed interrupt level to low
-	DMA.CH1.CTRLB |= DMA_CH_TRNINTLVL_LO_gc;
-	
-	//Enable DMA Channel 1, Repeat Mode off, No Single Shot transfer
-	DMA.CH1.CTRLA = DMA_CH_ENABLE_bm; 
-}
-
-
-//DMX Start transmission single frame
+//Hand a frame of channel data to the DMX transmitter (dmx_tx.c)//Transitional: both outputs receive the same frame until routing is rewritten
+//The array index is the DMX channel number (dmxdata[300] = channel 300), index 0 is ignored
+//and channel 512 stays 0 because the old buffers only hold 512 bytes
+//Waits at most one frame period for a free buffer
 void start_dmx(unsigned char *dmxdata, unsigned int length)
 {
-	//DMX is 250 kBaud 8N2 format
-	//Each package is framed by 1 start bit (0) and 2 stop bits (1)
-	//Start Condition is a >88µs break followed by >8 µs mark
-	//To generate Start condition reconfigure TX to gain manual control over port pin
-	//then generate start condition by manually toggling port pin 
-	//afterwards renable TX to send out the DMX data automatically
-	//Than always transfer a Null package to determine data type for channel transmission
-	//After this send out DMX payload data
-	
-	
-	if(!(USARTC0.STATUS & USART_TXCIF_bm))
+	uint8_t out;
+
+	if (length > DMX_CHANNELS) length = DMX_CHANNELS;
+	if (length < 2) return;
+
+	for (out = 0; out < DMX_OUTPUTS; out++)
 	{
-		//Generate break condition
-		if(DMXStatus==BREAK)
-		{
-			//Disable UART TX to gain back control over port pin
-			USARTC0.CTRLB &= ~USART_TXEN_bm;
-			PORTC.DIRSET |= PIN3_bm;
-			//Pull low for >88µs
-			PORTC.OUTCLR = PIN3_bm;
-			_delay_us(100);
-			//Pull high again and wait >8us to indicate 2nd mark in DMX protocol
-			PORTC.OUTSET = PIN3_bm;
-			_delay_us(12);
-			//Switch to next step in DMX protocol. The start byte 0x00
-			//Renable UART TX to send out rest of DMX data at 250 kBaud
-			USARTC0.CTRLB |= USART_TXEN_bm;
-			DMXStatus = STARTBYTE;
-		}
-	
-
-
-		//Send information about type of DMX transmission
-		if(DMXStatus == STARTBYTE)
-		{
-			//Send a Zero to let DMX receivers know that now channels values will be send
-			USARTC0.DATA = 0x00;
-			//Check for finished physical transmission and clear flag
-			while (!(USARTC0.STATUS & USART_TXCIF_bm));
-			USARTC0.STATUS |= USART_TXCIF_bm;
-			//Switch to next step in DMX protocol and send channel informations
-			DMXStatus = DMXDATA;
-		}
-
-
-		//Send DMX channel data
-		if(DMXStatus == DMXDATA)
-		{
-			//Configure DMA to transmission data register and length
-			dma_set(dmxdata, length);
-			//Activate DMA CH0 and send rest of DMX stream via DMA access
-			DMA.CH0.REPCNT = 0;
-			DMA.CH0.CTRLA = DMA_CH_ENABLE_bm |DMA_CH_SINGLE_bm|DMA_CH_BURSTLEN_1BYTE_gc;
-		}
+		while (!dmx_tx_ready(out));
+		memcpy(dmx_tx_back(out) + 1, dmxdata + 1, length - 1);
+		dmx_tx_commit(out);
 	}
 }
 
@@ -206,7 +110,7 @@ void start_dmx(unsigned char *dmxdata, unsigned int length)
 void dmx_internal()
 {
 	global_pa_source=PA_INTERNAL;
-	switchdmxinput(global_pa_source);
+	dmx_rx_select(DMX_IN_USB);
 }
 
 void dmx_select_internal_usb_mux(unsigned int source)
@@ -229,7 +133,7 @@ void dmx_select_internal_usb_mux(unsigned int source)
 void dmx_external()
 {
 	global_pa_source=PA_EXTERNAL;
-	switchdmxinput(global_pa_source);
+	dmx_rx_select(DMX_IN_XLR);
 }
 
 
@@ -271,43 +175,16 @@ void frequency(uint8_t slider)
 
 /*
 * DMX routing switch function
-* Is activated along with corresponding function
-* Sets I/O ports to control signal distribution of DMX via SP3T switches
+* All DMX passes through the Ã‚ÂµController, so both SP3T switches always select the Ã‚ÂµController TX pins
+* The source parameter is kept for the existing callers until the routing is rewritten
 */
 void switchdmxinput(uint8_t source)
 {
-	switch(source)
-	{
-		case PA_INTERNAL:
-		PORTE.OUTSET = PIN6_bm;												//Pin E6 as High
-		PORTE.OUTCLR = PIN7_bm;												//Pin E7 as Low
-		break;
-		
-		case PA_EXTERNAL:
-		PORTE.OUTCLR = PIN6_bm;												//Pin E6 as Low
-		PORTE.OUTSET = PIN7_bm;												//Pin E7 as High
-		break;
-		
-		case PA_USB:
-		PORTE.OUTSET = PIN6_bm;												//Pin E6 as High
-		PORTE.OUTSET = PIN7_bm;												//Pin E7 as High
-		break;
-		
-		case STRB_INTERNAL:
-		PORTE.OUTSET = PIN4_bm;												//Pin E4 as High
-		PORTE.OUTSET = PIN5_bm;												//Pin E5 as High
-		break;
-		
-		case STRB_EXTERNAL:
-		PORTE.OUTSET = PIN4_bm;												//Pin E4 as High
-		PORTE.OUTSET = PIN5_bm;												//Pin E5 as High
-		break;
-		
-		case STRB_USB:
-		PORTE.OUTSET = PIN4_bm;												//Pin E4 as High
-		PORTE.OUTSET = PIN5_bm;												//Pin E5 as High
-		break;
-	}
+	(void)source;
+	PORTE.OUTSET = PIN6_bm;												//DMX_PAOUT_CTRL1 high
+	PORTE.OUTCLR = PIN7_bm;												//DMX_PAOUT_CTRL2 low
+	PORTE.OUTSET = PIN4_bm;												//DMX_STROBE_CTRL1 high
+	PORTE.OUTCLR = PIN5_bm;												//DMX_STROBE_CTRL2 low
 }
 
 
@@ -373,14 +250,7 @@ void flash_white_linked()
 
 	while(1)
 	{
-		if(DMX_data_valid){
-			dma_bytecopy(&dmx_buffer[0],&dmx_output[0],512);
-			while (DMA.CH1.CTRLA & DMA_CH_TRFREQ_bm);
-			DMA.CH1.CTRLA |= DMA_CH_TRFREQ_bm;	
-			while(!DMA_complete);
-			DMX_data_valid = 0;
-			DMA_complete = 0;	
-		}
+		dmx_copy_input();
 		
 		if(toogle){
 			dmx_output[flash_red_ch]=0xFF;
@@ -498,14 +368,7 @@ void flash_puke_linked()
 	
 	while(1)
 	{
-		if(DMX_data_valid){
-			dma_bytecopy(&dmx_buffer[0],&dmx_output[0],512);
-			while (DMA.CH1.CTRLA & DMA_CH_TRFREQ_bm);
-			DMA.CH1.CTRLA |= DMA_CH_TRFREQ_bm;
-			while(!DMA_complete);
-			DMX_data_valid = 0;
-			DMA_complete = 0;
-		}
+		dmx_copy_input();
 		if(toogle)
 		{		
 			test4 = ADCA_Conversion(&ADCA.CH0, 0);
@@ -766,14 +629,7 @@ void flash_color_linked()
 
 	while(1)
 	{
-		if(DMX_data_valid){
-			dma_bytecopy(&dmx_buffer[0],&dmx_output[0],512);
-			while (DMA.CH1.CTRLA & DMA_CH_TRFREQ_bm);
-			DMA.CH1.CTRLA |= DMA_CH_TRFREQ_bm;
-			while(!DMA_complete);
-			DMX_data_valid = 0;
-			DMA_complete = 0;
-		}
+		dmx_copy_input();
 		if(toogle)
 		{
 		output_red = (global_red-(127-global_brightness))*2;
@@ -963,16 +819,9 @@ void solid_color_linked()
 	output_green = (global_green-(127-global_brightness))*2;
 	output_blue = (global_blue-(127-global_brightness))*2;
 	
-	if(DMX_data_valid){
-		dma_bytecopy(&dmx_buffer[0],&dmx_output[0],512);
-		while (DMA.CH1.CTRLA & DMA_CH_TRFREQ_bm);
-		DMA.CH1.CTRLA |= DMA_CH_TRFREQ_bm;
-		while(!DMA_complete);
-		DMX_data_valid = 0;
-		DMA_complete = 0;
-	}
+	dmx_copy_input();
 	
-		if(toogle_red || toogle_solid)
+		if(toogle_red)
 		{
 			if (output_red>0)
 			{
@@ -987,7 +836,7 @@ void solid_color_linked()
 		{
 			dmx_output[flash_red_ch]=0;
 		}
-		if(toogle_green || toogle_solid)
+		if(toogle_green)
 		{
 			if (output_green>0)
 			{
@@ -1002,7 +851,7 @@ void solid_color_linked()
 		{
 			dmx_output[flash_green_ch]=0;
 		}
-		if(toogle_blue || toogle_solid)
+		if(toogle_blue)
 		{
 			if (output_blue>0)
 			{
@@ -1074,7 +923,7 @@ void solid_color_overall()
 	{
 		for (i=0;i<170;i++)
 		{
-			if(toogle_red || toogle_solid)
+			if(toogle_red)
 			{
 				if (output_red>0)
 				{
@@ -1092,7 +941,7 @@ void solid_color_overall()
 				color[i*3]=0;
 				color[510]=0;
 			}
-			if(toogle_green || toogle_solid)
+			if(toogle_green)
 			{
 				if (output_green>0)
 				{
@@ -1109,7 +958,7 @@ void solid_color_overall()
 			{
 				color[i*3+1]=0;
 			}
-			if(toogle_blue || toogle_solid)
+			if(toogle_blue)
 			{
 				if (output_blue>0)
 				{

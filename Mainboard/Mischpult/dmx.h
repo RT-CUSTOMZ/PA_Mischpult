@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: DMX.h
 * Declarations for DMX processing
@@ -32,8 +32,6 @@
 #define flash_blue_ch 302
 
 void start_dmx(unsigned char *dmxdata, unsigned int length);
-void dma_set(unsigned char *dmxdata, unsigned int length);
-void dma_bytecopy(unsigned char *dmxsource, unsigned char *dmxtarget, unsigned int length);
 
 void dmx_internal(void);
 void dmx_select_internal_usb_mux(unsigned int source);
@@ -64,10 +62,6 @@ void frequency(unsigned char slider);
 
 void switchdmxinput(unsigned char source);
 
-//Enumeration for DMX transmission frame status
-enum{BREAK, STARTBYTE, DMXDATA, FIRSTBREAK};
-unsigned char DMXStatus;
-
 //Enumeration for DMX signal routing via SP3T switches
 enum{PA_INTERNAL,PA_EXTERNAL,PA_USB,STRB_INTERNAL,STRB_EXTERNAL,STRB_USB};
 enum{MADRIX,FTDI};
@@ -87,11 +81,8 @@ extern _Bool toogle_green;
 extern _Bool toogle_blue;
 extern _Bool toogle_solid;
 extern _Bool toogle_worklight;
+extern _Bool toogle_s2l;
 
-extern volatile _Bool DMX_data_valid;
-extern volatile _Bool DMA_complete;
-
-extern volatile unsigned char dmx_buffer[512];
 extern unsigned char dmx_output[512];
 
 #endif /* DMX_H_ */

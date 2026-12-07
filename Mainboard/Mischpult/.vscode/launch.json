@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Mischpult on JTAGICE mkII",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\.vscode-build\\Debug\\Mischpult.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\Program Files (x86)\\Atmel\\Studio\\7.0\\toolchain\\avr8\\avr8-gnu-toolchain\\bin\\avr-gdb.exe",
+            "miDebuggerServerAddress": "127.0.0.1:1234",
+            "preLaunchTask": "Prepare AVR debug session",
+            "stopAtEntry": true
+        }
+    ]
+}

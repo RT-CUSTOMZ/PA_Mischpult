@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: display.c
 * Based on library by Electronic Assembly for TFT Touchscreen

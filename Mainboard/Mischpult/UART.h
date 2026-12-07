@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: UART.h
 * Configurations of ATxMega UART Modules

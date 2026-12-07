@@ -12,11 +12,11 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: Mischpult.c
 * Main function code of PA Mischpult project
-* Initializes µController functions
+* Initializes ÂµController functions
 * Main Loop with touch screen polling, VU / Spectrum update and DMX output
 * Defines Interrupt Service Routines for all HW modules
 *
@@ -32,6 +32,8 @@
 #include "draw.h"
 #include "dsp.h"
 #include "dmx.h"
+#include "dmx_tx.h"
+#include "dmx_rx.h"
 #include "adc.h"
 #include "UART.h"
 #include "Mathe.h"
@@ -117,10 +119,10 @@ void Port_init(void)
 * Configure Timer C0 to interrupt all 100ms
 */
 void Timer_init(void){
-	TCC0.CTRLA = TC_CLKSEL_DIV1024_gc;							//Set prescaler to 1024 (1(32MHz / 1024) = 32µs per tick)
+	TCC0.CTRLA = TC_CLKSEL_DIV1024_gc;							//Set prescaler to 1024 (1(32MHz / 1024) = 32Âµs per tick)
 	TCC0.CTRLB = TC_WGMODE_NORMAL_gc;							//Normal mode count from 0 to Per Register value
 	TCC0.INTCTRLA = TC_OVFINTLVL_LO_gc;							//Lo Interrupt level
-	TCC0.PER = 3125;											//100 ms / 32µs = 3125 ticks
+	TCC0.PER = 3125;											//100 ms / 32Âµs = 3125 ticks
 }
 
 
@@ -132,6 +134,8 @@ Port_init();												//Configurations of GPIO
 Timer_init();												//Set Timer for DSP data update interval
 UsartC0_init();												//Configure USART C0 used for DMX FTDI reception and DMX_PAOUT transmission
 UsartC1_init();												//Configure USART C1 used for external DMX source reception and DMX_STROBE transmission
+dmx_tx_init();												//Start continuous DMX output on DMX_PAOUT and DMX_STROBE
+dmx_rx_init();												//Start DMX reception on DMX_USBIN
 
 
 /* Initialize TWI master. */
@@ -177,12 +181,8 @@ while(1)															//now we can read buttons back
 	}
 	
 	
-	//Else check if DMX shall be generated internally
-	if(global_pa_source == PA_INTERNAL || toogle_solid || toogle_red || toogle_blue || toogle_green)
-	{
-		solid_color();												//Generate DMX output according to display settings
-		
-	}
+	//Pass the received DMX frames on and add the display color settings
+	solid_color();
 	if (!(PORTD.IN & (1<<6)))										//wait for SBUF signal from display to get low to indicate touch interaction
 	{
 		
@@ -223,114 +223,5 @@ ISR(TWIC_TWIM_vect)
 ISR(TCC0_OVF_vect){
 	update_equilizer = 1;								//Allow update of equalizer and visualizer in main loop	
 	update_spectrum = 1;								//Allow update of spectrum analysis in main loop
-}
-
-//DMA Interrupt used for copying transmitted DMX bytes to UART output buffer
-ISR(DMA_CH0_vect)
-{
-	//clear interrupt flag
-	DMA.CH0.CTRLB |= DMA_CH_TRNIF_bm;
-	//Deactivate DMA
-	DMA.CH0.CTRLA &= ~DMA_CH_ENABLE_bm;
-	//Check for finished physical transmission and clear flag
-	while (!(USARTC0.STATUS & USART_TXCIF_bm));
-	USARTC0.STATUS |= USART_TXCIF_bm;
-	//Go back to start of DMX protocol
-	DMXStatus = BREAK;
-}
-
-
-//DMA Interrupt used for copying bytes between registers
-ISR(DMA_CH1_vect)
-{
-	//clear interrupt flag
-	DMA.CH1.CTRLB |= DMA_CH_TRNIF_bm;
-	//Deactivate DMA
-	DMA.CH1.CTRLA &= ~DMA_CH_ENABLE_bm;
-	//Mark dmx data as invalid to sample new frame from UART
-	DMA_complete = 1;
-}
-
-
-//Interrupt Vector for DMX reception from external DMX source
-ISR (USARTC0_RXC_vect){
-	static unsigned int dmx_channel_rx_count = 0;		//Let's count the DMX channels
-	static unsigned char dmx_valid = 0;					//And check if DMX is valid
-	unsigned char tmp = 0;								//Tmp is never wrong
-
-	tmp =  USARTC0.DATA;								//Store currently received byte into tmp variable
-
-	if(DMX_data_valid) return;							//If no function uses the collected data quit isr
-
-	if(USARTC0.STATUS & USART_FERR_bm)					//Check for framing error as start of DMX transmission
-	{
-		//DMX_data_valid = 0;
-		dmx_channel_rx_count = 0;						//Start to count at first channel
-		if(tmp == 0)									//Check if first value was a 0 which is the start code for normal DMX transmissions
-		{
-			dmx_valid = 1;								//OK DMX was valid
-		}
-		else
-		{
-			dmx_valid = 0;								//First byte was not a DMX start code so wait for the next frame error
-		}
-		return;
-	}
-
-	if(dmx_valid)										//DMX was valid so we can process the other 512 channels
-	{
-		dmx_buffer[dmx_channel_rx_count] = tmp;			//Copy the received channel byte into the correct position of our DMX reception buffer
-		if(dmx_channel_rx_count < 512)					//Repeat until we have gathered all 512 channels
-		{
-			dmx_channel_rx_count++;
-		}
-		else
-		{
-			DMX_data_valid = 1;							//When the complete DMX frame has been received mark data as valid
-			dmx_valid = 0;								//Restart at next framing error
-		}
-		return;
-	}
-}
-
-
-//Interrupt Vector for DMX reception from external DMX source
-ISR (USARTC1_RXC_vect){
-	static unsigned int dmx_channel_rx_count = 0;		//Let's count the DMX channels
-	static unsigned char dmx_valid = 0;					//And check if DMX is valid
-	unsigned char tmp = 0;								//Tmp is never wrong
-
-	tmp =  USARTC1.DATA;								//Store currently received byte into tmp variable
-
-	if(DMX_data_valid) return;							//If no function uses the collected data quit isr
-
-	if(USARTC1.STATUS & USART_FERR_bm)					//Check for framing error as start of DMX transmission
-	{
-		//DMX_data_valid = 0;
-		dmx_channel_rx_count = 0;						//Start to count at first channel
-		if(tmp == 0)									//Check if first value was a 0 which is the start code for normal DMX transmissions
-		{
-			dmx_valid = 1;								//OK DMX was valid
-		}
-		else
-		{
-			dmx_valid = 0;								//First byte was not a DMX start code so wait for the next frame error
-		}
-		return;
-	}
-
-	if(dmx_valid)										//DMX was valid so we can process the other 512 channels
-	{
-		dmx_buffer[dmx_channel_rx_count] = tmp;			//Copy the received channel byte into the correct position of our DMX reception buffer
-		if(dmx_channel_rx_count < 512)					//Repeat until we have gathered all 512 channels
-		{
-			dmx_channel_rx_count++;
-		}
-		else
-		{
-			 DMX_data_valid = 1;							//When the complete DMX frame has been received mark data as valid
-			 dmx_valid = 0;								//Restart at next framing error
-		}
-		return;
-	}
+	dmx_rx_tick();										//Count time since the last received DMX frame
 }

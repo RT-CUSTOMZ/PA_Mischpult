@@ -1,0 +1,107 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build AVR (Debug)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\build.ps1",
+                "-Configuration",
+                "Debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Build AVR (Release)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\build.ps1",
+                "-Configuration",
+                "Release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Flash AVR (JTAGICE mkII)",
+            "type": "process",
+            "command": "C:\\Program Files (x86)\\Atmel\\Studio\\7.0\\atbackend\\atprogram.exe",
+            "args": [
+                "-t",
+                "jtagicemkii",
+                "-i",
+                "JTAG",
+                "-d",
+                "atxmega256a3u",
+                "program",
+                "-f",
+                "${workspaceFolder}\\.vscode-build\\Debug\\Mischpult.elf",
+                "--verify"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build and flash AVR",
+            "dependsOn": [
+                "Build AVR (Debug)",
+                "Flash AVR (JTAGICE mkII)"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "Start AVaRICE (JTAGICE mkII)",
+            "type": "process",
+            "command": "avarice",
+            "args": [
+                "--mkII",
+                "--jtag",
+                "usb",
+                ":1234"
+            ],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "avarice",
+                "pattern": {
+                    "regexp": "^AVaRICE"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^AVaRICE",
+                    "endsPattern": "^Waiting for connection on port"
+                }
+            }
+        },
+        {
+            "label": "Prepare AVR debug session",
+            "dependsOn": [
+                "Build and flash AVR",
+                "Start AVaRICE (JTAGICE mkII)"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        }
+    ]
+}

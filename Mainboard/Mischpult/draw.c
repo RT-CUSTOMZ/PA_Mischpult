@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: draw.c
 * Used for defining and displaying content on screen
@@ -291,22 +291,22 @@ _Bool draw_dmx_menu(void)
 		_delay_ms(200);							//Wait for Display to clear internal buffer 
 		
 		
-		eDIP_AJ(115,20,36,223,0,"",0);		//R Button
+		eDIP_AJ(115,20,36,223,227,"",0);		//R Button
 			if (selected_red != 0)				//Invert the red color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_red,1);
 			}
-		eDIP_AJ(115,50,37,224,0,"",0);		//G Button
+		eDIP_AJ(115,50,37,224,228,"",0);		//G Button
 			if (selected_green != 0)			//Invert the green color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_green,1);
 			}
-		eDIP_AJ(115,80,38,225,0,"",0);		//B Button
+		eDIP_AJ(115,80,38,225,229,"",0);		//B Button
 			if (selected_blue != 0)				//Invert the blue color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_blue,1);
 			}
-		eDIP_AJ(236,20,35,226,0,"",0);		//Solid Color Button
+		eDIP_AJ(236,20,35,226,230,"",0);		//Solid Color Button
 			if (selected_solid_color != 0)		//Invert the solid color button when redraw of this menu happens
 			{
 				eDIP_AP(selected_solid_color,1);
