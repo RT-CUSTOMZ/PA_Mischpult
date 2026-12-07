@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: twi_master_driver.c
 * Based on library by Atmel for ATxMega TWI Communication
@@ -21,6 +21,10 @@
 */
 
 #include "twi_master_driver.h"
+#include <util/delay.h>
+
+TWI_Master_t twiLCD;
+TWI_Master_t twiDSP;
 
 
 /*! \brief Initialize the TWI module.
@@ -75,8 +79,7 @@ TWI_MASTER_BUSSTATE_t TWI_MasterState(TWI_Master_t *twi)
  */
 bool TWI_MasterReady(TWI_Master_t *twi)
 {
-	bool twi_status = (twi->status & TWIM_STATUS_READY);
-	return twi_status;
+	return twi->status == TWIM_STATUS_READY;
 }
 
 
@@ -129,16 +132,21 @@ bool TWI_MasterRead(TWI_Master_t *twi, uint8_t address, uint8_t bytesToRead)
  *  \param bytesToWrite   Number of bytes to write.
  *  \param bytesToRead    Number of bytes to read.
  *
- *  \retval true  If transaction could be started.
- *  \retval false If transaction could not be started.
+ *  \retval true  If transaction completed successfully.
+ *  \retval false If transaction could not be started, failed or timed out.
  */
 bool TWI_MasterWriteRead(TWI_Master_t *twi, uint8_t address, uint8_t *writeData, uint8_t bytesToWrite, uint8_t bytesToRead)
 {
+	uint16_t timeout = TWIM_TIMEOUT_US / 10;
+
 	/*Parameter sanity check. */
 	if (bytesToWrite > TWIM_WRITE_BUFFER_SIZE) {
 		return false;
 	}
 	if (bytesToRead > TWIM_READ_BUFFER_SIZE) {
+		return false;
+	}
+	if (bytesToWrite == 0 && bytesToRead == 0) {
 		return false;
 	}
 
@@ -177,11 +185,24 @@ bool TWI_MasterWriteRead(TWI_Master_t *twi, uint8_t address, uint8_t *writeData,
 		}
 		
 		
+		/* Wait until transaction is complete, abort a hanging bus instead of blocking forever */
 		while (twi->status != TWIM_STATUS_READY)
 		{
-			/* Wait until transaction is complete. */
+			if (timeout-- == 0)
+			{
+				uint8_t ctrla = twi->interface->MASTER.CTRLA;
+
+				twi->interface->MASTER.CTRLC = TWI_MASTER_CMD_STOP_gc;
+				twi->interface->MASTER.CTRLA = 0;
+				twi->interface->MASTER.CTRLA = ctrla;
+				twi->interface->MASTER.STATUS = TWI_MASTER_BUSSTATE_IDLE_gc;
+				twi->result = TWIM_RESULT_FAIL;
+				twi->status = TWIM_STATUS_READY;
+				return false;
+			}
+			_delay_us(10);
 		}
-		return true;
+		return twi->result == TWIM_RESULT_OK;
 	} else {
 		return false;
 	}
@@ -310,6 +331,7 @@ void TWI_MasterReadHandler(TWI_Master_t *twi)
 	else {
 		twi->interface->MASTER.CTRLC = TWI_MASTER_CMD_STOP_gc;
 		TWI_MasterTransactionFinished(twi, TWIM_RESULT_BUFFER_OVERFLOW);
+		return;
 	}
 
 	/* Local variable used in if test to avoid compiler warning. */
@@ -350,71 +372,58 @@ Input:		uchar * data, uchar length
 Output:		Bool (true if ACK received, false if transfer failed
 Discription:send commands and data to eDIP with SmallProtocoll
 ============================================================================*/
-_Bool send_Command (unsigned char * data, unsigned char length)
+_Bool send_Command (const unsigned char * data, unsigned char length)
 {
-	unsigned char failure=0;
-	unsigned char i=0;
-	
+	unsigned char i;
+
 	for (i=0;i<=RETRY;i++)
 	{
-		send_array_smallprot(data, length, FALSE, 1); //Send data
-		failure=twiLCD.readData[0];  //check for Ack-Byte
-		if (failure == 0x06)
-			{
-				return TRUE;
-				break;
-			}
+		//Clear the old answer so a failed transfer can never look like an ACK
+		twiLCD.readData[0] = 0;
+		if (send_array_smallprot(data, length, FALSE, 1) && twiLCD.readData[0] == 0x06)
+		{
+			return TRUE;
+		}
 	}
 	return FALSE;
-	
 }
 
 
 
 /*============================================================================
 Function: 	send_array_smallprot
-Input:		uchar * data, uchar length, uchar ptotocoll
-Output:		---
+Input:		uchar * data, uchar length, uchar ptotocoll, uchar readlength
+Output:		Bool (true if the I2C transfer succeeded)
 Discription:Sends data to display, adding protocoll:
 			DC1/DC2 | length | data..... | bcc
-			<DC1> = 17(dec.) = 0x11 <DC2> = 18(dec.) = 0x12 
+			<DC1> = 17(dec.) = 0x11 <DC2> = 18(dec.) = 0x12
 			length = count of user data (without <DC1/DC2>, without checksum bcc)
 			bcc = 1 byte = sum of all bytes incl. <DC1/DC2> and len, modulo 256
-			sends array, using uart_send(), length = data amount to be send
 			protocoll = False (Command/Data to the display)
 			protocoll = True (protocoll commands to the display)
+			Packets that don't fit into the TWI buffer are refused, the answer is
+			limited to the TWI read buffer
 ============================================================================*/
-void send_array_smallprot(unsigned char * data, unsigned char length, unsigned char protocoll, unsigned char readlength)
+_Bool send_array_smallprot(const unsigned char * data, unsigned char length, unsigned char protocoll, unsigned char readlength)
 {
-	unsigned char i,bcc=0;	//internal index variable and checksum
-	
-	uint8_t sendbuf[32];
+	unsigned char i,bcc;		//internal index variable and checksum
+	uint8_t sendbuf[TWIM_WRITE_BUFFER_SIZE];
 
-	
-	if(protocoll)				//protocoll commands to display
+	if (length > TWIM_WRITE_BUFFER_SIZE - 3) return FALSE;
+	if (readlength > TWIM_READ_BUFFER_SIZE) readlength = TWIM_READ_BUFFER_SIZE;
+
+	sendbuf[0] = protocoll ? 0x12 : 0x11;	//DC2 for protocoll commands, DC1 for commands/data
+	sendbuf[1] = length;
+	bcc = sendbuf[0] + length;
+
+	for( i=0; i<length; i++)
 	{
-		sendbuf[0]=0x12;		//send DC2
-		bcc = 0x12;				
+		bcc += data[i];
+		sendbuf[i+2] = data[i];
 	}
-	else						//Command/Data to the display
-	{
-		sendbuf[0]=0x11;		//send DC1
-		bcc = 0x11;
-	}
-	
-	bcc = bcc + length;			//Add length to checksum
-	sendbuf[1] = length;		//Add length to send buffer
-	
-	for( i=0; i<length; i++)	
-	{
-		bcc = bcc + (*data);	//add to checksum 
-		sendbuf[i+2] = (*data++); //add to send buffer and increment readpointer for next step
-	}
-	
-	sendbuf[length+2] = bcc;				//add checksum to last byte of sendbuffer
-	
-	TWI_MasterWriteRead(&twiLCD, TWI_SLAVE_LCD_W, &sendbuf[0], length+3,readlength);
-	
+	sendbuf[length+2] = bcc;
+
+	return TWI_MasterWriteRead(&twiLCD, TWI_SLAVE_LCD_W, sendbuf, length+3, readlength);
 }
 
 
@@ -443,49 +452,50 @@ unsigned char checkbuf (void)
 /*============================================================================
 Function: 	request_Buffer
 Input:		---
-Output:		
+Output:
 Description:Request buffer information or buffer content
 ============================================================================*/
 unsigned char request_Buffer(unsigned char protocoll)
 {
 	if(protocoll)
 	{
-		
-		//Clear and read the buffer according to fill level information gathered before + 4 stuff bits for ack, dc, lenght, bcc 
-		send_array_smallprot("S",1,TRUE,twiLCD.readData[3]+4);
-		//Decode bcc according to new fill level information, also using 4 stuff bits
+		//Read the buffer according to the fill level gathered before + 4 bytes for ack, dc, length, bcc
+		//The request is limited to the TWI read buffer, a longer answer fails the checksum
+		uint16_t readlength = twiLCD.readData[3] + 4;
+
+		if (readlength > TWIM_READ_BUFFER_SIZE) readlength = TWIM_READ_BUFFER_SIZE;
+		if (!send_array_smallprot((const unsigned char *)"S",1,TRUE,readlength)) return FALSE;
+		//Check the bcc according to the length byte of the received packet, also using 4 extra bytes
 		return receive_decode(twiLCD.readData[2]+4);
 	}
 	else
-	{	
+	{
 		//Here we read the buffer fill level information back, always 6 byte including ack and bcc
-		send_array_smallprot("I",1,TRUE,6);
-		//lets check the bcc value
+		if (!send_array_smallprot((const unsigned char *)"I",1,TRUE,6)) return FALSE;
 		return receive_decode(6);
 	}
-	
 }
 
 
 
 /*============================================================================
 Function: 	receive_decode
-Input:		---
-Output:		---
+Input:		uchar length of the complete answer incl. ack and bcc
+Output:		Bool (true if the checksum matches)
 Discription:decode received data, check if display answered correctly via bcc
 ============================================================================*/
 _Bool receive_decode(unsigned char length)
 {
-	unsigned char bcc=0,i=0;
+	unsigned char bcc=0,i;
+
+	//Never look beyond the bytes actually received
+	if (length < 2 || length > twiLCD.bytesRead) return FALSE;
+
 	//start at [1] to ignore ack signal, also stop 1 before end of array where bcc itself is stored
 	for(i=1; i<length-1; i++)
 	{
 		bcc+=twiLCD.readData[i];
-
 	}
 	//compare calculated bcc with last value in array
-	if(bcc==twiLCD.readData[i])
-	return TRUE;
-	else
-	return FALSE;
+	return bcc == twiLCD.readData[length-1];
 }

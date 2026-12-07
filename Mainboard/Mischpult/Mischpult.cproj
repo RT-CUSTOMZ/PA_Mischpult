@@ -193,12 +193,6 @@
     </ToolchainSettings>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="adc.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="adc.h">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="avr_compiler.h">
       <SubType>compile</SubType>
     </Compile>
@@ -242,12 +236,6 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="dsp.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Mathe.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Mathe.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Mischpult.c">

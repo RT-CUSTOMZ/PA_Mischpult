@@ -266,23 +266,50 @@ _Bool eDIP_touch2(const char * data, unsigned int x1, unsigned int y1, unsigned 
 /*============================================================================
 Function: 	answerdecode
 Input:		---
-Output:		Bool (true if answer is handled, false if not)
-Discription:chooses the right reaction on answers of display
+Output:		Bool (true if at least one answer is handled, false if not)
+Discription:walks through all records of the received packet and chooses the
+			right reaction for each of them
+			Packet: ACK | DC1 | len | records... | bcc
+			Record: ESC | type | count | count data bytes
 ============================================================================*/
 _Bool answerdecode(void)
 {
-	switch(twiLCD.readData[4])
+	const unsigned char *packet = (const unsigned char *)twiLCD.readData;
+	unsigned char end = 3 + packet[2];
+	unsigned char pos = 3;
+	_Bool handled = FALSE;
+
+	//receive_decode() has checked that the whole packet was received
+	while (pos + 3 <= end && packet[pos] == ESC)
+	{
+		unsigned char count = packet[pos + 2];
+
+		if (pos + 3 + count > end) break;
+		if (answerrecord(packet[pos + 1], &packet[pos + 3])) handled = TRUE;
+		pos += 3 + count;
+	}
+	return handled;
+}
+
+
+/*============================================================================
+Function: 	answerrecord
+Input:		uchar type, * uchar data of the record
+Output:		Bool (true if answer is handled, false if not)
+Discription:chooses the right reaction on one answer of the display
+============================================================================*/
+_Bool answerrecord(unsigned char type, const unsigned char *data)
+{
+	switch(type)
 	{
 		//Response from the analog touch panel when a key/switch is pressed. code = down or up code of the
 		//key/switch. It is only transmitted if no touch macro with the number code is defined !
 		case 'A':
-				return react_A();
-				break;
+				return react_A(data);
 		//When a bargraph is set by touch, the current value of the bar no is transmitted. Transmission of the bar value
 		//must be activated (see the 'ESC A Q n1' command).
 		case 'B':
-				return react_B();
-		break;
+				return react_B(data);
 		//After the input port is changed, the new 8-bit value is transmitted. The automatic port scan must be activated.
 		//See the 'ESC Y A n1' command. It is only transmitted when there is no corresponding port/bit macro defined !
 		case 'P':
@@ -345,9 +372,9 @@ Output:		Bool (true if answer is handled, false if not)
 Discription:reacts on touch answers from display, depends on your project,
 			please change it for your purpose
 ============================================================================*/
-_Bool react_A(void)
+_Bool react_A(const unsigned char * data)
 {
-	switch(twiLCD.readData[6])
+	switch(data[0])
 			{
 				case 180:
 				mute(1);
@@ -355,11 +382,18 @@ _Bool react_A(void)
 				break;
 				
 				case 181:
-				volumeup();
+				//Volume up held: louder every 500 ms until release (186)
+				volume_ramp(1);
 				break;
 				
 				case 182:
-				volumedown();
+				//Volume down held: quieter every 500 ms until release (187)
+				volume_ramp(-1);
+				break;
+				
+				case 186:
+				case 187:
+				volume_ramp(0);
 				break;
 				
 				case 185:
@@ -526,6 +560,28 @@ _Bool react_A(void)
 
 
 
+#define DMX_SLIDER_TOP		127		//End value of the DMX bar graphs
+#define DMX_SLIDER_SNAP		3		//Steps from an end that snap to the end
+
+/*============================================================================
+Function: 	dmx_slider_snap
+Input:		uchar bar number, uchar value 0..127
+Output:		uchar value, snapped to 0 or 127 near the ends
+Discription:the last pixels at both ends of the DMX bars can hardly be touched,
+			so values close to an end count as the end and the bar is redrawn
+			completely filled or empty
+============================================================================*/
+static unsigned char dmx_slider_snap(unsigned char nr, unsigned char value)
+{
+	unsigned char snapped = value;
+	
+	if (value >= DMX_SLIDER_TOP - DMX_SLIDER_SNAP) snapped = DMX_SLIDER_TOP;
+	else if (value <= DMX_SLIDER_SNAP) snapped = 0;
+	
+	if (snapped != value) eDIP_BA(nr, snapped);
+	return snapped;
+}
+
 /*============================================================================
 Function: 	react_B
 Input:		---
@@ -533,34 +589,34 @@ Output:		Bool (true if answer is handled, false if not)
 Discription:reacts on bar graph answers from display, depends on your project,
 			please change it for your purpose
 ============================================================================*/
-_Bool react_B(void)
+_Bool react_B(const unsigned char * data)
 {
-	switch(twiLCD.readData[6])
+	switch(data[0])
 			{
 				case 20:
-				setmastervolume(twiLCD.readData[7]);
-				showlevel(twiLCD.readData[7]);
+				setmastervolume(data[1]);
+				showlevel(data[1]);
 				break;
 				
 				
 				case 30: //DMX Brightness Setting
-				level_brightness(twiLCD.readData[7]);
+				level_brightness(dmx_slider_snap(data[0], data[1]));
 				break;
 				
 				case 31: //DMX Frequency Setting
-				frequency(twiLCD.readData[7]);
+				frequency(dmx_slider_snap(data[0], data[1]));
 				break;
 				
 				case 40: //DMX Red color Setting
-				level_red(twiLCD.readData[7]);
+				level_red(dmx_slider_snap(data[0], data[1]));
 				break;
 								
 				case 41: //DMX Green color Setting
-				level_green(twiLCD.readData[7]);
+				level_green(dmx_slider_snap(data[0], data[1]));
 				break;
 								
 				case 42: //DMX Blue color Setting
-				level_blue(twiLCD.readData[7]);
+				level_blue(dmx_slider_snap(data[0], data[1]));
 				break;
 				
 				default:
@@ -571,23 +627,4 @@ _Bool react_B(void)
 	return TRUE;
 }
 
-
-/*============================================================================
-Function: 	react_V
-Input:		---
-Output:		Bool (true if answer is handled, false if not)
-Discription:reacts on send version -> sends it back on scren; 
-			depends on your project, please change it for your purpose
-============================================================================
-_Bool react_V(void)
-{
-	
-	CheckComm(eDIP_FZ(WHITE,BLACK));
-	CheckComm(eDIP_ZF(GENEVA10));
-	
-	
-	
-	return eDIP_ZL(5,205,twiLCD.readbuf[5],twiLCD.readbuf[4]);
-}
-*/
 //---------------------EOF---------------------//

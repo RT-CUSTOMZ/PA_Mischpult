@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: twi_master_driver.h
 * Based on library by Atmel for ATxMega TWI Communication
@@ -47,8 +47,8 @@
 #define TWIM_STATUS_READY              0
 #define TWIM_STATUS_BUSY               1
 
-/*! Global Variables. */
-unsigned char failurecounter; //counts corrupt packages
+/*! Abort a transaction that has not finished after this time (bus hang, missing slave) */
+#define TWIM_TIMEOUT_US                20000
 
 
 /*! Transaction result enumeration. */
@@ -62,9 +62,9 @@ typedef enum TWIM_RESULT_enum {
 	TWIM_RESULT_FAIL             = (0x06<<0),
 } TWIM_RESULT_t;
 
-/*! Buffer size defines */
-#define TWIM_WRITE_BUFFER_SIZE         32
-#define TWIM_READ_BUFFER_SIZE          32
+/*! Buffer size defines, a display packet needs its data plus 3 bytes (DC1/DC2, length, checksum) */
+#define TWIM_WRITE_BUFFER_SIZE         64
+#define TWIM_READ_BUFFER_SIZE          64
 
 
 /*! \brief TWI master driver struct
@@ -85,9 +85,9 @@ typedef struct TWI_Master {
 	register8_t result;                             /*!< Result of transaction */
 }TWI_Master_t;
 
-/* Global variables */
-TWI_Master_t twiLCD;
-TWI_Master_t twiDSP;
+/* Global variables, defined in twi_master_driver.c */
+extern TWI_Master_t twiLCD;
+extern TWI_Master_t twiDSP;
 
 
 void TWI_MasterInit(TWI_Master_t *twi, TWI_t *module, TWI_MASTER_INTLVL_t intLevel, uint8_t baudRateRegisterSetting);
@@ -102,15 +102,15 @@ void TWI_MasterWriteHandler(TWI_Master_t *twi);
 void TWI_MasterReadHandler(TWI_Master_t *twi);
 void TWI_MasterTransactionFinished(TWI_Master_t *twi, uint8_t result);
 
-_Bool send_Command (unsigned char * data, unsigned char length);
-void send_array_smallprot(unsigned char * data, unsigned char length, unsigned char protocoll, unsigned char readlength);
+_Bool send_Command (const unsigned char * data, unsigned char length);
+_Bool send_array_smallprot(const unsigned char * data, unsigned char length, unsigned char protocoll, unsigned char readlength);
 unsigned char checkbuf (void);
 unsigned char request_Buffer(unsigned char protocoll);
 _Bool receive_decode(unsigned char lenght);
 
 
-/* Functions */
-#define CheckComm(var1)		if(!var1){PORTD.OUTSET = PIN5_bm;failurecounter=0;}else{PORTD.OUTCLR = PIN5_bm;}
+/* Error LED on PD5 shows a failed display communication */
+#define CheckComm(var1)		if(!(var1)){PORTD.OUTSET = PIN5_bm;}else{PORTD.OUTCLR = PIN5_bm;}
 
 
 #endif /* TWI_MASTER_DRIVER_H */

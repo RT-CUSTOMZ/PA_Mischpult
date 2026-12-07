@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: dsp.c
 * Everything related to DSP communication
@@ -25,6 +25,7 @@
 #include "dsp.h"
 #include "display.h"
 #include "draw.h"
+#include <util/delay.h>
 
 //Look-Up Table for Volume Control
 const uint32_t lut_volume[115] =
@@ -145,472 +146,223 @@ const uint32_t lut_volume[115] =
 	0x0000001A,
 };
 
+#define VOLUME_STEPS		(sizeof(lut_volume) / sizeof(lut_volume[0]))	//115 entries, index 0 = loudest
+#define VOLUME_QUIETEST		(VOLUME_STEPS - 1)								//-110 dB
+#define VOLUME_0DB			24												//Index of 0 dB
+#define VOLUME_FADE_STEP	4												//LUT entries per fade step
+#define VOLUME_RAMP_TICKS	5												//Volume keys step every 5 x 100 ms
+
+static uint8_t mute_index = VOLUME_0DB;										//Volume to restore when unmuting
+static int8_t ramp_direction;												//Held volume key: 1 = louder, -1 = quieter, 0 = none
+static uint8_t ramp_ticks;
 
 
+//Read a 32 bit register of the DSP, MSB first
+static uint32_t dsp_read32(uint8_t reg)
+{
+	uint32_t value = 0;
+	uint8_t i;
 
+	if (!TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &reg, 1, 4)) return 0;
+	for (i = 0; i < 4; i++)
+	{
+		value = (value << 8) | twiDSP.readData[i];
+	}
+	return value;
+}
+
+
+//Write a 32 bit register of the DSP, MSB first
+static void dsp_write32(uint8_t reg, uint32_t value)
+{
+	uint8_t buf[5] = {reg, value >> 24, value >> 16, value >> 8, value};
+
+	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, buf, 5, 0);
+}
+
+
+//LUT index of a DSP volume value: the first entry that is not louder than the value
+static uint8_t volume_index(uint32_t value)
+{
+	uint8_t i;
+
+	for (i = 0; i < VOLUME_QUIETEST; i++)
+	{
+		if (lut_volume[i] <= value) break;
+	}
+	return i;
+}
+
+
+static uint8_t volume_read_index(void)
+{
+	return volume_index(dsp_read32(volreg));
+}
+
+
+static void volume_write_index(uint8_t index)
+{
+	if (index > VOLUME_QUIETEST) index = VOLUME_QUIETEST;
+	dsp_write32(volreg, lut_volume[index]);
+}
+
+
+//Fade the master volume from one LUT index to another in steps of VOLUME_FADE_STEP
+static void volume_fade(uint8_t from, uint8_t to)
+{
+	int16_t index = from;
+	int8_t step = (to > from) ? VOLUME_FADE_STEP : -VOLUME_FADE_STEP;
+
+	while (index != to)
+	{
+		index += step;
+		if ((step > 0 && index > to) || (step < 0 && index < to)) index = to;
+		volume_write_index(index);
+	}
+}
+
+
+//Switch the audio input: fade out, switch the external mux and the DSP mux, fade back in
 void switchdspinput(uint8_t int_channel, uint8_t ext_channel)
 {
-	uint8_t mux[5] = {muxreg,0x00,0x00,0x00,int_channel};					//Mux Switch mapped by PPS to address 0x23 and 4 bytes long with channel information
-	uint8_t volume[5] = {volreg,0x00,0x00,0x00,0x00};					//PPS mapped address for master volume control
-	static uint32_t startvolume = 0;						//The current volume set in the DSP
-	static uint8_t lut_start = 0;							//Position in Lut_Volume that matches current volume set in DSP
-	static uint8_t currentvolume = 0;						//Lut_Volume position we are currently using during fading actions
-	uint8_t stepsize = 4;							//How fast are we going through the look up table? 
-	uint32_t temp_volume = 0;
-	uint8_t i=0;
-	uint8_t j=0;
+	uint8_t volume = volume_read_index();
 
-	//Read current master volume level from DSP
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 1,4);
-	
-	//Here we fade out the volume
-	//Need to construct a 32 bit integer for volume level calculation from 4 single byte read via I2C from DSP
-	startvolume = twiDSP.readData[0];			//Copy first byte into 32 bit variable startvolume
-	for (i=1;i<4;i++)							//Repeat next steps 3 times starting at i=1 because we need already second bit from DSP
-	{
-	startvolume = startvolume << 8;				//Bit shift by 8 to move already stored information a whole byte to the left
-	startvolume |= twiDSP.readData[i];			//Add via or next byte of DSP volume info to 32 bit variable startvolume
-	}
-	
-	for (lut_start=0;lut_start<115;lut_start++)
-	{
-		if(startvolume == lut_volume[lut_start])
-		{
-		currentvolume = lut_start;
-		break;
-		}
-		
-	}
-	
-	for (i=1;i<31;i++)							//Do the fade outs within a maximum of 30 steps
-	{
-	currentvolume = currentvolume + stepsize;		//Reduce volume via stepping through look up table with step size (4*30 = 120)
-	
-		if (currentvolume >= 114)				//Ensure that step size won't result in negative value
-		{
-			uint8_t volume[5] = {volreg,0x00,0x00,0x00,0x1A};	//Cap lowest master volume to -110 dB
-		
-			//Set lowest master volume level to DSP
-			TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
+	volume_fade(volume, VOLUME_QUIETEST);
 
-			break;
-		} 
-		else
-		{
-			temp_volume = lut_volume[currentvolume];
-			for (j=5;j>0;j--)							//Construct last 4 bytes of array volume[] to be send via I2C to DSP
-			{
-				volume[j-1] = temp_volume;				//Copy 8 Bits of 32 bit value currentvolume into 1 byte of I2C transmission array
-				temp_volume = temp_volume >> 8;			//Shift by 8 to move next byte onto correct place for byte copy 
-			}
-			volume[0] = volreg;							//Add volreg register to first byte of volume array
-			
-			//Send new master volume level to DSP
-			TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-				
-	
-		}
-	
-	
-	}
-	
-	
 	switch(ext_channel)			//Here we switch the external Mux switches
 	{
-		case 1:
-		PORTD.OUTCLR = PIN0_bm;
-		PORTD.OUTCLR = PIN1_bm;
-		break;
-		
 		case 2:
 		PORTD.OUTSET = PIN0_bm;
 		PORTD.OUTCLR = PIN1_bm;
 		break;
-		
+
 		case 3: //USB
 		PORTD.OUTCLR = PIN0_bm;
 		PORTD.OUTSET = PIN1_bm;
 		break;
-		
+
 		case 4:
 		PORTD.OUTSET = PIN0_bm;
 		PORTD.OUTSET = PIN1_bm;
 		break;
-		
+
 		default:
 		PORTD.OUTCLR = PIN0_bm;
 		PORTD.OUTCLR = PIN1_bm;
 		break;
 	}
-	
-	
+
 	//Switch to selected input channel via dsp internal mux switch
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &mux[0], 5,0);
+	dsp_write32(muxreg, int_channel);
 
-	
-		for (i=1;i<31;i++)										//Do the fade ins
-		{
-			currentvolume = currentvolume - stepsize;			//Increase master volume by stepvolume over time
-			
-			if (currentvolume <= lut_start)						//Cap master volume to level it had before fade out was applied
-			{
-				temp_volume = lut_volume[lut_start];
-				for (j=5;j>0;j--)								//Construct last 4 bytes of array volume[] to be send via I2C
- 				{
-					volume[j-1] = temp_volume;					//Copy startvolume into one byte of array
-					temp_volume = temp_volume >> 8;				//Shift start volume values around
-				}
-				volume[0] = volreg;								//Add volume register information to first byte of volume array 
-				//Send original master volume level to DSP
-				TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-				
-				break;
-			}
-			else
-			{
-				temp_volume = lut_volume[currentvolume];
-				for (j=5;j>0;j--)							//Construct last 4 bytes of array volume[] to be send via I2C
-				{
-					volume[j-1] = temp_volume;				//Copy current volume into one byte of array
-					temp_volume = temp_volume >> 8;			//Shift current volume values around
-				}
-				volume[0] = volreg;							//Add volume register information to first byte of volume array
-				//Send new master volume level to DSP
-				TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-
-			}
-
-		}
-
+	volume_fade(VOLUME_QUIETEST, volume);
 }
 
 
+//Master volume as bar graph value 1 (quietest) .. 115 (loudest)
 uint8_t readmastervolume(void)
 {
-	uint8_t volume[1] = {volreg};				//PPS mapped address for master volume control
-	uint32_t mastervolume = 0;
-	uint8_t i;
-
-	//Read current master volume level from DSP
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 1,4);
-
-	
-	//Lets calculate the current volume
-	//Need to construct a 32 bit integer for volume level calculation from 4 single byte read via I2C from DSP
-	mastervolume |= twiDSP.readData[0];				//Copy first byte into 32 bit variable startvolume
-	for (i=1;i<4;i++)							//Repeat next steps 3 times starting at i=1 because we need already second bit from DSP
-	{
-		mastervolume = mastervolume << 8;					//Bit shift by 8 to move already stored information a whole byte to the left
-		mastervolume |= twiDSP.readData[i];			//Add via or next byte of DSP volume info to 32 bit variable startvolume
-	}
-
-
-	//now map master volume to a value between 0 and 100% for touch bar graph 
-	
-	for (i=0;i<115;i++)
-	{
-		if(mastervolume == lut_volume[i])
-		break;
-	}
-	return 115-i;	
+	return VOLUME_STEPS - volume_read_index();
 }
 
 
+//Set master volume from the bar graph value 1 (quietest) .. 115 (loudest)
 void setmastervolume(uint8_t level)
 {
-	uint8_t volume[5] = {volreg,0x00,0x00,0x00,0x00};	
-	uint8_t i = 0;
-	uint32_t temp_volume = 0;
-	
-	
-	temp_volume = lut_volume[115-level];
-	for (i=4;i>0;i--)							//Construct last 4 bytes of array volume[] to be send via I2C
-	{
-		volume[i] = temp_volume;				//Copy current volume into one byte of array
-		temp_volume = temp_volume >> 8;			//Shift current volume values around
-	}
-					
-	//Send new master volume level to DSP
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-					
+	if (level < 1) level = 1;
+	if (level > VOLUME_STEPS) level = VOLUME_STEPS;
+	volume_write_index(VOLUME_STEPS - level);
 }
 
 
 void vumeter(unsigned char update_on)
 {
-	uint8_t vuenable[5]={specenbl,0x00,0x80,0x00,0x00};				//Command to enable the vu meter
-	uint8_t vuread[1]={specenbl};									//Address to read vu meter data from
-	uint8_t vudisable[5]={specenbl,0x00,0x00,0x00,0x00};			//Command to disable the vu meter
+	dsp_write32(DSP_REG_VU, 0x00800000);						//Enable the vu meter
+	_delay_ms(1);												//Give the DSP some time to sample the values internaly
 
+	if (TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, (uint8_t[]){DSP_REG_VU}, 1, 4) && update_on)
+	{
+		eDIP_BA(21,twiDSP.readData[0]);							//Set bar graph left channel to vu meter read value
+		eDIP_BA(22,twiDSP.readData[1]);							//Set bar graph right channel to vu meter read value
+	}
 
-		TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &vuenable[0], 5,0);
-		
-		_delay_ms(1);								//Give the DSP some time to sample the values internaly
-
-		TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &vuread[0], 1,4);
-
-		if (update_on)								//If the bar graph should be updated
-		{
-			eDIP_BA(21,twiDSP.readData[0]);			//Set bar graph left channel to vu meter read value
-			eDIP_BA(22,twiDSP.readData[1]);			//Set bar graph right channel to vu meter read value
-		}
-		
-		TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &vudisable[0], 5,0);
-					
+	dsp_write32(DSP_REG_VU, 0);									//Disable the vu meter
 }
 
 
 void spectrum(unsigned char update_on)
 {
-	uint8_t specenable[5]={vuenbl,0x00,0x80,0x00,0x00};				//Command to enable the spectrum analysis
-	uint8_t speread[1]={vuenbl};									//Address to read spectrum data from
-	uint8_t specdisable[5]={vuenbl,0x00,0x00,0x00,0x00};			//Command to disable the spectrum analysis	
-		
-	
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &specenable[0], 5,0);
-	
-	_delay_ms(1);								//Give the DSP some time to sample the values internaly
+	uint8_t i;
 
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &speread[0], 1,16);
+	dsp_write32(DSP_REG_SPECTRUM, 0x00800000);					//Enable the spectrum analysis
+	_delay_ms(1);												//Give the DSP some time to sample the values internaly
 
-	if (update_on)								//if the spectrum analysis graph should be updated
+	//14 values: first 7 bytes left channel, last 7 bytes right channel
+	if (TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, (uint8_t[]){DSP_REG_SPECTRUM}, 1, 16) && update_on)
 	{
-		eDIP_BA(1,twiDSP.readData[0]);			//Update all 14 values from spectrum analysis
-		eDIP_BA(2,twiDSP.readData[1]);			//First 7 bytes left channel spectrum
-		eDIP_BA(3,twiDSP.readData[2]);			//Last 7 bytes right channel spectrum
-		eDIP_BA(4,twiDSP.readData[3]);
-		eDIP_BA(5,twiDSP.readData[4]);
-		eDIP_BA(6,twiDSP.readData[5]);
-		eDIP_BA(7,twiDSP.readData[6]);
-		eDIP_BA(8,twiDSP.readData[7]);
-		eDIP_BA(9,twiDSP.readData[8]);
-		eDIP_BA(10,twiDSP.readData[9]);
-		eDIP_BA(11,twiDSP.readData[10]);
-		eDIP_BA(12,twiDSP.readData[11]);
-		eDIP_BA(13,twiDSP.readData[12]);
-		eDIP_BA(14,twiDSP.readData[13]);
+		for (i = 0; i < 14; i++)
+		{
+			eDIP_BA(i + 1, twiDSP.readData[i]);
+		}
 	}
-	
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &specdisable[0], 5,0);
+
+	dsp_write32(DSP_REG_SPECTRUM, 0);							//Disable the spectrum analysis
 }
 
 
 void mute(uint8_t mute_on_off)
 {
-	uint8_t volume[5] = {volreg,0x00,0x00,0x00,0x00};			//PPS mapped address for master volume control
-	static uint32_t startvolume = 0;							//The current volume set in the DSP
-	static uint8_t lut_start = 0;								//Position in Lut_Volume that matches current volume set in DSP
-	static uint8_t currentvolume = 0;							//Lut_Volume position we are currently using during fading actions
-	uint8_t stepsize = 4;										//How fast are we going through the look up table?
-	uint32_t temp_volume = 0;
-	uint8_t i=0;
-	uint8_t j=0;
-	
-	if (!mute_on_off)		//Lets unmute audio
+	if (mute_on_off)
 	{
-		for (i=1;i<31;i++)										//Do the fade ins
-		{
-			currentvolume = currentvolume - stepsize;			//Increase master volume by stepvolume over time
-			
-			if (currentvolume <= lut_start)						//Cap master volume to level it had before fade out was applied
-			{
-				temp_volume = lut_volume[lut_start];
-				for (j=4;j>0;j--)								//Construct last 4 bytes of array volume[] to be send via I2C
-				{
-					volume[j] = temp_volume;					//Copy startvolume into one byte of array
-					temp_volume = temp_volume >> 8;				//Shift start volume values around
-				}
-				//Send original master volume level to DSP
-				TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-				break;
-			}
-			else
-			{
-				temp_volume = lut_volume[currentvolume];
-				for (j=4;j>0;j--)								//Construct last 4 bytes of array volume[] to be send via I2C
-				{
-					volume[j] = temp_volume;					//Copy current volume into one byte of array
-					temp_volume = temp_volume >> 8;				//Shift current volume values around
-				}
-				//Send new master volume level to DSP
-				TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-			}
-		}
-	update_levels();		//And also restore the volume information and slider	
-	} 
-	
-	
+		mute_index = volume_read_index();						//Remember the volume for unmuting
+		volume_fade(mute_index, VOLUME_QUIETEST);
+		clear_area(2,145,90,165);								//Clear all level information before writing new values
+		show_mute();											//write "Muted" as level information while mute is on
+	}
 	else
 	{
-		TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 1,4);
-
-		//Here we fade out the volume
-		//Need to construct a 32 bit integer for volume level calculation from 4 single byte read via I2C from DSP
-		startvolume = twiDSP.readData[0];						//Copy first byte into 32 bit variable startvolume
-		for (i=1;i<4;i++)										//Repeat next steps 3 times starting at i=1 because we need already second bit from DSP
-			{
-				startvolume = startvolume << 8;						//Bit shift by 8 to move already stored information a whole byte to the left
-				startvolume |= twiDSP.readData[i];					//Add via or next byte of DSP volume info to 32 bit variable startvolume
-			}
-			
-		for (lut_start=0;lut_start<115;lut_start++)
-		{
-			if(startvolume == lut_volume[lut_start])
-			{
-				currentvolume = lut_start;
-				break;
-			}
-		}
-				
-		for (i=1;i<31;i++)										//Do the fade outs within a maximum of 30 steps
-		{
-			currentvolume = currentvolume + stepsize;			//Reduce volume via stepping through look up table with step size (4*30 = 120)
-				
-			if (currentvolume >= 114 - stepsize)				//Ensure that step size won't result in negative value
-			{
-				uint8_t volume[5] = {volreg,0x00,0x00,0x00,0x1A};	//Cap lowest master volume to -110 dB
-				
-				//Set lowest master volume level to DSP
-				TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-					
-				break;
-			}
-			else
-			{
-				temp_volume = lut_volume[currentvolume];
-				for (j=4;j>0;j--)								//Construct last 4 bytes of array volume[] to be send via I2C to DSP
-				{
-					volume[j] = temp_volume;					//Copy 8 Bits of 32 bit value currentvolume into 1 byte of I2C transmission array
-					temp_volume = temp_volume >> 8;				//Shift by 8 to move next byte onto correct place for byte copy
-				}
-					
-				//Send new master volume level to DSP
-				TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-			}
-		}
-	clear_area(2,145,90,165);									//Clear all level information before writing new values
-	show_mute();												//write "Muted" as level information while mute is on
-	}
-}
-
-void volumeup()
-{
-	uint8_t volume[5] = {volreg,0x00,0x00,0x00,0x00};			//PPS mapped address for master volume control
-	static uint32_t startvolume = 0;							//The current volume set in the DSP
-	static uint8_t lut_start = 0;								//Position in Lut_Volume that matches current volume set in DSP
-	static uint8_t currentvolume = 0;							//Lut_Volume position we are currently using during fading actions
-	uint32_t temp_volume = 0;
-	uint8_t i=0;
-	uint8_t j=0;
-	
-	
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 1,4);
-			
-			
-	//Get to know where from which volume we are starting
-	//Need to construct a 32 bit integer for volume level calculation from 4 single byte read via I2C from DSP
-	startvolume = twiDSP.readData[0];						//Copy first byte into 32 bit variable startvolume
-	for (i=1;i<4;i++)										//Repeat next steps 3 times starting at i=1 because we need already second bit from DSP
-	{
-		startvolume = startvolume << 8;						//Bit shift by 8 to move already stored information a whole byte to the left
-		startvolume |= twiDSP.readData[i];					//Add via or next byte of DSP volume info to 32 bit variable startvolume
-	}
-			
-	for (lut_start=0;lut_start<115;lut_start++)
-	{
-		if(startvolume == lut_volume[lut_start])
-		{
-		currentvolume = lut_start;
-		break;	
-		}
-	}
-		
-		
-	while(currentvolume > 0)
-	{
-		currentvolume = currentvolume - 1;
-		
-		temp_volume = lut_volume[currentvolume];
-		for (j=5;j>0;j--)								//Construct last 4 bytes of array volume[] to be send via I2C to DSP
-		{
-			volume[j-1] = temp_volume;					//Copy 8 Bits of 32 bit value currentvolume into 1 byte of I2C transmission array
-			temp_volume = temp_volume >> 8;				//Shift by 8 to move next byte onto correct place for byte copy
-		}
-		volume[0] = volreg;
-					
-		//Send new master volume level to DSP
-		TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-					
-		
-		update_levels();
-		_delay_ms(500);
-		
-		if (!(PORTD.IN & (1<<6)))										//wait for SBUF signal from display to get low
-		{
-			break;
-		}
-		
+		volume_fade(volume_read_index(), mute_index);
+		update_levels();										//And also restore the volume information and slider
 	}
 }
 
 
-void volumedown()
+//Volume key pressed (1 = louder, -1 = quieter) or released (0), the first step happens immediately
+void volume_ramp(int8_t direction)
 {
-	
-	uint8_t volume[5] = {volreg,0x00,0x00,0x00,0x00};			//PPS mapped address for master volume control
-	static uint32_t startvolume = 0;							//The current volume set in the DSP
-	static uint8_t lut_start = 0;								//Position in Lut_Volume that matches current volume set in DSP
-	static uint8_t currentvolume = 0;							//Lut_Volume position we are currently using during fading actions
-	uint32_t temp_volume = 0;
-	uint8_t i=0;
-	uint8_t j=0;
-	
-	
-	TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 1,4);
+	ramp_direction = direction;
+	ramp_ticks = 0;
+	if (direction) volume_task();
+}
 
-	
-	//Get to know where from which volume we are starting
-	//Need to construct a 32 bit integer for volume level calculation from 4 single byte read via I2C from DSP
-	startvolume = twiDSP.readData[0];						//Copy first byte into 32 bit variable startvolume
-	for (i=1;i<4;i++)										//Repeat next steps 3 times starting at i=1 because we need already second bit from DSP
-	{
-		startvolume = startvolume << 8;						//Bit shift by 8 to move already stored information a whole byte to the left
-		startvolume |= twiDSP.readData[i];					//Add via or next byte of DSP volume info to 32 bit variable startvolume
-	}
-	
-	for (lut_start=0;lut_start<115;lut_start++)
-	{
-		if(startvolume == lut_volume[lut_start])
-			{
-				currentvolume = lut_start;
-				break;
-			}
 
+//Call every 100 ms: steps the volume while a volume key is held
+void volume_tick(void)
+{
+	if (ramp_direction && ++ramp_ticks >= VOLUME_RAMP_TICKS)
+	{
+		ramp_ticks = 0;
+		volume_task();
 	}
-	
-	
-	
-    while(currentvolume < 114)
-    {
-	    currentvolume = currentvolume + 1;
-	    
-	    temp_volume = lut_volume[currentvolume];
-	    for (j=5;j>0;j--)								//Construct last 4 bytes of array volume[] to be send via I2C to DSP
-	    {
-		    volume[j-1] = temp_volume;					//Copy 8 Bits of 32 bit value currentvolume into 1 byte of I2C transmission array
-		    temp_volume = temp_volume >> 8;				//Shift by 8 to move next byte onto correct place for byte copy
-	    }
-	    volume[0] = volreg;
-		
-	    //Send new master volume level to DSP
-	    TWI_MasterWriteRead(&twiDSP, TWI_SLAVE_DSP_W, &volume[0], 5,0);
-		
-		update_levels();
-		_delay_ms(500);
-		
-		if (!(PORTD.IN & (1<<6)))										//wait for SBUF signal from display to get low
-		{
-			break;
-		}
-    }
+}
+
+
+//One step of the held volume key
+void volume_task(void)
+{
+	uint8_t index = volume_read_index();
+
+	if (ramp_direction > 0 && index > 0)
+	{
+		volume_write_index(index - 1);
+	}
+	else if (ramp_direction < 0 && index < VOLUME_QUIETEST)
+	{
+		volume_write_index(index + 1);
+	}
+	else
+	{
+		return;
+	}
+	update_levels();
 }

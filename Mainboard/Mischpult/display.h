@@ -12,7 +12,7 @@
 *
 *
 * Main Project: PA Mischpult
-* Based on ATxMega256A3U µController
+* Based on ATxMega256A3U ÂµController
 *
 * Module: display.h
 * Based on library by Electronic Assembly for TFT Touchscreen
@@ -28,8 +28,9 @@
 #define _eDIPTFT32
 //#define _eDIPTFT43
 
-//define the max length of chars in strings you want to output (take care of your stacksize)
-#define MAX_STRING 48
+//define the max length of chars in strings you want to output
+//The largest command (touch area, 14 bytes + string) plus 3 protocol bytes must fit into TWIM_WRITE_BUFFER_SIZE (64)
+#define MAX_STRING 40
 
 //---------------define constants---------------//
 //Dimension
@@ -103,7 +104,7 @@
 	//graphic commands
 		//display commands (effect entire display)
 #define eDIP_FD(fg, bg)	eDIP_command2("FD", fg, bg)	//#FD=Set display color: #FD fg,bg  (foreground color fg=1..32; background color bg=1..32)
-#define eDIP_DO(n1)		eDIP_command1("DO",n1);		//#DO=Set display orientation: #DO n1  (Display orientation n1: 0=0°; 1=90°; 2=180°; 3=270°)
+#define eDIP_DO(n1)		eDIP_command1("DO",n1);		//#DO=Set display orientation: #DO n1  (Display orientation n1: 0=0Â°; 1=90Â°; 2=180Â°; 3=270Â°)
 #define eDIP_DL() 		eDIP_command("DL")			//#DL=Delete display: #DL  (Fill display contents with display background color)
 #define eDIP_DS() 		eDIP_command("DS")			//#DS=Fill display: #DS  (Fill display contents with display foreground color)
 #define eDIP_DF(c)		eDIP_command1("DF", c)		//#DF=Fill display with color: #DF fg  (Fill display contents with color fg=1..32)
@@ -114,7 +115,7 @@
 #define eDIP_ZZ(x, y)	eDIP_command2("ZZ", x, y)	//#ZZ=Font zoom factor: #ZZ n1,n2  (n1=X-Zoom factor 1x..8x;  n2=Y-Zoom factor 1x..8x)
 #define eDIP_ZY(lr, tb)	eDIP_command2("ZY", lr, tb) //#ZY=Add char width/height: #ZY n1,n2  (adds n1=0..15 dots at left/right and n2=0..15 dots at top/bottom of each character)
 #define eDIP_ZJ(x)		eDIP_command1("ZJ",x);		//#ZJ=Space width: #ZJ n1  (n1=0: use original space from font; n1=1: same width as numbers; n1>=2: width in dots)
-#define eDIP_ZW(x)		eDIP_command1("ZW",x);		//#ZW=Text angle: #ZW n1  (Text output angle n1: 0=0°; 1=90°; 2=180°; 3=270°)
+#define eDIP_ZW(x)		eDIP_command1("ZW",x);		//#ZW=Text angle: #ZW n1  (Text output angle n1: 0=0Â°; 1=90Â°; 2=180Â°; 3=270Â°)
 #define eDIP_ZL(x,y,string,len)	eDIP_string("ZL", x, y, string, len) //#ZL=Output string left justified: #ZL xx1,yy1,"Text"  (A string is output to xx1,yy1 several lines are separated by '|')
 #define eDIP_ZC(x,y,string,len)	eDIP_string("ZC", x, y, string, len) //#ZC=Output string centered: #ZC xx1,yy1,"Text"  (A string is output to xx1,yy1 several lines are separated by '|')
 #define eDIP_ZR(x,y,string,len)	eDIP_string("ZR", x, y, string, len) //#ZR=Output string right justified: #ZR xx1,yy1,"Text"  (A string is output to xx1,yy1 several lines are separated by '|')
@@ -137,14 +138,14 @@
 #define eDIP_RM(x1,y1,x2,y2,n1)	eDIP_draw("RM", x1, y1, x2, y2, n1, 0, 4*2+1)//#RM=Area with fill pattern: #RM xx1,yy1,xx2,yy2,n1  (Draw an area from xx1,yy1 to xx2,yy2 with pattern n1)
 #define eDIP_RO(x1,y1,x2,y2,n1)	eDIP_draw("RO", x1, y1, x2, y2, n1, 0, 4*2+1)//#RO=Draw box: #RO xx1,yy1,xx2,yy2,n1  (Draw a rectangle xx1,yy1 to xx2,yy2 with fill pattern n1)
 #define eDIP_FR(c1,c2,c3)		eDIP_command3("FR", c1, c2, c3)				 //#FR=Set border colors: #FR f1,f2,f3  (f1..f3=1..32 or 0=transparent; f1=frame outside; f2=frame inside; f3=filling)
-#define eDIP_RE(n1, n2)			eDIP_command2("RE", n1, n2)					 //#RE=Set frametype: #RE n1,n2  (n1=1..255: set frame type; n2=frameangle 0=0°; 1=90°; 2=180°; 3=270°)
+#define eDIP_RE(n1, n2)			eDIP_command2("RE", n1, n2)					 //#RE=Set frametype: #RE n1,n2  (n1=1..255: set frame type; n2=frameangle 0=0Â°; 1=90Â°; 2=180Â°; 3=270Â°)
 #define eDIP_RR(x1,y1,x2,y2,nr)	eDIP_draw("RR", x1, y1, x2, y2, nr, 0, 4*2+1)	 //#RR=Draw frame: #RR xx1,yy1,xx2,yy2  (Draw a frame from xx1,yy1 to xx2,yy2)
 
 	//Bitmap/Animation commands
 		//Bitmap commands
 #define eDIP_FU(fg,bg)	eDIP_command2("FU", fg, bg) //#FU=Set bitmap color: #FU fg,bg  (fg=foreground- bg=background-color for monochrome bitmaps; fg/bg=palette 1..32 or 0=transparent)
 #define eDIP_UZ(x,y)	eDIP_command2("UZ", x, y)	//#UZ=Image zoom factor: #UZ n1,n2  (n1=X-Zoom factor 1x..8x;  n2=Y-Zoom factor 1x..8x)
-#define eDIP_UW(n1)		eDIP_command1("UW", n1)		//#UW=Image angle: #UW n1  (Image output angle n1: 0=0°; 1=90°; 2=180°; 3=270°)
+#define eDIP_UW(n1)		eDIP_command1("UW", n1)		//#UW=Image angle: #UW n1  (Image output angle n1: 0=0Â°; 1=90Â°; 2=180Â°; 3=270Â°)
 #define eDIP_UX(n1)		eDIP_command1("UX", n1)		//#UX=Image mirror: #UX n1  (mirror Image: n1=0 normal output; n1=1 mirror image horizontal)
 #define eDIP_UT(n1)		eDIP_command1("UT", n1)		//#UT=Transparency bitmap color: #UT n1 (n1=0 no transparency; n1=1 top left dot; n1=2 use defined color; n1=3 replace by background)
 #define eDIP_UI(x1,y1,nr)	eDIP_draw("UI", x1, y1, nr, 0, 0, 0, 2*2+1) //#UI=Load internal image: #UI xx1,yy1,n1  (Load internal image number n1=0..255 from DATA-FLASH to xx1,yy1)
@@ -191,16 +192,16 @@
 	//Touch Panel
 		//touch presets
 #define eDIP_FE(n1,n2,n3,s1,s2,s3)	eDIP_command6("FE", n1, n2, n3, s1, s2, s3,6)//#FE=Set touchborder colors: #FE n1,n2,n3,s1,s2,s3  (n1..n3=normal s1..s3=for selection (0..32); 1=frame outside;2=inside;3=filling)
-#define eDIP_AE(n1, n2)				eDIP_command2("AE", n1, n2)		   //#AE=Touch frame: #AE n1,n2  (n1=1..255: frame type for touch keys/switches; n1=0:no frame; n2=frameangle 0=0°;1=90°;2=180°;3=270°)
+#define eDIP_AE(n1, n2)				eDIP_command2("AE", n1, n2)		   //#AE=Touch frame: #AE n1,n2  (n1=1..255: frame type for touch keys/switches; n1=0:no frame; n2=frameangle 0=0Â°;1=90Â°;2=180Â°;3=270Â°)
 #define eDIP_FC(nf,nb,sf,sb)		eDIP_command4("FC", nf, nb, sf, sb)//#FC=Set touchbutton colors: #FC nf,nb,sf,sb  (monochrome: n.=normal; s.=for selection .f=foreground-; .b=background-color 0..32)
-#define eDIP_AC(n1,n2,n3,n4)		eDIP_command4("AC", n1, n2, n3, n4)//#AC=Touch button: #AC n1,n2,n3,n4  (button number n1=0..255; n2=angle 0=0°;1=90°;2=180°;3=270°; n1=X-zoom 1x..8x; n2=Y-zoom 1x..8x)
+#define eDIP_AC(n1,n2,n3,n4)		eDIP_command4("AC", n1, n2, n3, n4)//#AC=Touch button: #AC n1,n2,n3,n4  (button number n1=0..255; n2=angle 0=0Â°;1=90Â°;2=180Â°;3=270Â°; n1=X-zoom 1x..8x; n2=Y-zoom 1x..8x)
 #define eDIP_AR(no)					eDIP_command1("AR", no)	//#AR=Define radiogroup: #AR n1  (n1=1..255: next switch definitions will join to group n1; n1=0 next def. are free of all groups)
 		//label font presets
 #define eDIP_FA(nf, sf)				eDIP_command2("FA", nf, sf)	//#FA=Set touchstring color: #FA n1,s2  (n1=normal textcolor; s2=textcolor for selection; n1/s2=palette 1..32)
 #define eDIP_AF(no)					eDIP_command1("AF", no)		//#AF=Touchlabel font: #AF n1  (Set font with the number n1=0..255 for touch key label)
 #define eDIP_AZ(x, y)				eDIP_command2("AZ", x, y)	//#AZ=Touchlabel zoom: #AZ n1,n2  (n1=X-zoom factor 1x..8x; n2=Y-zoom factor 1x..8x)
 #define eDIP_AY(x, y)				eDIP_command2("AY", x, y)	//#AY=Touchlabel char width/height: #AY n1,n2  (adds n1=0..15 dots at left/right and n2=0..15 dots at top/bottom of each character)
-#define eDIP_AW(n1)					eDIP_command1("AW", n1)		//#AW=Touchlabel angle: #AW n1  (Touchtext output angle n1: 0=0°; 1=90°; 2=180°; 3=270°)
+#define eDIP_AW(n1)					eDIP_command1("AW", n1)		//#AW=Touchlabel angle: #AW n1  (Touchtext output angle n1: 0=0Â°; 1=90Â°; 2=180Â°; 3=270Â°)
 #define eDIP_AO(n1, n2)				eDIP_command2("AO", n1, n2)	//#AO=Touchlabel offset for selection: #AO n1,n2  (n1=X-offset; n2=Y-offset; n1,n2=0..7 +8 for negative direction)
 		//define touch areas
 #define eDIP_AT(x1,y1,x2,y2,dc,uc,string, len)	eDIP_touch1("AT", x1, y1, x2, y2, dc, uc, string, len)	//#AT=Define touch key: #AT xx1,yy1,xx2,yy2,down,up,"text"  (xx1,yy1,xx2,yy2=rectangle; down:ONcode; up:OFFcode; down/up=0 ignore)
@@ -252,9 +253,9 @@
 //Use this funciton only as example, you should manipulate or change them for
 //your purpose.
 _Bool answerdecode	(void); //called everytime if any answer is available
-_Bool react_A		(void); //called if touch button is activated
-_Bool react_B		(void); //called if bar graph is touched
-_Bool react_V		(void); //called if version is send
+_Bool answerrecord	(unsigned char type, const unsigned char * data); //called for every record of an answer
+_Bool react_A		(const unsigned char * data); //called if touch button is activated, data[0] = key code
+_Bool react_B		(const unsigned char * data); //called if bar graph is touched, data[0] = bar number, data[1] = value
 
 //--------------internal function--------------//
 // do not use directly, use instead macro functions listed above

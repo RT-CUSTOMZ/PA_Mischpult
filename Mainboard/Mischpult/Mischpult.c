@@ -35,12 +35,11 @@
 #include "dmx_tx.h"
 #include "dmx_rx.h"
 #include "dmx_compose.h"
-#include "adc.h"
 #include "UART.h"
-#include "Mathe.h"
 
-_Bool update_equilizer =0;
-_Bool update_spectrum = 0;
+//Set every 100 ms by Timer C0, volatile because they are changed inside the ISR
+volatile _Bool update_equilizer = 0;
+volatile _Bool update_volume = 0;
 
 /*
  * Clock_init
@@ -175,19 +174,18 @@ while(1)															//now we can read buttons back
 		spectrum(1);												//Read and update display spectrum graphs
 
 	}
+	if (update_volume)												//Step the volume while a volume key is held
+	{
+		update_volume = 0;
+		volume_tick();
+	}
 	dmx_compose();													//Build the next DMX output frames when the transmitter is ready
 	if (!(PORTD.IN & (1<<6)))										//wait for SBUF signal from display to get low to indicate touch interaction
 	{
-		
-		if(checkbuf())												//check display transmission buffer
+		//Only decode when the display really delivered data (2 = nothing to read, the buffer then holds the fill level answer)
+		if(checkbuf() == TRUE)										//check display transmission buffer
 		{
-			if(answerdecode())
-			{
-				CheckComm(1);										//Display answers right
-			}
-			else
-			CheckComm(0);											//Display not answering
-			
+			CheckComm(answerdecode());								//Error LED if the answer could not be handled
 		}
 	}
 }
@@ -204,7 +202,7 @@ ISR(TWIE_TWIM_vect)
 
 
 /*
-* TWIE Master Interrupt Vector
+* TWIC Master Interrupt Vector
 * DSP I2C Communication
 */
 ISR(TWIC_TWIM_vect)
@@ -214,7 +212,7 @@ ISR(TWIC_TWIM_vect)
 
 //Interrupt Service routing of TC0 executed every 100ms
 ISR(TCC0_OVF_vect){
-	update_equilizer = 1;								//Allow update of equalizer and visualizer in main loop	
-	update_spectrum = 1;								//Allow update of spectrum analysis in main loop
+	update_equilizer = 1;								//Allow update of equalizer and visualizer in main loop
+	update_volume = 1;									//Allow the next step of a held volume key in main loop
 	dmx_rx_tick();										//Count time since the last received DMX frame
 }

@@ -45,7 +45,7 @@ void UsartC0_init(void){
 	USARTC0.BAUDCTRLB =(0 << USART_BSCALE0_bp)|(07 >> 8);
 	// No RX interrupt, received bytes are fetched by DMA (dmx_rx.c)
 	USARTC0.CTRLA = (USARTC0.CTRLA & ~USART_RXCINTLVL_gm) | USART_RXCINTLVL_OFF_gc;
-	// activate USARTC1
+	// activate USARTC0
 	USARTC0.CTRLB = USART_TXEN_bm | USART_RXEN_bm;
 }
 

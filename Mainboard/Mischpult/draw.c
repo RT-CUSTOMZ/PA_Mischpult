@@ -351,27 +351,15 @@ _Bool draw_setup_menu(void)
 }
 
 
-//Show level value in dB underneath Master Volume
+//Show level value in dB underneath Master Volume, level = master volume bar value 1..115 (91 = 0 dB)
 _Bool showlevel(uint8_t level)
 {
-	if (level > 91)									//All values over 91 are positive dB values
-	{
-		eDIP_ZL(10,150,"+",1);						//Write a "+" to the screen
-		eDIP_ZL(20,150,lut_pegel[115-level],3);		//Look up dB value based on volume level index
-		eDIP_ZL(45,150,"dB",2);						//Write dB after the numeric value for OCD reasons
-	} 
-	else if (level < 91)							//All values over 91 are negative dB values
-	{
-		eDIP_ZL(10,150,"-",1);
-		eDIP_ZL(20,150,lut_pegel[115-level],3);
-		eDIP_ZL(45,150,"dB",2);
-	}
-	else											//Position 90 of the LUT equals 0dB which does not need a sign
-	{
-		eDIP_ZL(10,150," ",1);
-		eDIP_ZL(20,150,lut_pegel[115-level],3);
-		eDIP_ZL(45,150,"dB",2);
-	}
+	if (level < 1) level = 1;						//Keep the LUT index within 0..114
+	if (level > 115) level = 115;
+
+	eDIP_ZL(10,150,(level > 91) ? "+" : (level < 91) ? "-" : " ",1);	//Sign of the dB value, 0 dB has none
+	eDIP_ZL(20,150,lut_pegel[115-level],3);		//Look up dB value based on volume level index
+	eDIP_ZL(45,150,"dB",2);
 	return 1;
 }
 
