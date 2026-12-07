@@ -31,6 +31,10 @@ _Bool draw_basic_frame(uint8_t menu);
 _Bool draw_audio_menu(void);
 _Bool draw_dmx_menu(void);
 _Bool draw_setup_menu(void);
+_Bool draw_version(void);
+
+//Firmware version shown on the setup page together with the build date
+#define FW_VERSION "1.0"
 _Bool showlevel(uint8_t level);
 _Bool update_levels(void);
 _Bool show_mute(void);

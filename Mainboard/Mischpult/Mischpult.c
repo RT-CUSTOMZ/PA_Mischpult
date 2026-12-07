@@ -12,6 +12,10 @@
 *
 *
 * Main Project: PA Mischpult
+*
+* V1.0 - 07.12.2026
+* by Deadeye5589
+*
 * Based on ATxMega256A3U µController
 *
 * Module: Mischpult.c

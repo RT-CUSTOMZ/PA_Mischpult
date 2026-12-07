@@ -27,6 +27,7 @@
 #include "dmx_compose.h"
 #include <avr/io.h>
 #include <stdio.h>
+#include <string.h>
 #include <util/delay.h>
 
 unsigned char  pushed_audio = 191;			//Remember which Audio Source was selected
@@ -344,9 +345,33 @@ _Bool draw_setup_menu(void)
 	eDIP_AR(0);
 	
 	eDIP_AP(internal_dmx_source,1);
-	
+
+	draw_version();
+
 	selected_menu = 3;
 	
+	return 1;
+}
+
+
+//Firmware version and build date bottom left on the setup page, e.g. "V1.0  07.12.2026"
+_Bool draw_version(void)
+{
+	static const char months[] = "JanFebMarAprMayJunJulAugSepOctNovDec";
+	const char *date = __DATE__;							//"Mmm dd yyyy", set by the compiler
+	char text[20];
+	uint8_t month = 1;
+	uint8_t i;
+
+	for (i = 0; i < 12; i++)
+	{
+		if (date[0] == months[i*3] && date[1] == months[i*3+1] && date[2] == months[i*3+2]) month = i + 1;
+	}
+
+	sprintf(text, "V%s  %c%c.%02u.%s", FW_VERSION, (date[4] == ' ') ? '0' : date[4], date[5], month, &date[7]);
+	//Bottom left, 10 px from the left and bottom border (text height of the default font ~13 px)
+	eDIP_ZL(10,YPIXEL - 10 - 13,text,strlen(text));
+
 	return 1;
 }
 
