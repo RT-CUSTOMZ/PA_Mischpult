@@ -1,0 +1,280 @@
+eDIPTFT43-A "Line-recorder" ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 ; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+GRID = 10
+
+;-------------------------------------------------------------------------------
+
+MnPowerOn = 0
+
+PowerOnMakro:; wird nach dem Einschalten ausgeführt
+#MN MnPowerOn
+
+ResetMakro:; wird nach einem externen Reset ausgeführt
+#MN MnPowerOn
+
+WatchdogMakro:; wird nach einem Fehlerfall/Timeout >500ms ausgeführt
+#MN MnPowerOn
+
+BrownOutMakro:; wird nach einem Spannungseinbruch <3V ausgeführt
+#MN MnPowerOn
+
+;-------------------------------------------------------------------------------
+;include pictures and buttons
+Path <..\..\..\bitmaps\color\>
+
+LOGO = 1 ; define constants makes it easier to use
+Picture: LOGO <ea logo making things easy black.bmp>; double click to open
+
+RadioBut = 1
+Button: RadioBut  <button\RadioButton95x20_0.bmp>,<button\RadioButton95x20_1.bmp>
+;-------------------------------------------------------------------------------
+;information: this example shows the difference between drawing stright lines and drawing a graph directly. 
+;The difference is hardly remarkable looking at execution time.
+;But, if you have to send the values via an interface you will see a great difference.
+
+
+;constants for grid
+pitch=10
+xs=10
+x=xs
+xb=120
+xe=XPIXEL-BUTTON_W(RadioBut)-pitch
+ys=PICTURE_H(LOGO)+10
+yh=(YMAX-ys)
+arraypitch=xe/20
+
+
+
+Makro: MnPowerOn
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+#TC 0; Cursor invisible
+yoff = 10
+#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO; place Picture no. 1
+; draw a centered line directly beneath the picture:
+#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+#MN GRID
+
+; define constants for radio group
+x=xe+pitch
+y=ys
+#AF CHICAGO14 ;set font for touch
+#FA WHITE, YELLOW; set color for touch font
+#AC RadioBut, 0, 1, 1 ; use radiobutton
+#AR 1; define first group
+#AJ x,y,1,0,"CLine" ;place touch button
+y+=BUTTON_H(RadioBut)+pitch
+#AJ x,y,2,0,"Graph"
+#AR 0; end of first group
+
+
+Macro: GRID
+x=xs
+#RL x,ys, xe+pitch-1, YMAX
+#FG GREY,BLACK; set line color
+; draw vertical lines
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+x+=arraypitch
+#GD x,ys,x,ys+yh
+; draw horizontal lines
+x=xs
+y=ys
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+y+=arraypitch
+#GD x,y,xe,y
+
+
+
+;-------------------------------------------------------------------------------
+TouchMakro: 1 ;draw graph as lines ( use continue stright lines)
+#MN GRID
+#FG YELLOW,BLACK ; set color for lines
+#GS  xs + 0 ,  247 ; set start point
+#GW  xs + 3 ,  237 ;draw line
+#GW  xs + 6 ,  95
+#GW  xs + 9 ,  155
+#GW  xs + 12 , 155
+#GW  xs + 15 , 173
+#GW  xs + 18 , 176
+#GW  xs + 21 , 104
+#GW  xs + 24 , 252
+#GW  xs + 27 , 213
+#GW  xs + 30 , 252
+#GW  xs + 33 , 172
+#GW  xs + 36 , 147
+#GW  xs + 39 , 240
+#GW  xs + 42 , 188
+#GW  xs + 45 , 210
+#GW  xs + 48 , 154
+#GW  xs + 51 , 235
+#GW  xs + 54 , 164
+#GW  xs + 57 , 215
+#GW  xs + 60 , 214
+#GW  xs + 63 , 177
+#GW  xs + 66 , 250
+#GW  xs + 69 , 211
+#GW  xs + 72 , 160
+#GW  xs + 75 , 102
+#GW  xs + 78 , 172
+#GW  xs + 81 , 111
+#GW  xs + 84 , 248
+#GW  xs + 87 , 169
+#GW  xs + 90 , 206
+#GW  xs + 93 , 205
+#GW  xs + 96 , 116
+#GW  xs + 99 , 192
+#GW  xs + 102 ,211
+#GW  xs + 105 ,134
+#GW  xs + 108 ,154
+#GW  xs + 111 ,150
+#GW  xs + 114 ,184
+#GW  xs + 117 ,198
+#GW  xs + 120 ,158
+#GW  xs + 123 ,124
+#GW  xs + 126 ,210
+#GW  xs + 129 ,203
+#GW  xs + 132 ,92
+#GW  xs + 135 ,195
+#GW  xs + 138 ,231
+#GW  xs + 141 ,201
+#GW  xs + 144 ,104
+#GW  xs + 147 ,234
+#GW  xs + 150 ,103
+#GW  xs + 153 ,147
+#GW  xs + 156 ,188
+#GW  xs + 159 ,113
+#GW  xs + 162 ,231
+#GW  xs + 165 ,172
+#GW  xs + 168 ,113
+#GW  xs + 171 ,108
+#GW  xs + 174 ,123
+#GW  xs + 177 ,159
+#GW  xs + 180 ,156
+#GW  xs + 183 ,211
+#GW  xs + 186 ,238
+#GW  xs + 189 ,198
+#GW  xs + 192 ,137
+#GW  xs + 195 ,209
+#GW  xs + 198 ,246
+#GW  xs + 201 ,198
+#GW  xs + 204 ,250
+#GW  xs + 207 ,162
+#GW  xs + 210 ,100
+#GW  xs + 213 ,239
+#GW  xs + 216 ,170
+#GW  xs + 219 ,113
+#GW  xs + 222 ,145
+#GW  xs + 225 ,205
+#GW  xs + 228 ,102
+#GW  xs + 231 ,98
+#GW  xs + 234 ,203
+#GW  xs + 237 ,252
+#GW  xs + 240 ,127
+#GW  xs + 243 ,152
+#GW  xs + 246 ,93
+#GW  xs + 249 ,106
+#GW  xs + 252 ,156
+#GW  xs + 255 ,150
+#GW  xs + 258 ,125
+#GW  xs + 261 ,96
+#GW  xs + 264 ,205
+#GW  xs + 267 ,110
+#GW  xs + 270 ,197
+#GW  xs + 273 ,103
+#GW  xs + 276 ,97
+#GW  xs + 279 ,241
+#GW  xs + 282 ,221
+#GW  xs + 285 ,215
+#GW  xs + 288 ,150
+#GW  xs + 291 ,211
+#GW  xs + 294 ,178
+#GW  xs + 297 ,179
+
+
+
+TouchMakro: 2
+#MN GRID
+#FG GREEN,BLACK ; set color for lines
+#GS  xs + 0 ,  247 ; set start point
+;draw graph in x-steps of 3. Wee need the command two times, because the parameters exeed the limit of 255 values
+#GX 3, 237, 95, 155, 155, 173, 176, 104, 252, 213, 252, 172, 147, 240, 188, 210, 154, 235, 164, 215, 214, 177, 250, 211, 160, 102, 172, 111, 248, 169, 206, 205, 116, 192, 211, 134, 154, 150, 184, 198, 158, 124, 210, 203, 92, 195, 231, 201, 104, 234, 103, 147, 188, 113, 231, 172, 113, 108, 123, 159, 156, 211, 238, 198, 137, 209, 246, 198, 250, 162, 100, 239, 170, 113, 145, 205, 102, 98, 203, 252, 127, 152, 93, 106, 156, 150, 125, 96, 205, 110, 197, 103, 97, 241, 221, 215, 150, 211, 178, 179
+
+

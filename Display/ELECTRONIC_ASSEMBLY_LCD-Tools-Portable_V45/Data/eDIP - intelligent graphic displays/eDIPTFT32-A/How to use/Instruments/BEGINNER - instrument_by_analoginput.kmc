@@ -1,0 +1,68 @@
+eDIPTFT32-A "Instrument controlled by analog input" ; Projectname" max. 32 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea2_making_things_easy_178x63.bmp>	; double click to open Bitmap Editor
+path <..\..\..\instruments>
+;next line: defines an instrument with kompass.bmp as background, the scale is degree
+;double click to open instrument preview and to edit/change instrument settings
+Instrument: 1 <voltmeter.i16>
+
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 70,10,1			; place Picture no. 1
+	#GD 70,75,260,75		; draw a Line
+
+;---- Place Insturment ----
+	#IP 1,  55,90, 1,0, 0,200	; place instument no. 1 with angle and start/end value
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	
+	#VK 1,0,0,5	; set hysteresis to 100mV AIN1
+	#VA 1		; enable analog inputs
+	#VR 1		; redraw insturment 1
+
+;-------------------------------------------------------------------------------
+AnalogeMacro: 1	; rising analog input 1 (->hysteresis)
+	#VR 1		; redraw insturment 1 with new anlog value
+AnalogeMacro: 2	; falling analog input 1 (->hysteresis)
+	#VR 1		; redraw insturment 1 with new anlog value
+
+

@@ -1,0 +1,16 @@
+;------------------------------------------------------------------------------
+; default pictures
+
+ButRadio     = 1
+ButCheck     = 2
+ButArrow     = 3
+ButRegRight  = 4
+ButRegBottom = 5
+
+PATH: <..\BITMAPS\monochrome\button\>
+
+Picture: ButRadio     <Radio60x12_0.bmp>,<Radio60x12_1.bmp>
+Picture: ButCheck     <Check60x12_0.bmp>,<Check60x12_1.bmp>
+Picture: ButArrow     <Arrow60x13_0.bmp>,<Arrow60x13_1.bmp>
+Picture: ButRegRight  <RegisterRight42x15_0.bmp>,<RegisterRight42x15_1.bmp>
+Picture: ButRegBottom <RegisterBottom36x15_0.bmp>,<RegisterBottom36x15_1.bmp>

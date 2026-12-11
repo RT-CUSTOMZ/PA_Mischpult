@@ -1,0 +1,85 @@
+eDIPTFT70-A "Automatic Macro" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\> 
+LOGO = 1 ; using constants makes it easier
+Picture: LOGO <ea logo making things easy black.bmp>	; double click to open Bitmap Editor
+;-------------------------------------------------------------------------------
+;define constants for normal macros
+Mn1 = 1
+Mn2 = MN1+1
+Mn3 = MN2+1
+Mn4 = MN3+1
+Mn5 = MN4+1
+Mn6 = MN5+1
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+yoff = 10
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+;---- Count up and down ----
+	#FZ YELLOW,BLACK		; set text color and background color
+					; YELLOW is defined as 7 (compare with line 12: "include <..\..\default_constant.kmi>"
+	#ZF BIGZIF100			; set font to no. 8 (Big Numbers)
+	#MJ Mn1,Mn6,5			; run macros 1..6 automatically
+					; MJ = Ping Pong Mode
+;---- Place Digit -----
+X = XPIXEL/2				; defining a constant makes it more easy to move the whole group later
+Y = 190
+
+Macro: Mn1
+	#ZC X,Y "1"
+
+Macro: Mn2
+	#ZC X,Y "2"
+
+Macro: Mn3
+	#ZC X,Y "3"
+
+Macro: Mn4
+	#ZC X,Y "4"
+
+Macro: Mn5
+	#ZC X,Y "5"
+
+Macro: Mn6
+	#ZC X,Y "6"
+

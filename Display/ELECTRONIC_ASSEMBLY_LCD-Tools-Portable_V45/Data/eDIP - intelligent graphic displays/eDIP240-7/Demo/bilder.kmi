@@ -1,0 +1,65 @@
+;------------------------------------------------------------------------------
+; Butons einbinden
+
+ButRadio     = 1
+ButCheck     = 2
+ButArrow     = 3
+ButRegRight  = 4		; Konstante für Button-Bild Register rechts
+ButRegBottom = 5		; Konstante für Button-Bild Register unten
+
+PATH: <..\..\BITMAPS\monochrome\button\>
+
+Picture: ButRadio     <Radio60x12_0.bmp>,<Radio60x12_1.bmp>
+Picture: ButCheck     <Check60x12_0.bmp>,<Check60x12_1.bmp>
+Picture: ButArrow     <Arrow60x13_0.bmp>,<Arrow60x13_1.bmp>
+Picture: ButRegRight  <RegisterRight55x15_0.bmp>,<RegisterRight55x15_1.bmp>
+Picture: ButRegBottom <RegisterBottom55x15_0.bmp>,<RegisterBottom55x15_1.bmp>
+
+;----------------------------------------------------------------------
+; Bilder einbinden
+
+BmpWurm1 = 10
+BmpWurm2 = BmpWurm1+1
+BmpWurm3 = BmpWurm1+2
+BmpWurm4 = BmpWurm1+3
+BmpWurm5 = BmpWurm1+4
+
+BmpKopf1 = BmpWurm5+1 
+BmpKopf2 = BmpKopf1+1 
+BmpKopf3 = BmpKopf1+2 
+BmpKopf4 = BmpKopf1+3 
+BmpKopf5 = BmpKopf1+4 
+
+BmpStop  = BmpKopf5+1
+BmpTel   = BmpKopf5+2
+BmpThermo= BmpKopf5+3
+
+PATH: <..\..\BITMAPS\monochrome\Wurm\>
+
+PICTURE: BmpWurm1  <Wurm1.BMP>
+PICTURE: BmpWurm2  <Wurm2.BMP>
+PICTURE: BmpWurm3  <Wurm3.BMP>
+PICTURE: BmpWurm4  <Wurm4.BMP>
+PICTURE: BmpWurm5  <Wurm5.BMP>
+
+PATH: <..\..\BITMAPS\monochrome\Kopf\>
+
+PICTURE: BmpKopf1  <Kopf1.BMP>
+PICTURE: BmpKopf2  <Kopf2.BMP>
+PICTURE: BmpKopf3  <Kopf3.BMP>
+PICTURE: BmpKopf4  <Kopf4.BMP>
+PICTURE: BmpKopf5  <Kopf5.BMP>
+
+PATH: <..\..\BITMAPS\monochrome>
+
+Picture:  BmpStop    <STOP.BMP>
+Picture:  BmpTel     <TEL.BMP>
+Picture:  BmpThermo  <THERMO.BMP>
+
+path <>
+
+BmpStart = BmpKopf5+4
+Picture:  BmpStart	<Start.BMP>
+
+BmpFinger = BmpKopf5+5
+Picture:  BmpFinger 	<Finger.BMP>

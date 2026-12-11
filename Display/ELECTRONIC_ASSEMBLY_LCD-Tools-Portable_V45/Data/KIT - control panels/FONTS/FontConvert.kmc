@@ -1,0 +1,7 @@
+eDIPTFT43-A
+
+LogFontWidth:   4   ; write a character-width-table (see logfile) with 4 columns for proportional fonts
+ExportWinFont:  1   ; export all following WinFonts as a FXT Font-File for use with KIT320 and KIT320F
+ExportOverview: 1   ; export a BMP-File witch shows all used characters
+
+WinFont: 1, "Wingdings",2,1, 32,255, 40   ; doubleclick 'fontname' to edit

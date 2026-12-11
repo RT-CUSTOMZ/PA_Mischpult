@@ -1,0 +1,145 @@
+Winfont: CYRILLIC, "Arial",204,0, 32,255, 20
+Winfont: ZAHL,"Lithograph",0,1, 48-57, 180
+Winfont: WEBDINGS, "Wingdings",-37,1, 37 + 43 + 58 + 60 + $F034, 36
+
+TouchMacro: FONTS
+	#AL 0,1
+	#DL
+	#MN BACK
+      ;--- Place Info-Box ---
+	YSTART=20
+	OFFSET=50
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR XPIXEL/2+OFFSET,YSTART,XMAX,YSTART+35
+	#ZF SWISS30B
+	#FZ YELLOW,TRANSPARENT
+	x=XPIXEL/2+OFFSET
+	#ZC x+(XMAX-x)/2,YSTART+5,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR XPIXEL/2+OFFSET,YSTART+35,XMAX,YMAX-BTNY-BTNPITCH-25
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=25
+	x=25+OFFSET
+	#ZL XPIXEL/2+x,YSTART+42+0*ystep,"8 predefinied fonts"
+	#ZL XPIXEL/2+x,YSTART+42+1*ystep,"Up to 256 userdefined fonts,"
+	#ZL XPIXEL/2+x,YSTART+42+2*ystep,"including Unicode and ASCII"
+	#ZL XPIXEL/2+x,YSTART+42+3*ystep,"Colored fonts"
+	#ZL XPIXEL/2+x,YSTART+42+4*ystep,"Monospaced and proportinal"
+	#ZL XPIXEL/2+x,YSTART+42+5*ystep,"fonts in every sizes"
+	#ZL XPIXEL/2+x,YSTART+42+6*ystep,"Windowsfonts"
+	#ZL XPIXEL/2+x,YSTART+42+7*ystep,"Fonteditor to create own fonts"
+	#ZL XPIXEL/2+x,YSTART+42+8*ystep,"different languages"
+	#ZL XPIXEL/2+x,YSTART+42+9*ystep,"Textangle"
+	#ZL XPIXEL/2+x,YSTART+42+10*ystep,"String alignment"
+	#ZL XPIXEL/2+x,YSTART+42+11*ystep,"Terminal modus"
+
+
+	x=12+OFFSET
+	#FZ BLUE,TRANSPARENT
+	#ZL XPIXEL/2+x,YSTART+42+0*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+1*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+18+2*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+3*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+4*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+42+5*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+6*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+7*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+8*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+9*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+10*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+11*ystep,187
+	YSTART=80
+
+	
+	XSTART_ALT=XSTART
+	XSTART=10
+	#ZF FONT7x12
+	#FZ WHITE,TRANSPARENT
+	#ZL XSTART+0*7,20,"M"
+	#FZ RED,TRANSPARENT
+	#ZL XSTART+1*7,20,"o"
+	#FZ BLUE,TRANSPARENT
+	#ZL XSTART+2*7,20,"n"
+	#FZ GREEN,TRANSPARENT
+	#ZL XSTART+3*7,20,"o"
+	#FZ MAGENTA,TRANSPARENT
+	#ZL XSTART+4*7,20,"s"
+	#FZ CYAN,TRANSPARENT
+	#ZL XSTART+5*7,20,"p"
+	#FZ YELLOW,TRANSPARENT
+	#ZL XSTART+6*7,20,"a"
+	#FZ WHITE,TRANSPARENT
+	#ZL XSTART+7*7,20,"c"
+	#FZ RED,TRANSPARENT
+	#ZL XSTART+8*7,20,"e"
+	#FZ BLUE,TRANSPARENT
+	#ZL XSTART+9*7,20,"d"
+	
+	XSTART=XSTART_ALT
+
+	#FZ WHITE,TRANSPARENT
+	#MD 1,2,TEXTANGLE_a,TEXTANGLE_d,3
+
+	#ZF CHICAGO14
+	#ZL XSTART+10, YSTART+12, "Chicago 14"
+	#ZF SWISS30B
+	#ZL XSTART+20, YSTART+35, "SWISS 30"
+	#ZF ZAHL
+	#FZ YELLOW,BLUE
+	#ZL 30, YSTART+80, "42"
+	#ZF CYRILLIC
+	#FZ WHITE, TRANSPARENT
+	#ZR XPIXEL/2, 50, {CFD0C8C2C5D28220CAC0CA20C4C5CBC03F}
+	#ZF WEBDINGS
+	#FZ GREEN, BLACK
+	#ZL 10, 400, {2B2D2F2E2C2627282925}
+
+	#FZ RED, BLACK
+	
+	
+	;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+
+ProcessMacro: TEXTANGLE_a
+	#ZF TAHOMA
+	#ZW 0
+	#RL 200,350,360,500
+	#ZC 280,410, "ANGLE"
+	#ZW 0
+
+ProcessMacro: TEXTANGLE_b
+	#ZF TAHOMA
+	#ZW 1
+	#RL 200,350,360,480
+	#ZC 260,410, "ANGLE"
+	#ZW 0
+
+ProcessMacro: TEXTANGLE_c
+	#ZF TAHOMA
+	#ZW 2
+	#RL 200,350,360,480
+	#ZC 280,452, "ANGLE"
+	#ZW 0
+ProcessMacro: TEXTANGLE_d
+	#ZF TAHOMA
+	#ZW 3
+	#RL 200,350,360,480
+	#ZC 295,410, "ANGLE"
+	#ZW 0	
+
+
+
+
+
+
+
+
+
+

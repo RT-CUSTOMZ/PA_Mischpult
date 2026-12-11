@@ -1,0 +1,299 @@
+eDIPTFT70-A "Sounds" ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+include <..\..\default_constant.kmi>	; double click to open file
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+
+path <..\..\..\instruments>
+Instrument: 1, <light.I16>
+
+Path: <..\..\..\BITMAPS\color\border>
+REGBORDTHIN  = 40
+REGTOPTHIN   = 41
+REGBORDTHICK = 42
+REGTOPTHICK  = 43
+EDTBOARDER   = 44
+
+Border: REGBORDTHIN, <RegsiterBorderThin.G16>
+Border: REGTOPTHIN , <RegsiterTopThin.G16>
+Border: REGBORDTHICK, <RegsiterBorderThick.G16>
+Border: REGTOPTHICK, <RegsiterTopThick.G16>
+Border: EDTBOARDER, <3Dgrey5_Border.bmp>
+
+;Definitions
+SONGBT_P = 3	 ;Pitch of Songbuttons
+SONGBT_FR = 1 ;Songbutton frames
+VOL_WIDTH = 50
+COL_REG_OUT_NORMAL=WHITE
+
+COL_REG_FIL_NORMAL=BLUE
+COL_REG_OUT_SELECTION=WHITE
+COL_REG_FIL_SELECTION=GREY
+COL_REG_FONT_NORMAL=WHITE
+COL_REG_FONT_SELECTION=BLACK
+
+
+SNDKEY_S 	= 19
+SNDKEY_V 	=  7
+SNDSWITCH_S	= 50   
+SNDSWITCH_V	=  7
+SNDBAR_S	= 23 
+SNDBAR_V	=  6
+SNDINSTRUMENT_S = 24  
+SNDINSTRUMENT_V =  4
+SNDDRAW_S    	= 23
+SNDDRAW_V 	=  6
+SNDFREE_S	= 23
+SNDFREE_V 	=  6
+SNDMAKEMENU_S	= 43
+SNDMAKEMENU_V	=  7
+SNDMENUBOX_S	= 14  
+SNDMENUBOX_V 	=  6
+SNDKEYBOARD_S	=  9
+SNDKEYBOARD_V	=  5
+SNDEDITBOX_S 	= 51
+SNDEDITBOX_V	=  5
+ 
+
+SOUNDFONT = CHICAGO14
+
+
+;Position
+REGISTERUSE = REGTOPTHICK  
+X_REG_S = 8
+Y_REG_S = 300
+REG_W = 91
+REG_H = 20
+REG_P = 4
+X_REG = X_REG_S+REG_W*1/3+3
+Y_REG = Y_REG_S-16
+XOFF=REG_W*1/3
+
+
+
+;GROUPS
+REGISTERGROUP = 20
+VOLUMEGROUP = 30
+
+;MACROS
+REGISTER=1
+
+;TOUCHMACROS
+REG_SW = 21
+REG_BR = REG_SW+1
+REG_IN = REG_SW+2
+REG_DR = REG_SW+3
+REG_ME = REG_SW+4
+REG_MB = REG_SW+5
+REG_KB = REG_SW+6
+REG_ET = REG_SW+7 ;=28
+
+VOLUME0 = 30
+VOLUME1 = VOLUME0 + 1
+VOLUME2 = VOLUME1 + 1
+VOLUME3 = VOLUME2 + 1
+VOLUME4 = VOLUME3 + 1
+VOLUME5 = VOLUME4 + 1
+VOLUME6 = VOLUME5 + 1
+VOLUME7 = VOLUME6 + 1
+
+Testbuttons = 40
+CLEARAREA = 41
+STOP=45
+
+MEN_SL=50
+MEN_VL=60
+MEN_PS=70
+MEN_RP=80
+MEN_LM=90
+
+SOUNDS=100 
+
+COL_NOSND    = 20
+COL_TONELESS = 21
+COL_TONE     = 22
+COL_DOUBLE   = 23
+COL_MELODY   = 24
+COL_VOL      = 25
+
+ARIAL36 = 9
+Winfont: ARIAL36,"Arial",0,1, 48-57, 33
+
+Path <.\Sound_selection include files\>
+include <Register.kmi>
+include <Testbuttons.kmi>
+
+StringTable = $01
+TITLE = 1
+SUBTITLE = 2
+!S_TITLE! = "Sound-Demo"
+!S_SUBTITLE! = "Select your sound and test it"
+STRING: TITLE !S_TITLE!
+STRING: SUBTITLE !S_SUBTITLE!
+str_par = STRING_P(1,1,0,0,0,StringTable)
+
+;-------------------------------------------------------------------------------
+
+MnPowerOn = 0
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN MnPowerOn
+
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN MnPowerOn
+
+WatchdogMakro:	; wird nach einem Fehlerfall/Timeout >500ms ausgeführt
+	#MN MnPowerOn
+
+BrownOutMakro:	; wird nach einem Spannungseinbruch <3V ausgeführt
+	#MN MnPowerOn
+
+;-------------------------------------------------------------------------------
+
+Macro: MnPowerOn
+	#TA
+	#DL
+	#FZ WHITE, BLACK
+	#AS 0			; turn buzzer function off, if touch is inverted
+	#A* 0			; turn vibrator off, if touch is inverted
+
+	#ST StringTable
+	
+
+	;define colors for song-buttons and volume-buttons
+	#FP COL_NOSND, 0,255,0
+	#FP COL_TONELESS, 80,150,80
+	#FP COL_TONE, 255,80,255
+	#FP COL_DOUBLE, 200,0,0
+	#FP COL_MELODY, 255,125,0
+	#FP COL_VOL, 230,230,0
+
+	;Write Title, next to menu on the right
+	#ZF SWISS30B
+	#FZ WHITE, BLACK
+	#ZC MEN_X5+MEN_B5+25+STRING_W(!S_SUBTITLE!,str_par, CHICAGO14)/2, 0, StringTable, TITLE
+	#GD MEN_X5+MEN_B5+25-3, 30, MEN_X5+MEN_B5+25+STRING_W(!S_SUBTITLE!, str_par, CHICAGO14)+3, 30
+	#ZF CHICAGO14
+	#ZL MEN_X5+MEN_B5+25, 35, StringTable, SUBTITLE
+	
+	#ZJ 1
+	
+	;Set default parameter
+	#A- SNDKEY,        SNDKEY_S,   	  SNDKEY_V
+	#A- SNDSWITCH,     SNDSWITCH_S,	  SNDSWITCH_V
+	#A- SNDBAR,        SNDBAR_S,  	  SNDBAR_V
+	#A- SNDINSTRUMENT, SNDINSTRUMENT_S, SNDINSTRUMENT_V
+	#A- SNDDRAW,       SNDDRAW_S,   	  SNDDRAW_V
+	#A- SNDFREE,       SNDFREE_S,  	  SNDFREE_V
+	#A- SNDMAKEMENU,   SNDMAKEMENU_S,	  SNDMAKEMENU_V
+	#A- SNDMENUBOX,    SNDMENUBOX_S,	  SNDMENUBOX_V
+	#A- SNDKEYBOARD,   SNDKEYBOARD_S,	  SNDKEYBOARD_V
+	#A- SNDEDITBOX,    SNDEDITBOX_S,	  SNDEDITBOX_V
+
+	#MM MEN_VL+7 ;Volume 7 for songlist and tones
+	#MM MEN_PS+1 ;100ms pause betwenn songs of songöist
+	#MM MEN_RP   ;Rrepeate list one time
+	#MM MEN_LM+1 ;interrupt songlist and tones by touch-function
+
+x=X_REG
+y=Y_REG 
+n=1
+	#ZF SOUNDFONT
+	#ZR x,y, 'S',!STR(SNDSWITCH_S, 0)!
+x+=XOFF
+	#ZR x,y, 'V',!STR(SNDSWITCH_V, 0)!
+x=X_REG+(REG_W+REG_P)*n++ 
+	#ZR x,y, 'S',!STR(SNDBAR_S, 0)!
+x+=XOFF
+	#ZR x,y, 'V',!STR(SNDBAR_V, 0)!
+x=X_REG+(REG_W+REG_P)*n++ 
+	#ZR x,y, 'S',!STR(SNDINSTRUMENT_S, 0)!
+x+=XOFF
+	#ZR x,y, 'V',!STR(SNDINSTRUMENT_V, 0)!
+x=X_REG+(REG_W+REG_P)*n++ 
+	#ZR x,y, 'S',!STR(SNDDRAW_S, 0)!
+x+=XOFF
+	#ZR x,y, 'V',!STR(SNDDRAW_V, 0)!
+x=X_REG+(REG_W+REG_P)*n++ 
+	#ZR x,y, 'S',!STR(SNDMAKEMENU_S, 0)!
+x+=XOFF
+	#ZR x,y,'V',!STR(SNDMAKEMENU_V, 0)!
+x=X_REG+(REG_W+REG_P)*n++ 
+	#ZR x,y, 'S',!STR(SNDMENUBOX_S, 0)!
+x+=XOFF
+	#ZR x,y, 'V',!STR(SNDMENUBOX_V, 0)!
+x=X_REG+(REG_W+REG_P)*n++ 
+	#ZR x,y, 'S',!STR(SNDKEYBOARD_S, 0)!
+x+=XOFF
+	#ZR x,y, 'V',!STR(SNDKEYBOARD_V, 0)!
+x=X_REG+(REG_W+REG_P)*n++ 
+	#ZR x,y, 'S',!STR(SNDEDITBOX_S, 0)!
+x+=XOFF
+	#ZR x,y, 'V',!STR(SNDEDITBOX_V, 0)!
+
+		
+	;Draw register
+	#MN REGISTER
+	;Draw testbuttons
+	#MN Testbuttons
+
+;Pagechange for groups
+;Macro pages are used to change between the different soundgroups (Switch, Bar, Instrument, Menue...)
+tm=REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+TouchMakro: tm++
+	#MK tm-REG_SW
+
+; TouchMacros for all soundbuttons and their soundgroup 
+FONT=SOUNDFONT
+typ = SNDSWITCH
+p = 0
+x=X_REG
+y=Y_REG
+n=1
+include <soundpage.kmi>
+typ = SNDBAR 
+x=X_REG+(REG_W+REG_P)*n++     
+include <soundpage.kmi>
+typ = SNDINSTRUMENT
+x=X_REG+(REG_W+REG_P)*n++     
+include <soundpage.kmi>
+typ = SNDDRAW
+x=X_REG+(REG_W+REG_P)*n++           
+include <soundpage.kmi>
+typ = SNDMAKEMENU  
+x=X_REG+(REG_W+REG_P)*n++   
+include <soundpage.kmi>
+typ = SNDMENUBOX
+x=X_REG+(REG_W+REG_P)*n++        
+include <soundpage.kmi>
+typ = SNDKEYBOARD 
+x=X_REG+(REG_W+REG_P)*n++     
+include <soundpage.kmi>
+typ = SNDEDITBOX    
+x=X_REG+(REG_W+REG_P)*n++    
+include <soundpage.kmi>

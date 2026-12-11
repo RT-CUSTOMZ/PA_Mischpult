@@ -1,0 +1,404 @@
+eDIP320-8   "Gesamt-Demo V1.0"     ; define eDIP, "Projectname" max. 40 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+COM7: 115200					; program eDIP on COMx with 115200 Baud
+;USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+;------------------------------------------------------------------------------
+
+include <BILDER.KMI>
+include <FONTS.KMI>
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+'€' = 128
+'°' = 248
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+
+XMAX = 319
+YMAX = 239
+
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+; Blinkmodi
+NOBLINK     = 0
+BLINKONOFF  = 1
+BLINKINVERS = 2
+
+;-------------------------------
+; Normal-Makro Nummern Konstanten
+
+MnPowerOn = 0
+MnStart   = 1
+MnClrReturn2HauptMenu = 2
+
+MnClown1 = 10         ; zum Anzeigen des jonglierenden Clowns
+MnClown2 = MnClown1+1
+MnClown3 = MnClown1+2
+MnClown4 = MnClown1+3
+MnClown5 = MnClown1+4
+MnClown6 = MnClown1+5
+MnClown7 = MnClown1+6
+MnClown8 = MnClown1+7
+MnClown9 = MnClown1+8
+
+MnZoom1 = 20
+MnZoom1_90  = MnZoom1+1
+MnZoom1_180 = MnZoom1+2
+MnZoom1_270 = MnZoom1+3
+MnZoom1_0   = MnZoom1+4
+MnZoom1W= MnZoom1+5
+MnZoom2 = MnZoom1+6
+MnZoom3 = MnZoom1+7
+MnZoom4 = MnZoom1+8
+MnZoom5 = MnZoom1+9
+MnZoom6 = MnZoom1+10
+MnZoom7 = MnZoom1+11
+MnZoom8 = MnZoom1+12
+MnZoom8_90  = MnZoom1+13
+MnZoom8_180 = MnZoom1+14
+MnZoom8_270 = MnZoom1+15
+MnZoom8_0   = MnZoom1+16
+MnZoom27= MnZoom1+17
+MnZoom26= MnZoom1+18
+MnZoom25= MnZoom1+19
+MnZoom24= MnZoom1+20
+MnZoom23= MnZoom1+21
+MnZoom22= MnZoom1+22
+MnZoom2E= MnZoom1+23
+
+MnBigzif0 = 50
+MnBigzif1 = MnBigzif0 + 1
+MnBigzif2 = MnBigzif0 + 2
+MnBigzif3 = MnBigzif0 + 3
+MnBigzif4 = MnBigzif0 + 4
+MnBigzif5 = MnBigzif0 + 5
+MnBigzif6 = MnBigzif0 + 6
+MnBigzif7 = MnBigzif0 + 7
+MnBigzif8 = MnBigzif0 + 8
+MnBigzif9 = MnBigzif0 + 9
+
+MnTextLeft   = 60
+MnTextCenter = MnTextLeft+1
+MnTextRight = MnTextLeft+2
+
+MnGrafik1 = 70
+MnGrafik2 = MnGrafik1+1
+MnGrafik3 = MnGrafik1+2
+MnGrfMst  = MnGrafik1+3
+
+MnBar1  = 80
+MnBar2  = MnBar1+1
+MnBar3  = MnBar1+2
+MnBar4  = MnBar1+3
+MnBar5  = MnBar1+4
+MnBar6  = MnBar1+5
+MnBar7  = MnBar1+6
+MnBar8  = MnBar1+7
+MnBar9  = MnBar1+8
+MnBar10 = MnBar1+9
+MnBar11 = MnBar1+10
+MnBar12 = MnBar1+11
+MnBar13 = MnBar1+12
+MnBar14 = MnBar1+13
+MnBar15 = MnBar1+14
+
+MnMakeZifBlock = 100
+MnClrZifBlock  = MnMakeZifBlock+1
+MnMakeTastForm = MnMakeZifBlock+2
+
+MnGMdraw   = 110
+
+MnClrMenu  = 120
+MnTextOut  = MnClrMenu + 1
+
+MnTerm1  = 130
+MnTerm2  = MnTerm1+1
+MnTerm3  = MnTerm1+2
+MnTerm4  = MnTerm1+3
+MnTerm5  = MnTerm1+4
+MnTerm6  = MnTerm1+5
+MnTerm7  = MnTerm1+6
+MnTerm8  = MnTerm1+7
+MnTerm9  = MnTerm1+8
+MnTerm10 = MnTerm1+9
+
+;-------------------------------
+; Touch-Makro Nummern Konstanten
+
+TmHauptMenu = 1
+
+TmFont      = 2
+TmText      = 3
+TmGrafik    = 4
+TmBitmap    = 5
+TmGrfMode   = 6
+TmBar       = 7
+TmTouch     = 8
+TmTerminal  = 9
+TmGame      = 10
+
+TmSumEin    = 15
+TmSumAus    = TmSumEin+1 
+TmInvEin    = TmSumEin+2 
+TmInvAus    = TmSumEin+3 
+
+TmTouchZif0 = 20
+TmTouchZif1 = TmTouchZif0+1
+TmTouchZif2 = TmTouchZif0+2
+TmTouchZif3 = TmTouchZif0+3
+TmTouchZif4 = TmTouchZif0+4
+TmTouchZif5 = TmTouchZif0+5
+TmTouchZif6 = TmTouchZif0+6
+TmTouchZif7 = TmTouchZif0+7
+TmTouchZif8 = TmTouchZif0+8
+TmTouchZif9 = TmTouchZif0+9
+
+TmTastForm1 = 30
+TmTastForm2 = TmTastForm1+1
+TmTastForm3 = TmTastForm1+2
+TmTastForm4 = TmTastForm1+3
+TmTastForm5 = TmTastForm1+4
+TmTastForm6 = TmTastForm1+5
+TmTastForm7 = TmTastForm1+6
+TmTastForm8 = TmTastForm1+7
+TmTastForm9 = TmTastForm1+8
+TmTastForm10= TmTastForm1+9
+TmTastForm11= TmTastForm1+10
+TmTastForm12= TmTastForm1+11
+TmTastForm13= TmTastForm1+12
+TmTastForm14= TmTastForm1+13
+TmTastForm15= TmTastForm1+14
+TmTastForm16= TmTastForm1+15
+TmTastForm17= TmTastForm1+16
+TmTastForm18= TmTastForm1+17
+
+TmGMor          = 50
+TmGMdelete      = TmGMor + 1
+TmGMexor        = TmGMor + 2
+TmGMreplace     = TmGMor + 3
+TmGMinvRepl     = TmGMor + 4
+TmGMnoblink     = TmGMor + 5
+TmGMblinkonoff  = TmGMor + 6
+TmGMblinkinvers = TmGMor + 7
+TmGMtime3       = TmGMor + 8
+TmGMtime5       = TmGMor + 9
+TmGMtime7       = TmGMor + 10
+
+
+TmMenu        = 70
+TmMenuFont    = TmMenu + 1
+TmMenuBlink   = TmMenu + 2
+TmMenuPositon = TmMenu + 3
+
+
+TmTermW0       = 90
+TmTermW90      = TmTermW0+1
+TmTermW180     = TmTermW0+2
+TmTermW270     = TmTermW0+3
+
+TmGame01        = 100
+TmGame02        = TmGame01+1
+TmGame03        = TmGame01+2
+TmGame04        = TmGame01+3
+TmGame05        = TmGame01+4
+TmGame06        = TmGame01+5
+TmGame07        = TmGame01+6
+TmGame08        = TmGame01+7
+TmGame09        = TmGame01+8
+TmGame10        = TmGame01+9
+TmGame11        = TmGame01+10
+TmGame12        = TmGame01+11
+TmGame13        = TmGame01+12
+TmGame14        = TmGame01+13
+TmGame15        = TmGame01+14
+TmGame16        = TmGame01+15
+TmGame17        = TmGame01+16
+TmGame18        = TmGame01+17
+TmGame19        = TmGame01+18
+TmGame20        = TmGame01+19
+TmGame21        = TmGame01+20
+TmGame22        = TmGame01+21
+TmGame23        = TmGame01+22
+TmGame24        = TmGame01+23
+TmGame25        = TmGame01+24
+TmGameEasy      = TmGame01+25
+TmGameHard      = TmGame01+26
+TmGameEnd       = TmGame01+27
+
+;-------------------------------
+; Menu-Makro Nummern Konstanten
+
+MmFont_1 = 10
+MmFont_2 = MmFont_1 + 1 
+MmFont_3 = MmFont_1 + 2 
+MmFont_4 = MmFont_1 + 3
+MmFont_5 = MmFont_1 + 4
+MmFont_6 = MmFont_1 + 5
+
+MmNoBlink     = 20
+MmBlinkOnOff  = MmNoBlink + 1 
+MmBlinkInvers = MmNoBlink + 2 
+
+MmMenuTop    = 30
+MmMenuBottom = MmMenuTop + 1
+MmMenuLeft   = MmMenuTop + 2
+MmMenuRight  = MmMenuTop + 3
+
+;-------------------------------
+; Nummern Konstanten für Prozessmakros
+
+PnrBig = 1
+
+;======== =====================================================================
+
+include <TmFont.kmi>
+include <TmText.kmi>
+include <TmGrafik.kmi>
+include <TmBitmap.kmi>
+include <TmGrfMod.kmi>
+include <TmBar.kmi>
+include <TmTouch.kmi>
+include <TmMenu.kmi>
+include <TmTerm.kmi>
+include <TmGame.kmi>
+
+;=============================================================================
+
+PowerOnMakro:		; wird nach dem Einschalten ausgef³hrt
+	#MN MnPowerOn
+	
+ResetMakro:		; wird nach einem externen Reset ausgef³hrt
+	#MN MnPowerOn
+	
+WatchdogMakro:		; wird nach einem Fehlerfall ausgef³hrt
+	#MN MnPowerOn
+
+;=============================================================================
+
+MAKRO: MnPowerOn            ; Power-On/Reset Makro
+	#MT TmHauptMenu               ; Hauptmenu anzeigen
+
+;-------------------------------
+
+MAKRO: MnClrReturn2HauptMenu
+	#DL
+	#AL 0,0
+	#AF CHICAGO14
+	#AE 17
+	#AT 245,220,319,239,TmHauptMenu,0,"mainpage"
+
+;=============================================================================
+
+TOUCHMAKRO: TmHauptMenu
+	#MZ PnrBig,0               ; Makorprozess PnrBig stoppen
+	#AL 0,0                    ; Touch Tasten Reset (alle deaktivieren)
+	#AS EIN
+	#AI AUS
+	#AW 0
+	#AE 0
+
+	#TA                        ; Terminal aus 
+	#DL                        ; Display löschen
+
+	#RI 0,0,XMAX,25
+	#ZB AUS
+	#ZW W0
+	#ZZ 1,1
+	#ZM 1
+	#ZF SWISS30B
+	#ZV INVERS
+	#ZC XMAX/2,1,"EA eDIP320-8 series"
+	#ZF FONT6x8
+	#ZC XMAX/2,34,'1/4 VGA 5.7"  320x240 dots'
+
+	#UW 0
+	#UZ 1,1
+	#UI (XMAX-118)/2,49,BEA2
+yp=84
+	#UI 0,yp, BPuzzleTeile 
+x=20
+y=40
+	#QZ 0
+	#UB 1
+	#UX 1
+	#UI x,y, BFingerG
+	#UX 0
+	#UI XMAX-x-55,y, BFingerG
+	#UB 0
+
+	#ZF CHICAGO14                 ; Grafikfont 8x16 einstellen
+	#ZV REPLACE
+	#ZC 170,225,"@please touch an icon"  ; Ueberschrift
+	#QZ 7
+x=0
+y=yp
+b=64
+h=70
+	#ZV INVERS
+	#AT x,y, x+b,y+b, TmFont,0,""
+	#ZL x+6, y+31, "Fonts"
+x=x+b
+	#AT x,y, x+b,y+b, TmGrfMode,0,""
+	#ZL x+8, y+16, "Draw"
+	#ZL x+8, y+48, "Mode"
+x=x+b
+	#AT x,y, x+b,y+b, TmGrafik,0,""
+	#ZL x+8, y+33, "Graphic"
+x=x+b
+	#AT x,y, x+b,y+b, TmText,0,""
+	#ZL x+21, y+20, "Text"
+x=x+b
+	#AT x,y, x+b,y+b, TmBitmap,0,""
+	#ZL x+15, y+35, "Bitmap"
+x=0
+y=y+h
+	#AT x,y, x+b,y+b, TmBar,0,""
+	#ZL x+2, y+25, "Bargraph"
+x=x+b
+	#AT x,y, x+b,y+b, TmTouch,0,""
+	#ZL x+8, y+41, "Touch"
+x=x+b
+	#AT x,y, x+b,y+b, TmMenu,0,""
+	#ZL x+13, y+14, "Menu"
+x=x+b
+	#AT x,y, x+b,y+b, TmTerminal,0,""
+	#ZL x+5 y+29, "Terminal"
+x=x+b
+	#AT x,y, x+b,y+b, TmGame,0,""
+	#ZL x+25, y+16, "G"
+	#ZL x+34, y+25, "a"
+	#ZL x+42, y+37, "m"
+	#ZL x+53, y+48, "e"
+
+
+	#AF FONT4x6
+	#AE 1
+
+include: <ClearFlash.kmi>
+

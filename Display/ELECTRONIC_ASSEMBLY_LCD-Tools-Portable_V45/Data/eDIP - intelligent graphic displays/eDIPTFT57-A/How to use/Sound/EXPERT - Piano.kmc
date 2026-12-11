@@ -1,0 +1,181 @@
+eDIPTFT57-A "play piano" ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;------------------------------------------------------------------------------
+
+MnPowerOn = 0
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN MnPowerOn
+
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN MnPowerOn
+
+WatchdogMakro:	; wird nach einem Fehlerfall/Timeout >500ms ausgeführt
+	#MN MnPowerOn
+
+BrownOutMakro:	; wird nach einem Spannungseinbruch <3V ausgeführt
+	#MN MnPowerOn
+
+;-------------------------------------------------------------------------------
+; include pictures
+Path <..\..\..\bitmaps\color\>			; specify path
+LOGO = 1 ; unsing constants makes it easier
+Picture: LOGO, <ea logo making things easy black.bmp>	; double click to open
+
+; specify pictures for piano
+Path<.\Piano\>
+PianoLeft   = 10
+PianoMiddle = PianoLeft + 1
+PianoRight  = PianoLeft + 2
+PianoBlack  = PianoLeft + 3
+Button: PianoLeft   <PianoWhiteLeft.G16>
+Button: PianoMiddle <PianoWhiteMiddle.G16>
+Button: PianoRight  <PianoWhiteRight.G16>
+Button: PianoBlack  <PianoBlack.G16>
+
+;------------------------------------------------------------------------------
+;constants for touchmacros
+STOP_PLAY = 200
+PLAY 	   = 100
+
+;------------------------------------------------------------------------------
+
+Makro: MnPowerOn
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 		; Terminal off
+yoff = 10
+
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+;---- Place piano ----	
+	#AS 0 		   	; turn buzzer off, if touch is pressed	; 
+	#A- SNDKEY, 0,0	; no sound play if touch is pressed
+
+!SPACELINES! = "||||||"	; this constant is important, to place text not in the middle of a toucharea (piano is labled at the buttom of each touch field)
+w = BUTTON_W(PianoLeft)
+h = BUTTON_H(PianoLeft)
+x = (XPIXEL - w *14) / 2
+y =  YPIXEL - h-40
+t = PLAY ; constant for touch macro, it's incrementen every time you place button, please refer to the lines where a button is placed
+bt_down_offset=12
+	#AF SWISS30B ; touch label font
+	#FA GREY,BLACK ; touch label color
+	#AO 0,bt_down_offset ; offset for touch strings at button down event
+	#AC PianoLeft,0,1,1				; use left piano button as button picture
+	#AU x+w* 0,y, t++,STOP_PLAY, !SPACELINES!,"CC"	; place button, touchmacro is set with constant t and incremented for next touchbutton
+	#AC PianoMiddle,0,1,1
+	#AU x+w* 1,y, t++,STOP_PLAY, !SPACELINES!,"D"
+	#AC PianoRight,0,1,1
+	#AU x+w* 2,y, t++,STOP_PLAY, !SPACELINES!,"E"
+	#AC PianoLeft,0,1,1
+	#AU x+w* 3,y, t++,STOP_PLAY, !SPACELINES!,"F"
+	#AC PianoMiddle,0,1,1
+	#AU x+w* 4,y, t++,STOP_PLAY, !SPACELINES!,"G"
+	#AU x+w* 5,y, t++,STOP_PLAY, !SPACELINES!,"A"
+	#AC PianoRight,0,1,1
+	#AU x+w* 6,y, t++,STOP_PLAY, !SPACELINES!,"H"
+
+	#AC PianoLeft,0,1,1
+	#AU x+w* 7,y, t++,STOP_PLAY, !SPACELINES!,"c"
+	#AC PianoMiddle,0,1,1
+	#AU x+w* 8,y, t++,STOP_PLAY, !SPACELINES!,"d"
+	#AC PianoRight,0,1,1
+	#AU x+w* 9,y, t++,STOP_PLAY, !SPACELINES!,"e"
+	#AC PianoLeft,0,1,1
+	#AU x+w*10,y, t++,STOP_PLAY, !SPACELINES!,"f"
+	#AC PianoMiddle,0,1,1
+	#AU x+w*11,y, t++,STOP_PLAY, !SPACELINES!,"g"
+	#AU x+w*12,y, t++,STOP_PLAY, !SPACELINES!,"a"
+	#AC PianoRight,0,1,1
+	#AU x+w*13,y, t++,STOP_PLAY, !SPACELINES!,"h"
+
+!SPACELINES! = "|||||"
+x = x + w - BUTTON_W(PianoBlack) / 2
+	#AF CHICAGO14
+	#FA GREY,WHITE
+	#AO 0,2
+	#AC PianoBlack,0,1,1
+	#AU x+w*0,y, t++,STOP_PLAY, !SPACELINES!,"CCIS"
+	#AU x+w*1,y, t++,STOP_PLAY, !SPACELINES!,"DIS"
+	#AU x+w*3,y, t++,STOP_PLAY, !SPACELINES!,"FIS"
+	#AU x+w*4,y, t++,STOP_PLAY, !SPACELINES!,"GIS"
+	#AU x+w*5,y, t++,STOP_PLAY, !SPACELINES!,"AIS"
+
+	#AU x+w* 7,y, t++,STOP_PLAY, !SPACELINES!,"cis"
+	#AU x+w* 8,y, t++,STOP_PLAY, !SPACELINES!,"dis"
+	#AU x+w*10,y, t++,STOP_PLAY, !SPACELINES!,"fis"
+	#AU x+w*11,y, t++,STOP_PLAY, !SPACELINES!,"gis"
+	#AU x+w*12,y, t++,STOP_PLAY, !SPACELINES!,"ais"
+
+;------------------------------------------------------------------------------
+t=PLAY
+TouchMacro: t++
+	#YT "C" ; play note
+TouchMacro: t++
+	#YT "D"
+TouchMacro: t++
+	#YT "E"
+TouchMacro: t++
+	#YT "F"
+TouchMacro: t++
+	#YT "G"
+TouchMacro: t++
+	#YT "A"
+TouchMacro: t++
+	#YT "H"
+
+TouchMacro: t++
+	#YT "c"
+TouchMacro: t++
+	#YT "d"
+TouchMacro: t++
+	#YT "e"
+TouchMacro: t++
+	#YT "f"
+TouchMacro: t++
+	#YT "g"
+TouchMacro: t++
+	#YT "a"
+TouchMacro: t++
+	#YT "h"
+
+TouchMacro: t++
+	#YT "#C"
+TouchMacro: t++
+	#YT "#D"
+TouchMacro: t++
+	#YT "#F"
+TouchMacro: t++
+	#YT "#G"
+TouchMacro: t++
+	#YT "#A"
+
+TouchMacro: t++
+	#YT "#c"
+TouchMacro: t++
+	#YT "#d"
+TouchMacro: t++
+	#YT "#f"
+TouchMacro: t++
+	#YT "#g"
+TouchMacro: t++
+	#YT "#a"
+
+TouchMacro: STOP_PLAY
+	#YT "" ; stop playing

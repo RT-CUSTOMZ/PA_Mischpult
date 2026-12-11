@@ -1,0 +1,43 @@
+;------------------------------------------------------------------------------
+;Bilder einbinden
+
+BClown1 = 1
+BClown2 = BClown1 + 1
+BClown3 = BClown1 + 2
+BClown4 = BClown1 + 3
+BClown5 = BClown1 + 4
+BClown6 = BClown1 + 5
+BClown7 = BClown1 + 6
+BClown8 = BClown1 + 7
+BClown9 = BClown1 + 8
+
+
+PATH: <..\..\BITMAPS\monochrome\Clown\>
+
+Picture:  BClown1  <CLOWN1.BMP>
+Picture:  BClown2  <CLOWN2.BMP>
+Picture:  BClown3  <CLOWN3.BMP>
+Picture:  BClown4  <CLOWN4.BMP>
+Picture:  BClown5  <CLOWN5.BMP>
+Picture:  BClown6  <CLOWN6.BMP>
+Picture:  BClown7  <CLOWN7.BMP>
+Picture:  BClown8  <CLOWN8.BMP>
+Picture:  BClown9  <CLOWN9.BMP>
+
+
+PATH: <..\..\BITMAPS\monochrome\>
+
+BStift  = 10
+BStop   = 11
+BTel    = 12
+BThermo = 13
+BEA2    = 14
+BFinger = 15
+
+Picture:  BStift  <Stift.BMP>
+Picture:  BStop   <STOP.BMP>
+Picture:  BTel    <TEL.BMP>
+Picture:  BThermo <THERMO2.BMP>
+Picture:  BEA2    <EA2.BMP>
+Picture:  BFinger <FINGER2.BMP>
+

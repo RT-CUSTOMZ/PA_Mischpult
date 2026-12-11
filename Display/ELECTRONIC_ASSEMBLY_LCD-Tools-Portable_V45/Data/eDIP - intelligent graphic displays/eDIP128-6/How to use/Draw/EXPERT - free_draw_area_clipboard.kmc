@@ -1,0 +1,96 @@
+eDIP128-6   "Free drawing area with clipboard"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>		; define search path
+LOGO = 6 ; using constants makes it easier
+Picture: LOGO <howtouselogo2.bmp>			; add new picture (logo)
+
+;-------------------------------------------------------------------------------
+;Define constants for Touchmacros
+CLEAR = 1
+RECALL = 2
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;--- Place information ---
+	#ZF GENEVA10			; set font no.4 (see default_font.kmi -> line 13)
+	#ZL 0, PICTURE_H(LOGO),"Drawing area:"
+;---- Place buttons ----
+xs=69
+xw=XMAX-xs
+ys=22
+yh=13
+pitch=7
+	#AF FONT4x6				; set font no. 1 for Touch area
+	#AE 5				; set touchframe
+	#AT xs,ys,xs+xw,ys+yh,CLEAR,0, "SAVE AND CLEAR" 	; place touchbutton 1
+ys+=pitch+yh
+	#AT xs,ys,xs+xw,ys+yh,RECALL,0, "CRECALL"		; place touchbutton 2
+	
+;---- Place drawing area ----
+da_xs = 2
+da_xe = 65
+da_ys = 22
+da_ye = YMAX
+line=1
+	#GR da_xs,  da_ys,  da_xe,  da_ye	       ; place rectangle around drawing area
+	#AD da_xs+1,da_ys+1,da_xe-1,da_ye-1,line	; place drawing area, linewith 1
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: CLEAR
+	#CS da_xs+1,da_ys+1,da_xe-1,da_ye-1 ; drawing area is copied to the clipboard
+	#RL da_xs+1,da_ys+1,da_xe-1,da_ye-1 ; clear drawing area
+
+TouchMacro: RECALL
+	#CR			; copy clipboard back to the display
+	
+
+
+	
+	
+	
+
+	

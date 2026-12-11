@@ -1,0 +1,135 @@
+eDIP160-7   "Menue"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier
+Picture: LOGO <howtouselogo1.bmp>
+
+;-------------------------------------------------------------------------------
+;define string constants
+!MENU1! = "UCMenu1|Item1|Item2|Item3"
+!MENU2! = "UCMenu2|Item1|Item2"
+!MENU3! = "UCMenu3|Item1|Item2|Item3"
+
+!SELECT! = "Selected: Menue "
+
+
+;-------------------------------------------------------------------------------
+;define constants for menumacros
+MEN1 = 10
+MEN2 = MEN1+10
+MEN3 = MEN2+10
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA			; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO		; place logo
+	#ZF GENEVA10
+
+;--- Place Menue ---
+	#NF GENEVA10		; set Menue font to Geneva10 
+				; same as #NF 4
+	#NY 2			; adding 2 additional dots between two menue items
+	#NW 0			; menu angle
+	#NT 1			; touch menu opens automatically
+
+xs=2
+xw=(XPIXEL-2*xs)/3
+ys=30
+yh=10
+pitch=0
+x=xs
+	#AM x,ys,x+xw,ys+yh,0,0,MEN1, !MENU1!	; place Menu1, opening down (U), text centered (C)
+x+=xw+pitch						; MenuMacro 10+Itemnumber is called
+							; Item1 has no. 0, Item2 has 1...
+	#AM x,ys,x+xw,ys+yh,0,0,MEN2, !MENU2!	; place Menu2, opening down (U), text centered (C)
+x+=xw+pitch						; MenuMacro 20+Itemnumber is called
+	#AM x,ys,x+xw,ys+yh,0,0,MEN3, !MENU3!	; place Menu3, opening down (U), text centered (C)
+							;MenueMacro 30+Itemnumber is called
+
+;-------------------------------------------------------------------------------
+MenueMacro: MEN1+0	;Menu 1 Item 1
+	#ZL 2,50,!SELECT! "1, Item 1" ; place text (cobine string constant and "normal" strings)
+
+MenueMacro: MEN1+1	;Menu 1 Item 2
+	#ZL 2,50,!SELECT! "1, Item 2"
+
+MenueMacro: MEN1+2	;Menu 1 Item 3
+	#ZL 2,50,!SELECT! "1, Item 3"
+
+;-------------------------------------------------------------------------------
+MenueMacro: MEN2+0	;Menu 2 Item 1
+	#ZL 2,50,!SELECT! "2, Item 1" ; place text
+
+MenueMacro: MEN2+1	;Menu 2 Item 2
+	#ZL 2,50,!SELECT! "2, Item 2"
+
+;-------------------------------------------------------------------------------
+MenueMacro: MEN3+0	;Menu 3 Item 1
+	#ZL 2,50,!SELECT! "3, Item 1" ; place text
+
+MenueMacro: MEN3+1	;Menu 3 Item 2
+	#ZL 2,50,!SELECT! "3, Item 2"
+
+MenueMacro: MEN3+2	;Menu 3 Item 3
+	#ZL 2,50,!SELECT! "3, Item 3"
+
+MenueMacro: MEN3+3	;Menu 3 Item 3
+	#ZL 2,50,!SELECT! "3, Item 4"
+
+
+
+
+
+
+
+
+
+	
+
+
+	
+	
+	
+
+	

@@ -1,0 +1,95 @@
+KIT240-7   "Sanduhr-Demo V1.0"     ; define KIT, "Projectname" max. 30 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $9E
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+;------------------------------------------------------------------------------
+; Fonts einbinden
+
+FONT4x6 = 1
+FONT5x6 = 2
+FONT6x8 = 3
+FONT8x8 = 4
+FONT8x16= 5
+FONT7x12= 6
+KYR6x8  = 7
+KYR8x16 = 8
+
+Font: FONT4x6,  32, 95  INTERN4x6
+Font: FONT5x6,  32,158  INTERN5x6
+Font: FONT6x8,  32,158  INTERN6x8
+Font: FONT8x8,  32,158  INTERN8x8
+Font: FONT8x16, 32,158  INTERN8x16
+;Font: FONT7x12, 32,158  INTERN7x12
+
+PATH: <..\..\FONTS\>
+
+;Font: KYR6x8   <6X8KYR.FXT>
+;Font: KYR8x16  <8X16KYR.FXT>
+
+;------------------------------------------------------------------------------
+;Bilder einbinden
+
+PATH: <..\..\BITMAPS\monochrome\Sanduhr\>
+
+Picture: 1, <SANDUHR1.BMP>
+Picture: 2, <SANDUHR2.BMP>
+Picture: 3, <SANDUHR3.BMP>
+Picture: 4, <SANDUHR4.BMP>
+Picture: 5, <SANDUHR5.BMP>
+Picture: 6, <SANDUHR6.BMP>
+Picture: 7, <SANDUHR7.BMP>
+Picture: 8, <SANDUHR8.BMP>
+
+;-------------------------------------------------------------------------------
+
+Makro: 0				; Makro Nr. 0 = Power-On/Reset Makro
+	#QC AUS				; Cursor unsichtbar
+	#F  FONT8x8,1,1			; Font einstellen
+	#ZL 0,0 "Bitte warten!"		; text schreiben
+	#MA 10,17,2			; Makros Nr.10..17 automatisch ablaufen
+
+
+x = 40
+y = 20
+
+Makro: 10
+	#UE x,y,1			; Bild Nr.1 anzeigen
+
+Makro: 11
+	#UE x,y,2			; Bild Nr.2 anzeigen
+
+Makro: 12
+	#UE x,y,3			; Bild Nr.3 anzeigen
+
+Makro: 13
+	#UE x,y,4			; Bild Nr.4 anzeigen
+
+Makro: 14
+	#UE x,y,5			; Bild Nr.5 anzeigen
+
+Makro: 15
+	#UE x,y,6			; Bild Nr.6 anzeigen
+
+Makro: 16
+	#UE x,y,7			; Bild Nr.7 anzeigen
+
+Makro: 17
+	#UE x,y,8			; Bild Nr.8 anzeigen
+

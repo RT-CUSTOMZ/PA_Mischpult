@@ -1,0 +1,476 @@
+KIT320F-8   "Touch-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+
+;------------------------------------------------------------------------------
+; Konstanten für Farben definieren
+
+SCHWARZ     = 0
+BLAU        = 1
+ROT         = 2
+GRUEN       = 3
+MAGENTA     = 4
+CYAN        = 5
+GELB        = 6
+WEISS       = 7
+DUNKELGRAU  = 8
+ORANGE      = 9
+VIOLETT     = 10
+WEINROT     = 11
+GRUENCYAN   = 12
+GRUENGELB   = 13
+HELLBLAU    = 14
+HELLGRAU    = 15
+TRANSPARENT = 64	; Dummy-Farbe: keine Farbe Zeichnen Ursprünglicher Hintergrund bleibt erhalten
+
+NOATTRIBUT  = 0	; kein Attribut: kein Blinken, Farbe ist invertiernbar
+SOLID       = 16	; Attribut: Farbe ist nicht invertierbar z.B für Touchtasten
+BLINKINVERS = 32	; Attribut: Farbe blinkt invers (Neuzuordung der inversen Blinkfarbe mit #QE möglich)
+BLINKONOFF  = 48	; Attribut: Farbe blinkt AN/AUS (AUS Farbe mit #QF einstellbar)
+
+CHANGECOLOR    = 128	; 128 + Farbnummer 0..15 oder 64 Transparent -> Attribut bleibt unverändert
+CHANGEATTRIBUT = 200	; 200 + Attribut (SOLID, BLINKONOFF, BLINKINVERS) -> Farbe bleibt unverändert
+
+NOCHANGE       = 255	; Alte Farbnummer und Attribut beibehalten
+
+;------------------------------------------------------------------------------
+; Konstanten für interne Fonts
+
+FONT4x6   = 1
+FONT5x6   = 2
+FONT6x8   = 3
+FONT8x8   = 4
+FONT7x12  = 5
+FONT8x16  = 6
+
+GENEVA12  = 17
+CHICAGO16 = 18
+TIMES20   = 19
+TIMES26   = 20
+SWISS28   = 21
+SWISS38   = 22
+BIGZIF57  = 23
+
+;------------------------------------------------------------------------------
+; zusätzliche externe Fonts einbinden max. 10 (FontNr. 7..16)
+
+;-------------------------------------------------------------------------------
+; Makro Nummern
+
+MnClown1 = 41
+MnClown2 = MnClown1 + 1
+MnClown3 = MnClown1 + 2
+MnClown4 = MnClown1 + 3
+MnClown5 = MnClown1 + 4
+MnClown6 = MnClown1 + 5
+MnClown7 = MnClown1 + 6
+MnClown8 = MnClown1 + 7
+MnClown9 = MnClown1 + 8
+
+MnSlideshow1 = 51
+MnSlideshow2 = MnSlideshow1 + 1
+MnSlideshow3 = MnSlideshow1 + 2
+MnSlideshow4 = MnSlideshow1 + 3
+
+
+;-------------------------------------------------------------------------------
+; Touchmakro Nummern
+
+MtTouchZif    = 1
+MtTouchClown  = 2
+MtTouchSlide1 = 3
+MtTouchSlide2 = 4
+
+MtTouchLeft  = 10
+MtTouchRight = MtTouchLeft+1
+
+MtTouchzif0  = 30
+MtTouchzif1  = MtTouchzif0+1
+MtTouchzif2  = MtTouchzif0+2
+MtTouchzif3  = MtTouchzif0+3
+MtTouchzif4  = MtTouchzif0+4
+MtTouchzif5  = MtTouchzif0+5
+MtTouchzif6  = MtTouchzif0+6
+MtTouchzif7  = MtTouchzif0+7
+MtTouchzif8  = MtTouchzif0+8
+MtTouchzif9  = MtTouchzif0+9
+
+MtZifWeiss   = 50
+MtZifBlau    = MtZifWeiss+1
+MtZifRot     = MtZifWeiss+2
+MtZifGruen   = MtZifWeiss+3
+MtZifMagenta = MtZifWeiss+4
+MtZifCyan    = MtZifWeiss+5
+MtZifGelb    = MtZifWeiss+6
+
+
+;------------------------------------------------------------------------------
+; zus„tzliche externe Fonts einbinden max. 10 (FontNr. 7..16)
+
+PATH: <..\..\FONTS\>
+
+MAXZIF = 7
+Font: MAXZIF   <MAXZI240.FXT>
+
+;------------------------------------------------------------------------------
+; Bilder einbinden
+
+EA1 = 1
+EA2 = 2
+
+BUGSBUNNY = 5
+ERDE      = BUGSBUNNY+1
+USA       = BUGSBUNNY+2
+AAFALL    = BUGSBUNNY+3
+
+CLOWN1 = 11
+CLOWN2 = CLOWN1+2
+CLOWN3 = CLOWN1+3
+CLOWN4 = CLOWN1+4
+CLOWN5 = CLOWN1+5
+CLOWN6 = CLOWN1+6
+CLOWN7 = CLOWN1+7
+CLOWN8 = CLOWN1+8
+CLOWN9 = CLOWN1+9
+CLOWNRAHMEN = CLOWN9 + 10
+
+PATH: <..\..\BITMAPS\monochrome\>
+
+PICTURE: EA1       <EA1.bmp>
+PICTURE: EA2       <EA2.bmp>
+
+PATH: <..\..\BITMAPS\color\>
+
+PICTURE: BUGSBUNNY <BUGS.bmp>
+PICTURE: ERDE      <Erde.bmp>
+PICTURE: USA       <USA.bmp>
+PICTURE: AAFALL    <AAFALL_8_15.bmp>
+
+PATH: <..\..\BITMAPS\color\Clown\>
+
+PICTURE: CLOWN1      <CLOWNfarbe1.bmp>
+PICTURE: CLOWN2      <CLOWNfarbe2.bmp>
+PICTURE: CLOWN3      <CLOWNfarbe3.bmp>
+PICTURE: CLOWN4      <CLOWNfarbe4.bmp>
+PICTURE: CLOWN5      <CLOWNfarbe5.bmp>
+PICTURE: CLOWN6      <CLOWNfarbe6.bmp>
+PICTURE: CLOWN7      <CLOWNfarbe7.bmp>
+PICTURE: CLOWN8      <CLOWNfarbe8.bmp>
+PICTURE: CLOWN9      <CLOWNfarbe9.bmp>
+PICTURE: CLOWNRAHMEN <CLOWNRAHMEN.bmp>
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+	
+WatchdogMakro:	; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Makro: 0
+	#YA AUS			; Automatische Portabfrage AUS
+	#TD 20,4
+	#TN
+	#UB 0
+
+	#AI EIN	
+	#ZF MAXZIF
+	#FZ 8, SCHWARZ
+        #FP 8, 0,15,0
+	#MT MtTouchZif
+
+;-----------------------------------------------------------------------------
+; Jonglierender Clown
+
+cx=104       ; Position des Clown-Bildes
+cy=50
+
+MAKRO: MnClown1
+        #UP 0
+	#UI cx,cy,CLOWN1         ; Bild Clown 1 aus EEPROM anzeigen
+MAKRO: MnClown2
+        #UP 0
+	#UI cx,cy,CLOWN2         ; Bild Clown 2 aus EEPROM anzeigen
+MAKRO: MnClown3
+        #UP 0
+	#UI cx,cy,CLOWN3         ; Bild Clown 3 aus EEPROM anzeigen
+MAKRO: MnClown4
+        #UP 0
+	#UI cx,cy,CLOWN4         ; Bild Clown 4 aus EEPROM anzeigen
+MAKRO: MnClown5
+        #UP 0
+	#UI cx,cy,CLOWN5         ; Bild Clown 5 aus EEPROM anzeigen
+MAKRO: MnClown6
+        #UP 0
+	#UI cx,cy,CLOWN6         ; Bild Clown 6 aus EEPROM anzeigen
+MAKRO: MnClown7
+        #UP 0
+	#UI cx,cy,CLOWN7         ; Bild Clown 7 aus EEPROM anzeigen
+MAKRO: MnClown8
+        #UP 0
+	#UI cx,cy,CLOWN8         ; Bild Clown 8 aus EEPROM anzeigen
+MAKRO: MnClown9
+        #UP 0
+	#UI cx,cy,CLOWN9         ; Bild Clown 9 aus EEPROM anzeigen
+
+;-----------------------------------------------------------------------------
+; Slideshow
+
+Makro: MnSlideshow1
+	#QR 0,0, 0, 0
+	#UP 1
+	#UI 0,0, BUGSBUNNY
+
+Makro: MnSlideshow2
+	#UP 1
+	#UI 0,0, ERDE
+
+Makro: MnSlideshow3
+	#UP 1
+	#UI 0,0, USA
+
+Makro: MnSlideshow4
+        #UP 1
+        #UA SOLID
+	#UI 0,0, AAFALL
+	#QR 8,15, 1, 1
+
+;----------------------------------------------------------------------------
+
+x1 = 2
+x2 = 83
+x3 = 236
+x4 = 318
+y1 = 130
+y2 = 167
+y3 = 201
+y4 = 237
+
+TouchMakro: MtTouchClown
+	#QR 0,0, 0, 0
+	#AL 0,0
+	#DU AUS
+	#DL
+	
+	#FU ROT, TRANSPARENT
+	#UI 47,0, EA1
+
+	#UI cx-16,cy-16, CLOWNRAHMEN
+	
+	#AI EIN
+
+	#AE 17
+	#FE SCHWARZ+SOLID, MAGENTA+SOLID, SCHWARZ+SOLID, GELB
+	#FA BLAU, TRANSPARENT
+	#AT x1,y1,x2,y2, MtTouchLeft,   0, "LEFT" 
+	#AT x3,y1,x4,y2, MtTouchRight,  0, "RIGHT" 
+
+	#FE SCHWARZ+SOLID, MAGENTA+SOLID, SCHWARZ+SOLID, BLAU+SOLID
+	#FA GELB+SOLID, TRANSPARENT
+	#AT x1,y3,x2,y4, MtTouchZif,    0, "KEYPAD" 
+	#AT x3,y3,x4,y4, MtTouchSlide2, 0, "SLIDE|SHOW" 
+
+	#DU EIN
+	#MA MnClown1,MnClown9,2
+
+TouchMakro: MtTouchLeft
+	#MA MnClown1,MnClown9,2
+
+TouchMakro: MtTouchRight
+	#MA MnClown9,MnClown1,2
+
+;----------------------------------------------------------------------------
+
+TouchMakro: MtTouchSlide1
+	#AL 0,0
+	#AI AUS
+	#AE 0
+	#AT 0,0,319,239, MtTouchZif, 0, "" 
+	#MA MnSlideshow1, MnSlideshow4, 25
+
+TouchMakro: MtTouchSlide2
+	#AL 0,0
+	#AI AUS
+	#AE 0
+	#AT 0,0,319,239, MtTouchClown, 0, "" 
+	#MA MnSlideshow1, MnSlideshow4, 25
+
+;-------------------------------------------------------------------------------
+
+ZIFX  = 0
+ZIFY  = 0
+ZIFX2 = 159
+ZIFY2 = 239
+
+TouchMakro: MtTouchZif
+	#QR 0,0, 0, 0
+	#AL 0,0
+	#DU AUS
+	#DL
+	#FU ROT, TRANSPARENT
+	#UI 200,0, EA2
+
+B  = 29
+H  = 31
+A  = 3
+x1 = 164
+x2 = x1+B-1
+y1 = 2
+y2 = y1+H+A
+y3 = y2+H+A
+y4 = y3+H+A
+y5 = y4+H+A
+y6 = y5+H+A
+y7 = y6+H+A
+
+	#AI EIN
+
+	#AE 1
+	#FE SCHWARZ+SOLID, WEISS+SOLID, SCHWARZ+SOLID, WEISS+SOLID
+	#AT x1,y1,x2,y1+H-1, MtZifWeiss, 0, ""	
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, BLAU+SOLID
+	#AT x1,y2,x2,y2+H-1, MtZifBlau, 0, ""	
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, ROT+SOLID
+	#AT x1,y3,x2,y3+H-1, MtZifRot, 0, ""	
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, GRUEN+SOLID
+	#AT x1,y4,x2,y4+H-1, MtZifGruen, 0, ""	
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, MAGENTA+SOLID
+	#AT x1,y5,x2,y5+H-1, MtZifMagenta, 0, ""	
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CYAN+SOLID
+	#AT x1,y6,x2,y6+H-1, MtZifCyan, 0, ""	
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, GELB+SOLID
+	#AT x1,y7,x2,y7+H-1, MtZifGelb, 0, ""	
+
+B = 38
+H = B
+A = 2
+x1 = 320 - 3*B - 3*A
+y1 = 240 - 5*H - 5*A
+x2 = x1+B-1
+x3 = x2+A+1
+x4 = x3+B-1
+x5 = x4+A+1
+x6 = x5+B-1
+y2 = y1+H-1
+y3 = y2+A+1
+y4 = y3+H-1
+y5 = y4+A+1
+y6 = y5+H-1
+y7 = y6+A+1
+y8 = y7+H-1
+y9 = y8+A+1
+y10= y9+H-1
+
+	#AF FONT8X16
+	#AZ 2,1
+	#AE 17
+	#FE SCHWARZ+SOLID, MAGENTA+SOLID, SCHWARZ+SOLID, GELB
+	#FA BLAU, TRANSPARENT
+	#AT x1,y1,x2,y2, MtTouchzif1, 0, "1"	
+	#AT x3,y1,x4,y2, MtTouchzif2, 0, "2"	
+	#AT x5,y1,x6,y2, MtTouchzif3, 0, "3"	
+		
+	#AT x1,y3,x2,y4, MtTouchzif4, 0, "4"	
+	#AT x3,y3,x4,y4, MtTouchzif5, 0, "5"	
+	#AT x5,y3,x6,y4, MtTouchzif6, 0, "6"	
+
+	#AT x1,y5,x2,y6, MtTouchzif7, 0, "7"	
+	#AT x3,y5,x4,y6, MtTouchzif8, 0, "8"	
+	#AT x5,y5,x6,y6, MtTouchzif9, 0, "9"	
+
+	#AT x3,y7,x4,y8, MtTouchzif0, 0, "0"	
+
+xm = x1+(x6-x1)/2
+	#AZ 1,1
+	#FE SCHWARZ+SOLID, MAGENTA+SOLID, SCHWARZ+SOLID, BLAU+SOLID
+	#FA GELB+SOLID, TRANSPARENT
+	#AT x1,y9,xm-A/2,y10, MtTouchClown,  0, "Clown"	
+	#AT xm+A/2,y9,x6,y10, MtTouchSlide1, 0, "Slide|Show"	
+
+	#ZL ZIFX,ZIFY,'8'
+	#DU EIN
+
+	
+;----------------------------------------------------------------------------
+
+TouchMakro: MtTouchzif0
+	#ZL ZIFX,ZIFY,'0'
+
+TouchMakro: MtTouchzif1
+	#ZL ZIFX,ZIFY,'1'
+
+TouchMakro: MtTouchzif2
+	#ZL ZIFX,ZIFY,'2'
+
+TouchMakro: MtTouchzif3
+	#ZL ZIFX,ZIFY,'3'
+ 
+TouchMakro: MtTouchzif4
+	#ZL ZIFX,ZIFY,'4'
+
+TouchMakro: MtTouchzif5
+	#ZL ZIFX,ZIFY,'5'
+
+TouchMakro: MtTouchzif6
+	#ZL ZIFX,ZIFY,'6'
+
+TouchMakro: MtTouchzif7
+	#ZL ZIFX,ZIFY,'7'
+ 
+TouchMakro: MtTouchzif8
+	#ZL ZIFX,ZIFY,'8'
+
+TouchMakro: MtTouchzif9
+	#ZL ZIFX,ZIFY,'9'
+
+;----------------------------------------------------------------------------
+
+TouchMakro: MtZifWeiss
+	#FP 8, 15,15,15
+  
+TouchMakro: MtZifBlau
+	#FP 8, 0,0,15
+
+TouchMakro: MtZifRot
+	#FP 8, 15,0,0
+
+TouchMakro: MtZifGruen
+	#FP 8, 0,15,0
+
+TouchMakro: MtZifMagenta
+	#FP 8, 15,0,15
+
+TouchMakro: MtZifCyan
+	#FP 8, 0,15,15
+
+TouchMakro: MtZifGelb
+	#FP 8, 15,15,0
+

@@ -1,0 +1,339 @@
+KIT320-8   "Touch-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+;SIMULATION		; start simulation
+
+COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+; Winkel
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+;------------------------------------------------------------------------------
+; interne Fontkonstanten
+
+FONT4x6  = 1
+FONT5x6  = 2
+FONT6x8  = 3
+FONT8x8  = 4
+FONT7x12 = 5
+FONT8x16 = 6
+
+;-------------------------------------------------------------------------------
+; Makro Nummern
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+
+WatchdogMakro:		; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Makro: 0
+	#TN			; Teminalausgaben underdrücken
+
+;-----------------------------------
+x=0
+y=0
+b=32
+h=24
+t=1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+;-----------------------------------
+x=0
+y=y+h
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""
+x=x+b
+t=t+1
+	#AT x,y, x+b-2,y+h-2, t,0, ""

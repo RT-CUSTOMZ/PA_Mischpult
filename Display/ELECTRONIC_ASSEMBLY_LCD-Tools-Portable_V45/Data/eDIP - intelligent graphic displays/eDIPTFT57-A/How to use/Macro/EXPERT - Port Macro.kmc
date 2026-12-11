@@ -1,0 +1,133 @@
+eDIPTFT57-A "Port Macro" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+LOGO = 1 ; using constants makes it easier
+Picture: LOGO <ea logo making things easy black.bmp>	; double click to open Bitmap Editor
+
+;-------------------------------------------------------------------------------
+;define constants for bit pattern
+PATTERN1= $FE
+PATTERN2= $7F
+
+;-------------------------------------------------------------------------------
+;define constans for touchmacros
+PORT1TOG = 1
+PORT2SET = 21
+PORT2RES = PORT2SET+1
+PORTALLSET = 100
+PORTALLRES = PORTALLSET+1
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+yoff = 10
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+;----- OUTPUTS ---
+	#FZ WHITE, BLACK	;String color
+	#ZF SWISS30B		;String font
+xs=30
+y_title = 130
+	#ZL xs,y_title, "OUTPUTS"
+ys=y_title+40
+y=ys
+pitch=100
+	#ZL xs,y, "Port 1 (Pin 33):"
+y+=pitch
+	#ZL xs,y, "Port 2 (Pin 34):"
+y+=pitch
+	#ZL xs,y "All ports (Pin 33-40):"	
+
+
+	#FE BLUE, WHITE, BLUE, YELLOW, WHITE, YELLOW	; Define button colors
+	#FA YELLOW, BLUE					; Define text colors 
+	#AF SWISS30B 					; Touchfont
+x=xs
+bt_ypitch=35
+y=ys+bt_ypitch
+yh=40
+xw=100
+bt_xpitch = 30	
+x=xs
+	#AT x,y,x+xw,y+yh,PORT1TOG,0,"CToggle"		; Define Button with TouchMacro 1
+							; "C" means aligment centered
+y+=pitch
+	#AT x,y,x+xw,y+yh,PORT2SET,0,"CSet"			; Define Button with TouchMacro 2(down code) and 3 (up code)
+x+=bt_xpitch+xw
+	#AT x,y,x+xw,y+yh,PORT2RES,0,"CReset"		; Define Button with TouchMacro 2(down code) and 3 (up code)
+y+=pitch
+x=xs
+	#AT x,y,x+xw,y+yh,PORTALLSET,0,"CSet"			; Define Button with TouchMacro 3
+x+=bt_xpitch+xw
+	#AT x,y,x+xw,y+yh,PORTALLRES,0,"CReset"		; Define Button with TouchMacro 4
+
+;---- INPUTS ---
+	#FZ WHITE, BLACK	;String color
+	#ZF SWISS30B		;String font
+	#ZL XPIXEL/2+bt_xpitch,y_title, "INPUTS"
+
+	#ZL XPIXEL/2+bt_xpitch, ys, "Port 0x" !HEXSTR(PATTERN1,2)! ':' 		; use compiler funtion !HEXSTRING(value, digits)! to complete
+	#ZL XPIXEL/2+bt_xpitch, ys+pitch, "Port 0x" !HEXSTR(PATTERN2, 2)! ':'	; the string, even if Bit-patterns are changed (transform constant as hexstring)
+	
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: PORT1TOG
+	#YW 1, 2		; Toggle port 1
+
+TouchMacro: PORT2SET
+	#YW 2, 1		; Set port 2
+
+TouchMacro: PORT2RES
+	#YW 2, 0		; Reset port 2
+
+TouchMacro: PORTALLSET
+	#YW 0, $FF		; Set all ports
+
+TouchMacro: PORTALLRES
+	#YW 0, 0		; Reset all ports
+
+;-------------------------------------------------------------------------------
+PortMacro: PATTERN1
+	#FZ YELLOW, BLACK	;String color
+	#ZL XPIXEL/2+bt_xpitch, ys+bt_ypitch, "Bit-pattern:|" !BINSTR(PATTERN1, 8)!
+
+PortMacro: PATTERN2
+	#FZ YELLOW, BLACK	;String color
+	#ZL XPIXEL/2+bt_xpitch, ys+bt_ypitch+pitch, "Bit-pattern:|" !BINSTR(PATTERN2, 8)!

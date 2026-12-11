@@ -1,0 +1,304 @@
+eDIPTFT57-A "Matrix-Keyboard" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;Include Pictures
+Path <..\..\..\bitmaps\color\>
+LOGO = 1 ; using constants makes it easier
+Picture 1 <ea logo making things easy black.bmp>	; double click to open
+
+;-------------------------------------------------------------------------------
+;set constants for different languages
+GER=0
+ENG=1
+RUS=2
+
+;define constants
+border = 7 ;select border for all buttons and frames
+
+;define size of keyboard
+kb_x	  = 0
+kb_xw	  = XPIXEL-2*kb_x
+kb_y	  = 250
+kb_yh	  = YPIXEL-kb_y
+kb_pitch = 2
+
+;define size of all editboxes (the area will be devided by 4 later
+eb_x  = kb_x
+eb_xw = kb_xw
+eb_y  = 120
+eb_yh = kb_y-eb_y-25
+eb_pitch = 15
+eb_offset = 8
+
+;define position and size of menu to select language
+men_xw	= 150
+men_x	= XMAX-men_xw-kb_x
+men_y	= 30
+men_yh	= 35
+
+;-------------------------------------------------------------------------------
+;include additonal fonts
+f_KEY_EUR   = 9
+f_KEY_RUS   = 10
+f_SKEY      = 11
+f_EDBOX     = 12
+f_EDBOX_PW  = 13
+f_EDBOX_NUM = 14
+
+WinFont: f_KEY_EUR, "Arial",0,1, 32-255, 28
+WinFont: f_KEY_RUS, "Arial",204,1, 32-255, 28
+Winfont: f_SKEY , "Wingdings",-33,0, $F0C3 + $F0EF + $F0F1-$F0F2 + $F0F4 + $F0FB, 28
+WinFont: f_EDBOX[GER], "Arial",0,1, 32-255, 24
+WinFont: f_EDBOX[RUS], "Arial",204,1, 32-255, 24
+WinFont: f_EDBOX_PW, "WP IconicSymbolsA",-117,1, 117 + $F029, 28
+WinFont: f_EDBOX_NUM, "Arial",0,1, 48-57, 24
+
+; very important to deactivate the codetable, which is necessary for DOS-fonts
+CodeTable: 0
+
+st=$01 ; define code for stringtable (#ST), after that code appears, internal strings are used
+
+
+; define constants for keyboards
+KB_SM =1
+KB_CAP=2
+KB_ALT=3
+
+;define strings for internal stringtable
+;Strings for German keyboard layout, which is used as default
+;define keyboard, for capital and small letters '\' means special command
+;'|' means next line of keyboard
+String: KB_SM [GER], "\N^1234567890ß\8\C\N", "|\6qwertzuiopü+\D\D", "|\5asdfghjklöä#\N", "|<yxcvbnm,.-", "|\3    \3"
+String: KB_CAP[GER], '\N°!"§$%&/()=?\8\C\N', "|\6QWERTZUIOPÜ*\D\D", "|\5ASDFGHJKLÖÄ'\N", "|<YXCVBNM;:_", "|\3    \3"
+String: KB_ALT[GER], "\N^1²³4567890ß\8\C\N", "|\2@w€rtzuiopü~\D\D", "|\1asdfghjklöä#\N", "|\|yxcvbnm,.-","|\3    \3"
+;Strings for English keyboard layout
+String: KB_SM [ENG], "'1234567890-=\8\C\N", "|\6qwertyuiop[]\D\D", "|\5asdfghjkl;'\\\N", "|zxcvbnm,./", "|      "
+String: KB_CAP[ENG], '~!@#$%^&*()_+\8\C\N', "|\6QWERTYUIOP{}\D\D", '|\5ASDFGHJKL:"\|\N', "|ZXCVBNM<>?", "|      "
+;Strings for Russian keyboard layout
+String: KB_SM [RUS], {B8313233343536373839302D2B}"\8\C\N", "|\6"{E9F6F3EAE5EDE3F8F9FDF5FA} "\D\D", "|\5"{F4FBE2E0EFF0EEEBE4E6FD5C}"\N", "|"{3CFFF7F1ECE8F2FCE1FE2F}, "|\3    \3"
+String: KB_CAP[RUS], {A82122233B3A2C2E2A28295F2B}"\8\C\N", "|\6"{C9D6D3CAC5CDC3D8D9DDD5DA} "\D\D", "|\5"{D4DBC2C0CFD0CECBC4C6DD}"\|\N", "|"{3EDFD7D1CCC8D2DCC1DE3F}, "|      "
+
+
+;-------------------------------------------------------------------------------
+;define macors
+KEYBOARD_Def	= 3 ; define keyboard and show
+
+EDIT_BOX	= 10 ; define and show editboxes
+
+;define menu macros
+LANGUAGE = 10
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA
+yoff = 0
+YoffLOGO=yoff+PICTURE_H(LOGO)+5
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,YoffLOGO,(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),YoffLOGO
+	
+;---- Place menu to select language ----
+x=men_x
+xw=men_xw
+y=men_y
+yh=Men_yh
+	#AF SWISS30B 					; font for main menu item (= as touchbutton)
+	#FE BLUE,WHITE,BLUE,YELLOW,BLUE,YELLOW	; define color for main menu item (= as touchbutton)
+	#AE border, 0					; define border for main menu item (= as touuchbutton)
+	#FA WHITE,BLUE				; set color for main menu item
+	#NF SWISS30B					; set font for menu box
+	#FN WHITE,BLUE,WHITE				; set color for menu box
+	#AM x,y,x+xw,y+yh,0,0, LANGUAGE, "UCLanguage|German|English|Russian" ; place menu
+
+	#YM 4,3,3	; define Matrix kexboard (4x3 matrix) witch debouncing, please look at the 
+			; buttom of this file for explanation
+
+	
+	#ST st			; activate internal string table
+	#MN EDIT_BOX		; call default edit boxes
+	#KF f_KEY_EUR, CHICAGO14, f_SKEY, CHICAGO14 ; select fonts for keyboard , have to be done before keyboard_def, because font is depending on language
+	#MN KEYBOARD_DEF	; call default keyboard
+
+
+;-------------------- Place Editbox --------------------
+Macro: EDIT_BOX
+
+xs=eb_x
+ys=eb_y
+xw=eb_xw/2-eb_pitch/2
+yh=eb_yh/2-eb_pitch/2
+pitch=eb_pitch
+offset=eb_offset
+x=xs
+y=ys
+
+	#EF f_EDBOX				; select font
+	#FQ BLUE, WHITE, BLUE		; set frame colors
+	#FH WHITE, BLUE, BLUE, YELLOW	; set text colors
+	#EE border				; define frame
+	#EO offset,offset,offset,offset	; define offset between frame and text
+	#EL 1, 0, x,y,x+xw,y+yh,""	 	; define left justified editbox
+	#EA 1					; activate editbox (default)
+
+x+=xw+pitch
+	#ER 2, 15, x,y,x+xw,y+yh,"123ABC"	; define left justified editbox, with maximum length
+x=xs
+y+=yh+pitch
+	#EF f_EDBOX_PW			; select font
+	#EP 3, {75}				; set wildcard char for editbox
+	#EC 3, 8, x,y,x+xw,y+yh,""		; centered editbox with maximum length and use of wildcard chars
+
+x+=xw+pitch
+	#EF f_EDBOX_NUM			; select font (the font includes only numbers)
+	#EC 4, 0, x,y,x+xw,y+yh,"123"	; place centered editbox
+
+	#ET 1, 0,0				; set every editbox selectable with touch
+	#ET 2, 0,0
+	#ET 3, 0,0
+	#ET 4, 0,0
+
+	
+;----------------- Place Keyboard -----------------
+Macro: KEYBOARD_Def
+
+	#FK BLUE,WHITE,BLUE,YELLOW,BLUE,YELLOW	; keyboard frame colors
+	#FS RED,WHITE,RED,YELLOW,BLUE,YELLOW	; special keys for keyboard frame colors
+	#FF WHITE, BLUE				; keyboard text color
+	#FY BLACK, BLUE				; special key text color
+	#KE border,border					; frame
+	#KL 6, {24}					; define labels for special key
+	#KL 8, {22}
+	#KL 12,{26}
+	#KL 13,{21}
+	#KL 5, {23}
+	#KL 3, "Alt"
+	#KL 2, {24}
+	#KL 1, {23}
+	#KL ' ', "Space"
+	#KL '|', "\|"
+
+	#KB 1, st, KB_SM	; define keyboard 1 (small letters)
+	#KB 2, st, KB_CAP 	; define keyboard 2 (capital letters)
+	#KB 3, st, KB_ALT	; define keyboard 3 (alternarive letters, only german)
+
+;----------------- Show Keyboard -----------------
+x=kb_x
+xw=kb_xw
+y=kb_y
+yh=kb_yh
+pitch=kb_pitch
+	; draw a border box behind the keyboard
+	#RE border, 0	
+	#FR GREY,GREY,GREY
+	#RR x,y,x+xw,y+yh
+
+	#KP x,y,x+xw,y+yh,pitch 	; set keyboard position
+	#KS 1,1			; show keyboard
+
+
+;-------------------------------------------------------------------------------
+;Menu Macros to select language/keyboard layout
+MenuMacro: LANGUAGE+0 ; first menu item
+	#ED 0,1 ; delete all editboxes, but remain them visisble
+	#KD 0   ; delete keyboard, but remain visisble; because both are overwritten
+	#MK GER ; select macropage
+	#MN EDIT_BOX ; draw all edit boxes
+	#KF f_KEY_EUR, CHICAGO14, f_SKEY, CHICAGO14	; select fonts for keyboard , have to be done before keyboard_def, because font is depending on language
+	#MN KEYBOARD_DEF; call keyboard
+
+MenuMacro: LANGUAGE+1 ; second menu item
+	#ED 0,1
+	#KD 0
+	#MK ENG
+	#MN EDIT_BOX
+	#KF f_KEY_EUR, CHICAGO14, f_SKEY, CHICAGO14	; select fonts for keyboard
+	#MN KEYBOARD_DEF
+
+MenuMacro: LANGUAGE+2 ; third menu item
+	#ED 0,1
+	#KD 0
+	#MK RUS
+	#MN EDIT_BOX
+	#KF f_KEY_RUS, CHICAGO14, f_SKEY, CHICAGO14	; select fonts for keyboard
+	#MN KEYBOARD_DEF
+
+
+;-------------------------------------------------------------------------------
+;Matrix Macros
+;external matrix keyboard is connected as follows (4x3 Matrix):
+;	+---+---+---------MI1 (PIN 44)
+;	1 | 2 | 3 | 
+;	  |   |   |
+;	+---+---+---------MI2 (PIN 45)
+;	4 | 5 | 6 |
+;	  |   |   |
+;	+---+---+---------MI3 (PIN 46)
+;	7 | 8 | 9 |
+;	  |   |   |
+;	+---+---+---------MI4 (PIN 47)
+;	* | 0 | # |
+;	  |   |   +-->|---MO3 (PIN 34)
+;	  |   +------>|---MO2 (PIN 35)
+;	  +---------->|---MO1 (Pin 36)
+; -->| = diode
+
+MatrixMacro: 1
+	#EB '1'
+MatrixMacro: 5
+	#EB '2'
+MatrixMacro: 9
+	#EB '3'
+MatrixMacro: 2
+	#EB '4'
+MatrixMacro: 6
+	#EB '5'
+MatrixMacro: 10
+	#EB '6'
+MatrixMacro: 3
+	#EB '7'
+MatrixMacro: 7
+	#EB '8'
+MatrixMacro: 11
+	#EB '9'
+MatrixMacro: 4
+	#EB '*'
+MatrixMacro: 8
+	#EB '0'
+MatrixMacro: 12
+	#EB '#'
+
+
+

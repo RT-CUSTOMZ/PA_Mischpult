@@ -1,0 +1,76 @@
+TOUCHMAKRO: TmBitmap
+  #LB $38,$0C,$06, $80+$00	; Init + Cursor auf 1. Zeile setzen
+  #LD "  bitmap-demo   "
+
+  #MN MnClrReturn2HauptMenu
+x=180 
+  #FG WEISS,TRANSPARENT
+  #RI x,0,319,10
+  #RI x,70,319,80
+  #RI x,148,319,158
+  #GR x,0,319,215
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT
+  #ZC 250,2,"Bitmap/Icons"
+  #ZC 250,72,"monochrome Bitmap"
+  #ZC 250,150,"16 color Bitmap"
+
+  #ZF Font6x8
+  #FZ WEISS,TRANSPARENT
+  #ZY 1
+  #ZL x+6,15,"- variable size"
+  #ZL x+6,27,"- load Windows *.BMP"
+  #ZL x+6,39,"- store 256 Bitmps"
+  #ZL x+6,51,"- blink attributes:|  on/off and invers"
+  #ZL x+6,85,"- choose dot-color|  and background color"
+  #ZL x+6,105,"- up to 8x zoom"
+  #ZL x+6,117,"- orientation: 0ø,|  90ø, 180ø and 270ø"
+  #ZL x+6,137,"- combine with pattern"
+  #ZL x+6,163,"- 3 bitmaps with|  different palette"
+  #ZL x+6,183,"- palette animation"
+  #ZL x+6,195,"- transparent color|  for irregular shapes"
+  
+  #UP 1
+  #UA SOLID
+  #UT EIN
+  #UI 0,0,ESCHER9_15
+  #QR 9,15,1,1
+  #UT AUS
+  #UP 1
+  
+  #RF x-36,20,x-10,30, WEISS
+  #FU ROT,TRANSPARENT
+  #UI x-40,10,BStop
+  #FU GRUEN,TRANSPARENT
+  #UI x-30,55,BStift
+  #FU MAGENTA,TRANSPARENT
+  #UI x-23,90,BThermo
+
+yz=230
+yb=yz-20
+  #ZL 0,yz,"master"
+  #FU GRUEN,TRANSPARENT
+  #UI 5,yb,BTel
+  #UW W90
+  #ZL 45,yz,"90ø"
+  #FU MAGENTA,TRANSPARENT
+  #UI 45,yb-5,BTel
+  #UW W180
+  #ZL 75,yz,"180ø"
+  #FU CYAN,TRANSPARENT
+  #UI 75,yb,BTel
+  #UW W270
+  #ZL 110,yz,"270ø"
+  #FU ROT,TRANSPARENT
+  #UI 115,yb-5,BTel
+  #UW W0
+  #ZL 142,yz,"blink"
+  #FU BLAU+BLINKONOFF,TRANSPARENT
+  #UI 145,yb,BTel
+  #UM 4
+  #UZ 3,3
+  #ZL 70,190,"3x zoom + pattern"
+  #FU GELB,TRANSPARENT
+  #UI 105,140,BTel
+  #UM 0
+  #UZ 1,1

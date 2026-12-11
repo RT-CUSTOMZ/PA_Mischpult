@@ -1,0 +1,207 @@
+TOUCHMAKRO: TmGrafik
+  #MN MnClrReturn2HauptMenu
+x=184
+  #ZF Font8x8
+  #ZC 250,2,"Graphic-Demo"
+  #RI x,0,319,10
+  #GR x,0,319,215
+  #GD 0,160,x,160
+
+  #ZF Font6x8
+  #ZL x+3,20,"- set pixels/dots"
+  #ZL x+3,35,"- draw/continue lines"
+  #ZL x+3,50,"- line width 1-15 dots"
+  #ZL x+3,65,"- draw rectangles|  and boxes"
+  #ZL x+3,90,"- fill areas (pattern)"
+  #ZL x+3,105,"- draw (round)borders"
+  #ZL x+3,120,"- use graphic modes:|  or,and,exor,invers|  and replace"
+  #ZL x+3,155,"- userdefined pattern"
+  #ZL x+3,170,"- userdefined borders"
+
+  #MN MnGrfMst
+  #MA MnGrafik1,MnGrafik3,30
+
+;------------------------------------------------------------------------------
+; Grafik Makros
+
+MAKRO: MnGrafik1
+  #RL 0,0,183,159
+  #ZF 1                ;Achsenbeschriftung
+
+x=20   ; x-Position der senkrechten Achse
+y=140  ; y-Position der waagrechten Achse
+a=15   ; Abstand der Einteilung
+n=y-a*9
+  #GD x,n,x,y+5            ;senkrechte Achse
+  #GD x-2,n+2,x,n
+  #GW x+2,n+2
+  #ZL x-5,y+3,"0"
+n=y-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"10"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"20"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"30"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"40"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"50"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"60"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"70"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-12,n-2,"80"
+
+n=x+a*10
+  #GD x-5,y,n,y          ;waagrechte Achse
+  #GD n-2,y-2,n,y
+  #GW n-2,y+2
+n=x+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"1"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"2"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"3"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"4"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"5"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"6"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"7"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"8"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+5,"9"
+
+  #GZ 3,3
+  #GD x,y-20,x+40,y-50
+  #GW x+70,y-30
+  #GW x+100,y-80
+  #GW x+150,y-100
+  #GZ 1,1
+  #GD x,y-120,x+20,y-80
+  #GW x+35,y-20
+  #GW x+45,y-15
+  #GW x+60,y-100
+  #GW x+90,y-90
+  #GW x+120,y-110
+  #GW x+150,y-80
+
+
+MAKRO: MnGrafik2
+  #RL 0,0,183,159
+
+  #RO  50, 35,130, 75,15
+  #RO  90, 50,140,100,1
+  #RO  50,110, 90,150,8
+  #RO   5, 20, 40, 50,4
+  #RO  70,  0,150, 25,12
+  #RO   0, 86, 35,133,6
+  #RO  25, 60, 70,120,0
+  #RO 125, 76,165,140,13
+
+MAKRO: MnGrafik3
+  #RL 0,0,183,159
+
+  #RT  60, 50, 94, 75,5
+  #RT  120,120,150,150,9
+  #RT   5, 35, 40, 75,7
+  #RT  25,  0, 70, 30,6
+  #RT 110, 60,165,100,8
+  #RT  91,  0,140, 41,106
+  #RT  31, 90, 80,145,108
+
+;-------------------------------------------------------------------------------------
+
+MAKRO: MnGrfMst
+B=20
+H=B
+XA=3
+YA=14
+X=0
+Y=176
+	#ZC 90,Y-10, "intern pattern"
+N=1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=0
+Y=Y+H+YA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+3, '1',N+48-10

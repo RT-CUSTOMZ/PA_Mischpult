@@ -1,0 +1,105 @@
+eDIP240-7   "Menue"     ; define eDIP, "Projectname" max. 32 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+Simulation			; simulate eDIP240-7 on PC
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier to use
+Picture: LOGO <howtouselogo1.bmp>
+
+!SELECT! = "Selected: Menue " ;use a string constant to save writing
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA					     ; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO  ; place logo
+	#ZF CHICAGO14
+
+;--- Place Menue ---
+	#AF CHICAGO14		; set font for nenu headline (Chicago 14)
+	#NF CHICAGO14		; set Menue font to CHICAGO14
+				; same as #NF 5
+	#NY 2			; adding 2 additional dots between two menue items
+	#NW 0			; menu angle
+	#NT 1			; touch menu opens automatically
+xb = 73
+xs = (XPIXEL-3*xb)/2
+ys = 50
+yh = 15
+x=xs
+	#AM x,ys,x+xb,ys+yh,0,0,10, "UCMenu1|Item1|Item2|Item3"	; place Menu1, opening down (U), text centered (C)
+										; MenuMacro 10+Itemnumber is called
+x+=xb										; Item1 has no. 0, Item2 has 1...
+	#AM x,ys,x+xb,ys+yh,0,0,20, "UCMenu2|Item1|Item2"		; place Menu2, opening down (U), text centered (C)
+x+=xb										; MenuMacro 20+Itemnumber is called
+	#AM x,ys,x+xb,ys+yh,0,0,30, "UCMenu3|Item1|Item2|Item3|Item4"	; place Menu3, opening down (U), text centered (C)
+										;MenueMacro 30+Itemnumber is called
+
+;-------------------------------------------------------------------------------
+x = 10
+y = 100
+MenueMacro: 10	;Menu 1 Item 1
+	#ZL x,y,!SELECT! "1, Item 1" ; place text
+
+MenueMacro: 11	;Menu 1 Item 2
+	#ZL x,y,!SELECT! "1, Item 2"
+
+MenueMacro: 12	;Menu 1 Item 3
+	#ZL x,y,!SELECT! ", Item 3"
+
+;-------------------------------------------------------------------------------
+MenueMacro: 20	;Menu 2 Item 1
+	#ZL x,y,!SELECT! ", Item 1" ; place text
+
+MenueMacro: 21	;Menu 2 Item 2
+	#ZL x,y,!SELECT! "2, Item 2"
+
+;-------------------------------------------------------------------------------
+MenueMacro: 30	;Menu 3 Item 1
+	#ZL x,y,!SELECT! "3, Item 1" ; place text
+
+MenueMacro: 31	;Menu 3 Item 2
+	#ZL x,y,!SELECT! "3, Item 2"
+
+MenueMacro: 32	;Menu 3 Item 3
+	#ZL x,y,!SELECT! "3, Item 3"
+
+MenueMacro: 33	;Menu 3 Item 3
+	#ZL x,y,!SELECT! "3, Item 4"
+

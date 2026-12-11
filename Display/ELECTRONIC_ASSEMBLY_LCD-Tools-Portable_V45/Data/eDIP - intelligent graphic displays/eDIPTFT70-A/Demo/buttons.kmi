@@ -1,0 +1,254 @@
+
+TouchMacro: BTNTEST
+	#AL 0,1
+	#DL
+	#MN BACK
+;--------------------------------------------------
+;---- 2. Keyboard ----
+;--------------------------------------------------
+
+	#FT YELLOW,BLUE		; define terminal colors
+	#TW 2,35,12,20,3		; define the font (8x16), origin (5x8=40,7x16=112), width (20 character) and height (7 lines)
+					; note: origin is defined as column no.7 and line no.10 (not dots)
+	#TC 1				; Terminal on
+	#TE
+
+
+	#FA YELLOW,BLACK				; define color for touch font
+	#AF SWISS30B  				; set font for touch area
+	#AE 20,0					; set border no. 20
+	#FE WHITE,BLACK,BLUE, WHITE,BLACK,YELLOW	; set border colors normal and for selection
+
+XSTART=0
+YSTART=240
+XEND=XMAX
+YEND=YMAX
+PITCH=3
+TASTEX_QUANTITY=11
+TASTEY_QUANTITY=3
+XWIDTH=60
+YWIDTH=60
+;XWIDTH=((XEND-XSTART)/TASTEX_QUANTITY)-(PITCH*TASTEX_QUANTITY/2)
+;YWIDTH=((YEND-YSTART)/TASTEY_QUANTITY)-(PITCH*TASTEX_QUANTITY/2)
+
+
+x=XSTART+XWIDTH/2
+y=YSTART
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR1, TASTATURABBRUCH, "CQ"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR2, TASTATURABBRUCH, "CW"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR3, TASTATURABBRUCH, "CE"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR4, TASTATURABBRUCH, "CR"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR5, TASTATURABBRUCH, "CT"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR6, TASTATURABBRUCH, "CZ"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR7, TASTATURABBRUCH, "CU"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR8, TASTATURABBRUCH, "CI"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR9, TASTATURABBRUCH, "CO"
+x=x+XWIDTH+PITCh
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR10, TASTATURABBRUCH, "CP"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR11, TASTATURABBRUCH, "CÜ"
+
+x=XSTART
+y=y+YWIDTH+PITCH
+
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR12, TASTATURABBRUCH, "CA"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR13, TASTATURABBRUCH, "CS"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR14, TASTATURABBRUCH, "CD"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR15, TASTATURABBRUCH, "CF"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR16, TASTATURABBRUCH, "CG"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR17, TASTATURABBRUCH, "CH"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR18, TASTATURABBRUCH, "CI"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR19, TASTATURABBRUCH, "CJ"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR20, TASTATURABBRUCH, "CK"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR21, TASTATURABBRUCH, "CL"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR22, TASTATURABBRUCH, "CÖ"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR23, TASTATURABBRUCH, "CÄ"
+
+x=XSTART+XWIDTH/2
+y=y+YWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR24, TASTATURABBRUCH, "C<"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR25, TASTATURABBRUCH, "CY"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR26, TASTATURABBRUCH, "CX"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR27, TASTATURABBRUCH, "CC"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR28, TASTATURABBRUCH, "CV"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR29, TASTATURABBRUCH, "CB"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR30, TASTATURABBRUCH, "CN"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR31, TASTATURABBRUCH, "CM"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR32, TASTATURABBRUCH, "C,"
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR33, TASTATURABBRUCH, "C."
+x=x+XWIDTH+PITCH
+	#AT x,y, x+XWIDTH,y+YWIDTH, TASTATUR34, TASTATURABBRUCH, "C-"
+
+
+
+	
+
+
+DelayTime  = 7			; define a constant for DelayTime (autorepeat process)
+RepeatTime = 1			; define a constant for RepeatTime (autorepeat process)
+
+TouchMacro: TASTATUR1
+	#ZT "Q"			; sends number "1" to terminal window
+	#MD 1,2, PROCESS1,PROCESS1, DelayTime 	; defines a process for autorepeating touchkey "1",
+							; macro process no.1, type is "run cyclical", run from processmacro no.1 to processmacro no.1 (see line 171)
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: TASTATUR2
+	#ZT "W"
+	#MD 1,2, PROCESS2,PROCESS2, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR3
+	#ZT "E"
+	#MD 1,2, PROCESS3,PROCESS3, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR4
+	#ZT "R"
+	#MD 1,2, PROCESS4,PROCESS4, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR5
+	#ZT "T"
+	#MD 1,2, PROCESS5,PROCESS5, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR6
+	#ZT "Z"
+	#MD 1,2, PROCESS6,PROCESS6, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR7
+	#ZT "U"
+	#MD 1,2, PROCESS7,PROCESS7, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR8
+	#ZT "I"
+	#MD 1,2, PROCESS8,PROCESS8, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR9
+	#ZT "O"
+	#MD 1,2, PROCESS9,PROCESS9, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR10
+	#ZT "P"
+	#MD 1,2, PROCESS10,PROCESS10, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: TASTATUR11
+	#ZT "Ü"
+	#MD 1,2, PROCESS10,PROCESS10, DelayTime 			
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;---------------------------------------------------------------------
+;---- 5. Define one touch macro if any touch key 0..9 is released ----
+;---------------------------------------------------------------------
+
+TouchMacro: TASTATURABBRUCH
+	#MZ 1,0			; stop autorepeat process (= macro process no. 1) after touchkey release
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;---------------------------------------------------------
+;---- 6. Define 10 process macros for repeat function ----
+;---------------------------------------------------------
+
+ProcessMacro: PROCESS1
+	#ZT "Q"			; sends number "1" to terminal window
+	#MZ 1,RepeatTime		; for macro process no.1 change process time to RepeatTime
+					; (was originally DelayTime)
+
+ProcessMacro: PROCESS2
+	#ZT "W"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS3
+	#ZT "E"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS4
+	#ZT "R"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS5
+	#ZT "T"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS6
+	#ZT "Z"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS7
+	#ZT "U"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS8
+	#ZT "I"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS9
+	#ZT "O"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS10
+	#ZT "P"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS11
+	#ZT "Ü"
+	#MZ 1,RepeatTime 
+	
+

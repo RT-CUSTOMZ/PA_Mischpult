@@ -1,0 +1,61 @@
+eDIP320-8   "Alternate flashing pics"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9778-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\Bitmaps\monochrome>	; define standard path
+Picture: 6 <howtouselogo_230x50.bmp>	; define picture no. 6
+Picture: 7 <cycling.bmp>,<cycling_empty.bmp>
+Picture: 8 <cycling_empty.bmp>,<cycling.bmp>
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 40,0,6			; place logo
+
+;--- Place Picture ---
+	#UB 3			; image flash attribute 3 "flash image"
+	#UI 35,65, 7		; place double-picture no. 7
+	#UI 35,120, 8		; place double-picture no. 8
+	
+
+	
+
+
+	
+	
+	
+
+	

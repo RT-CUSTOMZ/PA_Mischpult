@@ -1,0 +1,197 @@
+KIT320F-8   "Bitmap-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+;SIMULATION		; start simulation
+
+COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+'°' = $F8
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+UPDATE = 2
+
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+;------------------------------------------------------------------------------
+; Konstanten für Farben definieren
+
+SCHWARZ     = 0
+BLAU        = 1
+ROT         = 2
+GRUEN       = 3
+MAGENTA     = 4
+CYAN        = 5
+GELB        = 6
+WEISS       = 7
+DUNKELGRAU  = 8
+ORANGE      = 9
+VIOLETT     = 10
+WEINROT     = 11
+GRUENCYAN   = 12
+GRUENGELB   = 13
+HELLBLAU    = 14
+HELLGRAU    = 15
+TRANSPARENT = 64	; Dummy-Farbe: keine Farbe Zeichnen Ursprünglicher Hintergrund bleibt erhalten
+
+NOATTRIBUT  = 0	; kein Attribut: kein Blinken, Farbe ist invertiernbar
+SOLID       = 16	; Attribut: Farbe ist nicht invertierbar z.B für Touchtasten
+BLINKINVERS = 32	; Attribut: Farbe blinkt invers (Neuzuordung der inversen Blinkfarbe mit #QE möglich)
+BLINKONOFF  = 48	; Attribut: Farbe blinkt AN/AUS (AUS Farbe mit #QF einstellbar)
+
+CHANGECOLOR    = 128	; 128 + Farbnummer 0..15 oder 64 Transparent -> Attribut bleibt unverändert
+CHANGEATTRIBUT = 200	; 200 + Attribut (SOLID, BLINKONOFF, BLINKINVERS) -> Farbe bleibt unverändert
+
+NOCHANGE       = 255	; Alte Farbnummer und Attribut beibehalten
+
+;------------------------------------------------------------------------------
+; Konstanten für interne Fonts
+
+FONT4x6   = 1
+FONT5x6   = 2
+FONT6x8   = 3
+FONT8x8   = 4
+FONT7x12  = 5
+FONT8x16  = 6
+
+GENEVA12  = 17
+CHICAGO16 = 18
+TIMES20   = 19
+TIMES26   = 20
+SWISS28   = 21
+SWISS38   = 22
+BIGZIF57  = 23
+
+;------------------------------------------------------------------------------
+; zusätzliche externe Fonts einbinden max. 10 (FontNr. 7..16)
+
+
+;------------------------------------------------------------------------------
+;Bilder einbinden
+
+PATH: <..\..\BITMAPS\color\>
+
+Escher9_15 = 1
+Picture:  Escher9_15 <ESCHER_9_15.BMP>
+
+
+PATH: <..\..\BITMAPS\monochrome\>
+
+BStift = 2
+Picture:  BStift   <Stift.BMP>
+
+BStop =  3
+Picture:  BStop    <STOP.BMP>
+
+BTel = 4
+Picture:  BTel     <TEL.BMP>
+
+BThermo = 5
+Picture:  BThermo  <THERMO.BMP>
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+	
+WatchdogMakro:	; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Makro: 0
+  #TN
+x=180 
+  #FG WEISS,TRANSPARENT
+  #RI x,0,319,10
+  #RI x,70,319,80
+  #RI x,148,319,158
+  #GR x,0,319,215
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT
+  #ZC 250,2,"Bitmap/Icons"
+  #ZC 250,72,"monochrome Bitmap"
+  #ZC 250,150,"16 color Bitmap"
+
+  #ZF Font6x8
+  #FZ WEISS,TRANSPARENT
+  #ZY 1
+  #ZL x+6,15,"- variable size"
+  #ZL x+6,27,"- load Windows *.BMP"
+  #ZL x+6,39,"- store 256 Bitmps"
+  #ZL x+6,51,"- blink attributes:|  on/off and invers"
+  #ZL x+6,85,"- choose dot-color|  and background color"
+  #ZL x+6,105,"- up to 8x zoom"
+  #ZL x+6,117,"- orientation: 0°,|  90°, 180° and 270°"
+  #ZL x+6,137,"- combine with pattern"
+  #ZL x+6,163,"- 3 bitmaps with|  different palette"
+  #ZL x+6,183,"- palette animation"
+  #ZL x+6,195,"- transparent color|  for irregular shapes"
+  
+  #UP 1
+  #UA SOLID
+  #UT EIN
+  #UI 0,0,ESCHER9_15
+  #QR 9,15,1,1
+  #UT AUS
+  #UP 1
+  
+  #RF x-36,20,x-10,30, WEISS
+  #FU ROT,TRANSPARENT
+  #UI x-40,10,BStop
+  #FU GRUEN,TRANSPARENT
+  #UI x-30,55,BStift
+  #FU MAGENTA,TRANSPARENT
+  #UI x-23,90,BThermo
+
+yz=230
+yb=yz-20
+  #ZL 0,yz,"master"
+  #FU GRUEN,TRANSPARENT
+  #UI 5,yb,BTel
+  #UW W90
+  #ZL 45,yz,"90°"
+  #FU MAGENTA,TRANSPARENT
+  #UI 45,yb-5,BTel
+  #UW W180
+  #ZL 75,yz,"180°"
+  #FU CYAN,TRANSPARENT
+  #UI 75,yb,BTel
+  #UW W270
+  #ZL 110,yz,"270°"
+  #FU ROT,TRANSPARENT
+  #UI 115,yb-5,BTel
+  #UW W0
+  #ZL 142,yz,"blink"
+  #FU BLAU+BLINKONOFF,TRANSPARENT
+  #UI 145,yb,BTel
+  #UM 4
+  #UZ 3,3
+  #ZL 70,190,"3x zoom + pattern"
+  #FU GELB,TRANSPARENT
+  #UI 105,140,BTel
+  #UM 0
+  #UZ 1,1

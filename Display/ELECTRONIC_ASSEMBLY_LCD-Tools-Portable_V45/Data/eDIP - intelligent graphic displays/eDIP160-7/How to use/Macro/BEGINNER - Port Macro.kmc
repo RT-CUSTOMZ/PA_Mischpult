@@ -1,0 +1,84 @@
+eDIP160-7   "Port Macro"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo1.bmp>
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 35,0,6			; place logo
+
+;--- Place 1 button ---
+	#AF 4				; touch font
+	#AE 3				; touch frame
+	#AT 2,30,90,50,1,2,"Out 1 and 2"	; place touchbutton with touchmacro no. 1 (set output) and 2 (reset output)
+	
+;--- Port settings ---
+	#YM 2	; Set I/O Line 1 and 2 as output
+	#YA 1	; activate automatic scan of the input ports
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: 1	
+	#YW 0, $03	; set output-ports 1 and 2 (=XXXX XX11b)
+
+TouchMacro: 2
+	#YW 0, $00	; reset output-ports 1 and 2
+
+;-------------------------------------------------------------------------------
+PortMacro: $27 ; I/O line 1,2 and 5, rising edge (=0001 0011b)
+	#ZL 2,80,"Bit-pattern 0x27"
+
+PortMacro: $3F
+	#RL 2,80,XMAX,YMAX
+
+
+
+	
+
+
+	
+	
+	
+
+	

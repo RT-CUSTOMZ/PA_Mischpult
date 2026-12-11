@@ -1,0 +1,80 @@
+eDIPTFT57-A "Place text" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+;include pictures
+Path <..\..\..\bitmaps\color\>
+LOGO = 1 ; using constants makes it easier
+Picture: LOGO <ea logo making things easy black.bmp>	; double click to open
+
+;-------------------------------------------------------------------------------
+;define string constants
+!TEXT1! = "left justified"
+!TEXT2! = "centered text"
+!TEXT3! = "right justified"
+!TEXT4! = "vertical centered"
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+yoff = 10
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+;---- left justified text ----
+	#FZ MAGENTA,BLACK			; set text colour no. 5 and background no. 1
+						; same as "#FZ 5,1"
+	#ZF 3					; set font no. 3
+	#ZZ 2,2				; set zoom factor 2 in x and y direction	
+	#ZL 0,150,!TEXT1!			; place text "left justified" at the left frame in line 140
+
+;---- centered text ----
+	#FZ GREEN,WHITE			; set text colour
+	#ZF 6					; set font no. 6
+	#ZZ 2,1				; set zoom factor 2 in x and 1 in y direction	
+	#ZC XPIXEL/2,250,!TEXT2!		; place text "centered text" in the center in line 195
+
+;---- right justified text ----
+	#FZ RED,BLUE				; set text colour
+	#ZF 2					; set font no. 2
+	#ZZ 2,2				; set zoom factor 2 in x and y direction	
+	#ZR XMAX,450,!TEXT3!			; place text "right justified" at the left frame in line 256
+
+;---- vertical centered text ----
+	#FZ GREEN,BLACK			; set text colour
+	#ZF 6					; set font no. 6
+	#ZZ 1,1				; set zoom factor 1 in x and 1 in y direction	
+	#ZW 1					; rotate text 90°
+	#ZC 540,YPIXEL/2,!TEXT4!		; place text "vertical centered" in the center

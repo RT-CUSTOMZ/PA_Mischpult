@@ -1,0 +1,390 @@
+eDIPTFT57-A "Line-recorder" ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnPowerOn = 0
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN MnPowerOn
+
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN MnPowerOn
+
+WatchdogMakro:	; wird nach einem Fehlerfall/Timeout >500ms ausgeführt
+	#MN MnPowerOn
+
+BrownOutMakro:	; wird nach einem Spannungseinbruch <3V ausgeführt
+	#MN MnPowerOn
+
+;-------------------------------------------------------------------------------
+;include pictures and buttons
+Path <..\..\..\bitmaps\color\>
+
+LOGO = 1 ; define constants makes it easier to use
+Picture: LOGO, <..\..\..\bitmaps\color\ea logo making things easy black.bmp>	; double click to open Bitmap Editor
+
+RadioBut = 1
+Button: RadioBut  <button\RadioButton95x20_0.bmp>,<button\RadioButton95x20_1.bmp>
+;-------------------------------------------------------------------------------
+;information: this example shows the difference between drawing stright lines and drawing a graph directly. 
+;The difference is hardly remarkable looking at execution time.
+;But, if you have to send the values via an interface you will see a great difference.
+
+Makro: MnPowerOn
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),PICTURE_H(LOGO)
+
+;constants for grid
+pitch=10
+xs=10
+x=xs
+xb=120
+xe=XPIXEL-BUTTON_W(RadioBut)-pitch+1
+ys=PICTURE_H(LOGO)+40
+yh=(YMAX-ys)
+arraypitch=xe/30
+	#FG WHITE,BLACK	; set line color
+; draw vertical lines
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+x+=arraypitch
+	#GD x,ys,x,ys+yh
+
+; draw horizontal lines
+x=xs
+y=ys
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+y+=arraypitch
+	#GD x,y,xe,y
+	
+	#CS xs,ys,xe,ys+yh ; save grid to cliboard (to recall it later fast and easy)
+	
+
+; define constants for radio group
+x=xe+pitch
+y=ys
+	#AF CHICAGO14 	;set font for touch
+	#FA WHITE, YELLOW	; set color for touch font
+	#AC RadioBut, 0, 1, 1 ; use radiobutton
+	#AR 1			; define first group
+	#AJ x,y,1,0,"CLine" ;place touch button
+y+=BUTTON_H(RadioBut)+pitch
+	#AJ x,y,2,0,"Graph"
+	#AR 0			; end of first group
+	#AR 2			; start second group
+y+=BUTTON_H(RadioBut)+2*pitch
+	#AJ x,y,3,0,"Width 1"
+y+=BUTTON_H(RadioBut)+pitch
+	#AJ x,y,4,0,"Width 3"
+y+=BUTTON_H(RadioBut)+pitch
+	#AJ x,y,5,0,"Width 5"
+	#AR 0	
+
+;-------------------------------------------------------------------------------
+TouchMakro: 1 ;draw graph as lines ( use continue stright lines)
+	#CR ; recall grid
+	#FG YELLOW,BLACK ; set color for lines
+	#GS  xs + 0 ,  436 ; set start point
+	#GW  xs + 3 ,  418 ; draw line
+	#GW  xs + 6 ,  168
+	#GW  xs + 9 ,  273
+	#GW  xs + 12 ,  305
+	#GW  xs + 15 ,  311
+	#GW  xs + 18 ,  183
+	#GW  xs + 21 ,  445
+	#GW  xs + 24 ,  375
+	#GW  xs + 27 ,  445
+	#GW  xs + 30 ,  303
+	#GW  xs + 33 ,  259
+	#GW  xs + 36 ,  424
+	#GW  xs + 39 ,  331
+	#GW  xs + 42 ,  371
+	#GW  xs + 45 ,  271
+	#GW  xs + 48 ,  414
+	#GW  xs + 51 ,  290
+	#GW  xs + 54 ,  379
+	#GW  xs + 57 ,  377
+	#GW  xs + 60 ,  312
+	#GW  xs + 63 ,  441
+	#GW  xs + 66 ,  373
+	#GW  xs + 69 ,  282
+	#GW  xs + 72 ,  180
+	#GW  xs + 75 ,  303
+	#GW  xs + 78 ,  196
+	#GW  xs + 81 ,  438
+	#GW  xs + 84 ,  298
+	#GW  xs + 87 ,  364
+	#GW  xs + 90 ,  362
+	#GW  xs + 93 ,  205
+	#GW  xs + 96 ,  339
+	#GW  xs + 99 ,  373
+	#GW  xs + 102 ,  237
+	#GW  xs + 105 ,  271
+	#GW  xs + 108 ,  265
+	#GW  xs + 111 ,  324
+	#GW  xs + 114 ,  350
+	#GW  xs + 117 ,  279
+	#GW  xs + 120 ,  219
+	#GW  xs + 123 ,  371
+	#GW  xs + 126 ,  358
+	#GW  xs + 129 ,  163
+	#GW  xs + 132 ,  344
+	#GW  xs + 135 ,  408
+	#GW  xs + 138 ,  355
+	#GW  xs + 141 ,  183
+	#GW  xs + 144 ,  413
+	#GW  xs + 147 ,  182
+	#GW  xs + 150 ,  259
+	#GW  xs + 153 ,  332
+	#GW  xs + 156 ,  199
+	#GW  xs + 159 ,  408
+	#GW  xs + 162 ,  304
+	#GW  xs + 165 ,  200
+	#GW  xs + 168 ,  190
+	#GW  xs + 171 ,  217
+	#GW  xs + 174 ,  280
+	#GW  xs + 177 ,  275
+	#GW  xs + 180 ,  372
+	#GW  xs + 183 ,  420
+	#GW  xs + 186 ,  350
+	#GW  xs + 189 ,  242
+	#GW  xs + 192 ,  369
+	#GW  xs + 195 ,  434
+	#GW  xs + 198 ,  350
+	#GW  xs + 201 ,  442
+	#GW  xs + 204 ,  285
+	#GW  xs + 207 ,  177
+	#GW  xs + 210 ,  421
+	#GW  xs + 213 ,  300
+	#GW  xs + 216 ,  199
+	#GW  xs + 219 ,  255
+	#GW  xs + 222 ,  362
+	#GW  xs + 225 ,  180
+	#GW  xs + 228 ,  173
+	#GW  xs + 231 ,  359
+	#GW  xs + 234 ,  445
+	#GW  xs + 237 ,  224
+	#GW  xs + 240 ,  268
+	#GW  xs + 243 ,  164
+	#GW  xs + 246 ,  187
+	#GW  xs + 249 ,  275
+	#GW  xs + 252 ,  264
+	#GW  xs + 255 ,  220
+	#GW  xs + 258 ,  169
+	#GW  xs + 261 ,  362
+	#GW  xs + 264 ,  194
+	#GW  xs + 267 ,  347
+	#GW  xs + 270 ,  182
+	#GW  xs + 273 ,  172
+	#GW  xs + 276 ,  426
+	#GW  xs + 279 ,  390
+	#GW  xs + 282 ,  380
+	#GW  xs + 285 ,  265
+	#GW  xs + 288 ,  372
+	#GW  xs + 291 ,  314
+	#GW  xs + 294 ,  315
+	#GW  xs + 297 ,  281
+	#GW  xs + 300 ,  240
+	#GW  xs + 303 ,  198
+	#GW  xs + 306 ,  399
+	#GW  xs + 309 ,  397
+	#GW  xs + 312 ,  360
+	#GW  xs + 315 ,  420
+	#GW  xs + 318 ,  205
+	#GW  xs + 321 ,  198
+	#GW  xs + 324 ,  218
+	#GW  xs + 327 ,  354
+	#GW  xs + 330 ,  388
+	#GW  xs + 333 ,  376
+	#GW  xs + 336 ,  401
+	#GW  xs + 339 ,  302
+	#GW  xs + 342 ,  412
+	#GW  xs + 345 ,  410
+	#GW  xs + 348 ,  271
+	#GW  xs + 351 ,  201
+	#GW  xs + 354 ,  430
+	#GW  xs + 357 ,  392
+	#GW  xs + 360 ,  379
+	#GW  xs + 363 ,  424
+	#GW  xs + 366 ,  365
+	#GW  xs + 369 ,  169
+	#GW  xs + 372 ,  418
+	#GW  xs + 375 ,  251
+	#GW  xs + 378 ,  185
+	#GW  xs + 381 ,  181
+	#GW  xs + 384 ,  251
+	#GW  xs + 387 ,  192
+	#GW  xs + 390 ,  227
+	#GW  xs + 393 ,  348
+	#GW  xs + 396 ,  362
+	#GW  xs + 399 ,  254
+	#GW  xs + 402 ,  337
+	#GW  xs + 405 ,  237
+	#GW  xs + 408 ,  227
+	#GW  xs + 411 ,  332
+	#GW  xs + 414 ,  171
+	#GW  xs + 417 ,  365
+	#GW  xs + 420 ,  272
+	#GW  xs + 423 ,  347
+	#GW  xs + 426 ,  288
+	#GW  xs + 429 ,  276
+	#GW  xs + 432 ,  400
+	#GW  xs + 435 ,  202
+	#GW  xs + 438 ,  280
+	#GW  xs + 441 ,  246
+	#GW  xs + 444 ,  431
+	#GW  xs + 447 ,  363
+	#GW  xs + 450 ,  256
+	#GW  xs + 453 ,  225
+	#GW  xs + 456 ,  417
+	#GW  xs + 459 ,  250
+	#GW  xs + 462 ,  185
+	#GW  xs + 465 ,  238
+	#GW  xs + 468 ,  340
+	#GW  xs + 471 ,  180
+	#GW  xs + 474 ,  206
+	#GW  xs + 477 ,  222
+	#GW  xs + 480 ,  349
+	#GW  xs + 483 ,  266
+	#GW  xs + 486 ,  200
+	#GW  xs + 489 ,  323
+	#GW  xs + 492 ,  193
+	#GW  xs + 495 ,  262
+	#GW  xs + 498 ,  274
+	#GW  xs + 501 ,  215
+	#GW  xs + 504 ,  434
+	
+
+TouchMakro: 2
+	#CR ; recall grid
+	#FG GREEN,BLACK ; set color for lines
+	#GS  xs + 0 ,  436 ; set start point
+	;draw graph in x-steps of 3. Wee need the command two times, because the parameters exeed the limit of 255 values
+	#GX 3, 418, 168, 273, 305, 311, 183, 445, 375, 445, 303, 259, 424, 331, 371, 271, 414, 290, 379, 377, 312, 441, 373, 282, 180, 303, 196, 438, 298, 364, 362, 205, 339, 373, 237, 271, 265, 324, 350, 279, 219, 371, 358, 163, 344, 408, 355, 183, 413, 182, 259, 332, 199, 408, 304, 200, 190, 217, 280, 275, 372, 420, 350, 242, 369, 434, 350, 442, 285, 177, 421, 300, 199, 255, 362, 180, 173, 359, 445, 224, 268, 164, 187, 275, 264, 220, 169, 362, 194, 347, 182, 172, 426, 390, 380, 265, 372, 314, 315, 281, 240, 198, 399, 397, 360, 420, 205, 198, 218, 354, 388, 376, 401, 302, 412, 410, 271, 201, 430, 392, 379, 424, 365, 169, 418, 251, 185, 181, 251, 192, 227, 348, 362, 254
+	#GX 3, 337, 237, 227, 332, 171, 365, 272, 347, 288, 276, 400, 202, 280, 246, 431, 363, 256, 225, 417, 250, 185, 238, 340, 180, 206, 222, 349, 266, 200, 323, 193, 262, 274, 215, 434
+	
+
+; set diffrent line-widths
+TouchMakro: 3
+	#GZ 1,1
+TouchMakro: 4
+	#GZ 3,3
+TouchMakro: 5
+	#GZ 5,5

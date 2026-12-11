@@ -1,0 +1,155 @@
+path <..\..\Instruments>
+Instrument: 1, <demoTFT1.i16>
+Instrument: 2, <light_eDIP70.I16>
+Instrument: 3, <WattmeterOutside.I16>
+Instrument: 4, <hygrometer.I16>
+
+
+
+TouchMacro: INSTRUMENTTEST
+	#AL 0,1
+	#DL
+	#MN BACK
+	#ZF ARIAL
+	#FZ WHITE,TRANSPARENT
+	;#ZW 1
+	#ZL XSTART+70,YPIXEL-55, "Adjust brightness"
+	#ZW 0
+	#ZL 250, 10,"Instrument by|analog input|(demo)"
+	#IP 1,XSTART+20,10, 1,0, 0,240
+	#IP 2,XSTART+20,200,2,0,10,100	; place instument no. 1 with angle and start/end value
+	#IP 3,XSTART+270,80,4,0,0,240
+	#IP 4,XSTART+250,250,3,0,0,240
+	#A+ 2				; instrument is controlled by touch
+	#Y+ 2				; instrument is assigned to brightness
+	#IA 2,100
+	#MD 1,3, INSTUMENT0,INSTUMENT15,2
+
+;--- Place Info-Box ---
+	YSTART=20
+	OFFSET=50
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR XPIXEL/2+OFFSET,YSTART,XMAX,YSTART+35
+	#ZF SWISS30B
+	#FZ YELLOW,TRANSPARENT
+	x=XPIXEL/2+OFFSET
+	#ZC x+(XMAX-x)/2,YSTART+5,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR XPIXEL/2+OFFSET,YSTART+35,XMAX,YMAX-BTNY-BTNPITCH-50
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=25
+	x=25+OFFSET
+
+	#ZL XPIXEL/2+x,YSTART+42+0*ystep,"Define your own instruments"
+	#ZL XPIXEL/2+x,YSTART+42+1*ystep,"Multiple colors, patterns"
+	#ZL XPIXEL/2+x,YSTART+42+2*ystep,"Background/Foreground frame"
+	#ZL XPIXEL/2+x,YSTART+42+3*ystep,"Individual values, scaling"
+	#ZL XPIXEL/2+x,YSTART+42+4*ystep,"Connectabel to brightness,"
+	#ZL XPIXEL/2+x,YSTART+42+5*ystep,"user values, analog inputs"
+	#ZL XPIXEL/2+x,YSTART+42+6*ystep,"Visualise any measurements"
+	#ZL XPIXEL/2+x,YSTART+42+7*ystep,"Easy inputinterface to control"
+	#ZL XPIXEL/2+x,YSTART+42+8*ystep,"machines, e.g. speedadjustment"
+
+	x=12+OFFSET
+	#FZ BLUE,TRANSPARENT
+	#ZL XPIXEL/2+x,YSTART+42+0*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+1*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+2*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+3*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+4*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+42+5*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+6*ystep,187
+	#ZL XPIXEL/2+x,YSTART+42+7*ystep,187
+
+	YSTART=80
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+w0 = 0
+w1 = 16
+w2 = 32
+w3 = 48
+w4 = 64
+w5 = 80
+w6 = 96
+w7 = 112
+w8 = 128
+w9 = 144
+w10= 160
+w11= 176
+w12= 192
+w13= 208
+w14= 224
+w15= 240
+
+ProcessMAKRO: INSTUMENT0
+	#IA 1, w0
+	#IA 3, w15
+	#IA 4, w15
+ProcessMAKRO: INSTUMENT1
+	#IA 1, w1
+	#IA 3, w14
+	#IA 4, w14
+ProcessMAKRO: INSTUMENT2
+	#IA 1, w2
+	#IA 3, w13
+	#IA 4, w13
+ProcessMAKRO: INSTUMENT3
+	#IA 1, w3
+	#IA 3, w12
+	#IA 4, w12
+ProcessMAKRO: INSTUMENT4
+	#IA 1, w4
+	#IA 3, w11
+	#IA 4, w11
+ProcessMAKRO: INSTUMENT5
+	#IA 1, w5
+	#IA 3, w10
+	#IA 4, w10
+ProcessMAKRO: INSTUMENT6
+	#IA 1, w6
+	#IA 3, w9
+	#IA 4, w9
+ProcessMAKRO: INSTUMENT7
+	#IA 1, w7
+	#IA 3, w8
+	#IA 4, w8
+ProcessMAKRO: INSTUMENT8
+	#IA 1, w8
+	#IA 3, w7
+	#IA 4, w7
+ProcessMAKRO: INSTUMENT9
+	#IA 1, w9
+	#IA 3, w6
+	#IA 4, w6
+ProcessMAKRO: INSTUMENT10
+	#IA 1, w10
+	#IA 3, w5
+	#IA 4, w5
+ProcessMAKRO: INSTUMENT11
+	#IA 1, w11
+	#IA 3, w4
+	#IA 4, w4
+ProcessMAKRO: INSTUMENT12
+	#IA 1, w12
+	#IA 3, w3
+	#IA 4, w3
+ProcessMAKRO: INSTUMENT13
+	#IA 1, w13
+	#IA 3, w2
+	#IA 4, w2
+ProcessMAKRO: INSTUMENT14
+	#IA 1, w14
+	#IA 3, w1
+	#IA 4, w1
+ProcessMAKRO: INSTUMENT15
+	#IA 1, w15
+	#IA 3, w0
+	#IA 4, w0

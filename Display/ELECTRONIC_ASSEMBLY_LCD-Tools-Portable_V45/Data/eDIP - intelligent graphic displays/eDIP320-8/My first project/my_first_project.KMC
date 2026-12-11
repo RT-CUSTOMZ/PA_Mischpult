@@ -1,0 +1,130 @@
+;------------------------------------------------------------------------------
+;to generate a new project, there are only few steps neccessary:
+; 1.) define a projectname (e.g. First prject)
+; 2.) select the correct interface for programming the eDIP
+; 3.) add include-files with all definitions
+; 4.) add includes like pictures
+; 5.) write your programm, this example includes the following:
+;     - 3 Touchbuttons
+;     - show a bmp
+;     - write a string
+;     - show a bargraph, adjusted by touch
+;     - show an animation (9 macros for 9 pictures) that are called in an automatic macro
+;
+; If you need detailed description and examples, 
+; please have a look into the folder ...\eDIP320-8\How to use
+
+;------------------------------------------------------------------------------
+eDIP320-8   "First project"     ; definition of projectname (max. 32 character)
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+
+;------------------------------------------------------------------------------
+; load defaults (include data)
+; the files are stored under ...\eDIP - intelligent graphic displays\eDIP320-8\
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>     ; the two dots mean an relative path (one folder back, like DOS-command)
+include <..\default_pictures.kmi>
+;-------------------------------------------------------------------------------
+;set which macro is called after special macros
+PowerOnMacro:		; runs after power-on
+	#MN 0
+ResetMacro:		; runs after external reset
+	#MN 0
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN 0
+
+BrownOutMacro:	; runs when supply voltage drops <5V
+	#MN 0
+
+;-------------------------------------------------------------------------------
+;Include picture
+Picture: 6, <..\..\BITMAPS\monochrome\TOTKOPF.bmp> ;store as picture 6 (1-5 are used in "default_pictures.kmi"
+; define pictures for animation
+Picture: 7, <..\..\BITMAPS\monochrome\Clown\clown1.bmp>
+Picture: 8, <..\..\BITMAPS\monochrome\Clown\clown2.bmp>
+Picture: 9, <..\..\BITMAPS\monochrome\Clown\clown3.bmp>
+Picture: 10, <..\..\BITMAPS\monochrome\Clown\clown4.bmp>
+Picture: 11, <..\..\BITMAPS\monochrome\Clown\clown5.bmp>
+Picture: 12, <..\..\BITMAPS\monochrome\Clown\clown6.bmp>
+Picture: 13, <..\..\BITMAPS\monochrome\Clown\clown7.bmp>
+Picture: 14, <..\..\BITMAPS\monochrome\Clown\clown8.bmp>
+Picture: 15, <..\..\BITMAPS\monochrome\Clown\clown9.bmp>
+
+
+;-------------------------------------------------------------------------------
+;start of macro programming
+;Normal Macros:
+
+Macro: 0 ;define macro 0, called after power on, reset, watchdog reset
+	#TA  			; terminal off
+	#AF CHICAGO14	 	; set touch label font, the font is defined in include file "default_font.kmi"
+	#AT 20, 10,100,40,1,0, "Picture"	; place 3 touchbuttons at x1,y1 to x2,y2, Touchmacro 1 is called
+	#AT 20,50,100,80,2,0, "String"	; touchmacro 2 is called
+	#AT 20,90,100,120,3,0, "Bargraph"	; touchmacro 3 is called
+	#AT 20,130,100,160,4,0, "Animation"	; touchmacro 4 is called
+
+Macro: 1 ; define 9 macros to show animation of clown
+	#UI 160,40, 7 ;place picturte
+Macro: 2 ; define 9 macros to show animation of clown
+	#UI 160,40, 8
+Macro: 3 ; define 9 macros to show animation of clown
+	#UI 160,40, 9
+Macro: 4 ; define 9 macros to show animation of clown
+	#UI 160,40, 10
+Macro: 5 ; define 9 macros to show animation of clown
+	#UI 160,40, 11
+Macro: 6 ; define 9 macros to show animation of clown
+	#UI 160,40, 12
+Macro: 7 ; define 9 macros to show animation of clown
+	#UI 160,40, 13
+Macro: 8 ; define 9 macros to show animation of clown
+	#UI 160,40, 14
+Macro: 9 ; define 9 macros to show animation of clown
+	#UI 160,40, 15
+
+
+;Touch Macros:
+TouchMacro: 1 ;Picture
+	#BD 1, 0	   	; delete bargraph 1, because of touchmacro 3 ("Bargraph"), it can stay visible,
+				; because pixels are deleted with next command
+	#MS 0			; stop macro process
+	#RL 110,0,319,239	; delete area on the right (to delete pixels of other touchmacros)
+	#UI 160,40, 6 	;load internal picture 6
+
+TouchMacro: 2 ;String
+	#BD 1, 0	   	; delete bargraph 1, because of touchmacro 3 ("Bargraph"), it can stay visible,
+				; because pixels are deleted with next command
+	#MS 0			; stop macro process	
+	#RL 110,0,319,239	; delete area on the right (to delete pixels of other touchmacros)
+	#ZF CHICAGO14		;set font for strings (font is defined in "default_font.kmi")
+	#ZC 200,40, "Hello|World" ;write string centered, '|' means next line
+
+TouchMacro: 3 ;Bargraph
+	#BD 1, 0	   	; delete bargraph 1, because of touchmacro 3 ("Bargraph"), it can stay visible,
+				; because pixels are deleted with next command
+	#MS 0			; stop macro process
+	#RL 110,0,319,239	; delete area on the right (to delete pixels of other touchmacros)
+	#AQ 0			; deactivate sending barvalues into sendbuffer
+	#BO 1,200,200,230,10,0,100,1,3 ; define bar 1 upwards, with statval 0 and endval 100, pattern 3
+	#BA 1,75		; set bar 1 to new val of 75
+	#AB 1			; set bar 1 with touch
+
+TouchMacro: 4 ;Start of Animation
+	#BD 1, 0	   	; delete bargraph 1, because of touchmacro 3 ("Bargraph"), it can stay visible,
+				; because pixels are deleted with next command
+	#MS 0			; stop macro process
+	#RL 110,0,319,239	; delete area on the right (to delete pixels of other touchmacros)
+	#MS 1			; run all macro processes
+	#MD 1,2, 1,9, 1	; start new macros process and show pictures (call cyclically every 1/10s normal macros 1-9)
+
+
+
+	
+

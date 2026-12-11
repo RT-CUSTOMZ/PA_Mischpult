@@ -1,0 +1,289 @@
+TOUCHMAKRO: TmFont
+	#MN MnClrReturn2HauptMenu
+	#ZV SET
+	#ZF CHICAGO14
+x=154
+y=136 
+	#RR 0,0,x-10,y, 13
+	#RR x,0,319,y, 13
+	#GD x,15,319,15 
+	#ZC x+(XMAX-x)/2,1, "Font-Demo"
+	#RR 0,y+10,42,239, 13
+	#GD 0,y+25,42,y+25 
+	#ZC 21,y+11, "Big"
+	#RR 52,y+10,x-10,210, 13
+	#GD 52,y+25,x-10,y+25 
+	#ZL 58,y+11, "Monospaced"
+	#RR x,y+10,319,210, 13
+	#GD x,y+25,319,y+25 
+	#ZC x+(XMAX-x)/2,y+11, "Proportional"
+
+a = 6
+	#ZF GENEVA10
+	#ZL x+a, 20,"- 31 user defineable fonts"
+	#ZL x+a, 32,"- 8 pre-loaded fonts:|  big numbers, 4x monospaced,|  and 3x proportional"
+	#ZL x+a, 64,"- orientation: 0°,90°,180°,270°"
+	#ZL x+a, 76,"- up to 8x zoom"
+	#ZV REPLACE
+	#ZL x+a,88,"- attributes: ~blink~ and @inverse@"
+	#ZV SET
+	#ZL x+a,100,"- use graphic modes:|  or, delete, exor, replace|  and inverse replace"
+
+
+x=52 + (154-10-52)/2
+	#ZF Font4x6
+	#ZR x-3,166,"4X6"
+	#ZL x+3,166,"DOTS"
+	#ZF Font6x8
+	#ZR x-3,174,"6x8"
+	#ZL x+3,174,"Dots"
+	#ZF Font8x8
+	#ZR x-3,185,"8x8"
+	#ZL x+2,185,"Dots"
+	#ZF Font7x12
+	#ZR x-3,195,"7x12"
+	#ZL x+3,195,"Dots"
+
+x=154 + (320-154)/2
+	#ZF GENEVA10
+	#ZC x,163,"Geneva 10"
+	#ZF CHICAGO14 
+	#ZC x,172,"Chicago 14"
+	#ZF SWISS30B
+	#ZC x,185,"Swiss 30"
+
+	#ZV REPLACE
+	#MD PnrBig,2, MnBigzif0,MnBigzif9, 15
+	#MN MnBigzif9
+	#MD 1,2, MnZoom1,MnZoom1W,7
+
+	;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-----------------------------------------------------------------------------
+; Animiertes A Zoom 1 bis Zoom 8
+
+x=20
+y=y+34
+
+MAKRO: MnBigzif0
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"0"
+
+MAKRO: MnBigzif1
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"1"
+
+MAKRO: MnBigzif2
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"2"
+
+MAKRO: MnBigzif3
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"3"
+
+MAKRO: MnBigzif4
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"4"
+
+MAKRO: MnBigzif5
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"5"
+
+MAKRO: MnBigzif6
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"6"
+
+MAKRO: MnBigzif7
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"7"
+
+MAKRO: MnBigzif8
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"8"
+
+MAKRO: MnBigzif9
+	#ZF BIGZIF57
+	#ZW W0
+	#ZZ 1,1
+	#ZC x,y,"9"
+
+;-----------------------------------------------------------------------------
+; Animiertes A Zoom 1 bis Zoom 8
+
+zx=72
+y=4
+
+MAKRO: MnZoom1
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 2,2
+	#ZC zx,y+48,'  '
+	#ZZ 1,1
+	#ZC zx,y+56,'EA'
+
+MAKRO: MnZoom1_90
+	#ZF FONT_EA
+	#ZW W90
+	#ZZ 1,1
+	#ZL 64,y+71,'EA'
+
+MAKRO: MnZoom1_180
+	#ZF FONT_EA
+	#ZW W180
+	#ZZ 1,1
+	#ZL 79,y+71,'EA'
+
+MAKRO: MnZoom1_270
+	#ZF FONT_EA
+	#ZW W270
+	#ZZ 1,1
+	#ZL 79,y+56,'EA'
+
+MAKRO: MnZoom1_0
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 1,1
+	#ZC zx,y+56,'EA'
+  
+MAKRO: MnZoom1W
+	#MD 1,2, MnZoom2,MnZoom7,1
+
+MAKRO: MnZoom2
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 2,2
+	#ZC zx,y+48,'EA'
+
+MAKRO: MnZoom3
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 3,3
+	#ZC zx,y+40,'EA'
+
+MAKRO: MnZoom4
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 4,4
+	#ZC zx,y+32,'EA'
+
+MAKRO: MnZoom5
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 5,5
+	#ZC zx,y+24,'EA'
+
+MAKRO: MnZoom6
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 6,6
+	#ZC zx,y+16,'EA'
+
+MAKRO: MnZoom7
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 7,7
+	#ZC zx,y+8,'EA'
+	#MD 1,2, MnZoom8,MnZoom27,7
+
+MAKRO: MnZoom8
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 8,8
+	#ZC zx,y+0,'EA'
+
+MAKRO: MnZoom8_90
+	#ZF FONT_EA
+	#ZW W90
+	#ZZ 8,8
+	#ZL 8,y+127,'EA'
+
+MAKRO: MnZoom8_180
+	#ZF FONT_EA
+	#ZW W180
+	#ZZ 8,8
+	#ZL 135,y+127,'EA'
+
+MAKRO: MnZoom8_270
+	#ZF FONT_EA
+	#ZW W270
+	#ZZ 8,8
+	#ZL 135,y+0,'EA'
+
+MAKRO: MnZoom8_0
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 8,8
+	#ZL 8,y+0,'EA'
+  
+MAKRO: MnZoom27
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 8,8
+	#ZC zx,y+0,'  '
+	#ZZ 7,7
+	#ZC zx,y+8,'EA'
+	#MD 1,2, MnZoom26,MnZoom2E,1
+
+MAKRO: MnZoom26
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 7,7
+	#ZC zx,y+8,'  '
+	#ZZ 6,6
+	#ZC zx,y+16,'EA'
+
+MAKRO: MnZoom25
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 6,6
+	#ZC zx,y+16,'  '
+	#ZZ 5,5
+	#ZC zx,y+24,'EA'
+
+MAKRO: MnZoom24
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 5,5
+	#ZC zx,y+24,'  '
+	#ZZ 4,4
+	#ZC zx,y+32,'EA'
+
+MAKRO: MnZoom23
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 4,4
+	#ZC zx,y+32,'  '
+	#ZZ 3,3
+	#ZC zx,y+40,'EA'
+
+MAKRO: MnZoom22
+	#ZF FONT_EA
+	#ZW W0
+	#ZZ 3,3
+	#ZC zx,y+40,'  '
+	#ZZ 2,2
+	#ZC zx,y+48,'EA'
+
+MAKRO: MnZoom2E
+	#MD 1,2, MnZoom1,MnZoom1W,7
+

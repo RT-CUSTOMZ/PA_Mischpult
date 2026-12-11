@@ -1,0 +1,118 @@
+path <..\..\Instruments>
+Instrument: 1, <demoTFT1.i16>
+Instrument: 2, <light.i16>
+
+
+
+TouchMacro: INSTRUMENTTEST
+	#AL 0,1
+	#DL
+	#MN BACK
+	#ZF ARIAL
+	#FZ WHITE,TRANSPARENT
+	;#ZW 1
+	#ZL XSTART,YPIXEL-16, "Adjust brightness"
+	#ZW 0
+	#ZL 240, 3,"Instrument by|analog input|(demo)"
+	#IP 1,XSTART+20,1, 1,0, 0,240
+	#IP 2,XSTART+20,112,2,0,10,100	; place instument no. 1 with angle and start/end value
+	#A+ 2				; instrument is controlled by touch
+	#Y+ 2				; instrument is assigned to brightness
+	#IA 2,100
+	#MD 1,3, INSTUMENT0,INSTUMENT15,2
+
+;--- Place Info-Box ---
+	YSTART=108
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR XPIXEL/2,YSTART,XMAX,YSTART+18
+	#ZF CHICAGO14
+	#FZ YELLOW,TRANSPARENT
+	x=XPIXEL/2
+	#ZC x+(XMAX-x)/2,YSTART+3,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR XPIXEL/2,YSTART+18,XMAX,YMAX-BTNY-BTNPITCH-5
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=14
+	x=10
+	#ZL XPIXEL/2+x,YSTART+18+0*ystep,"Define your own instruments"
+	#ZL XPIXEL/2+x,YSTART+18+1*ystep,"Multiple colors, patterns"
+	#ZL XPIXEL/2+x,YSTART+18+2*ystep,"Background/Foreground frame"
+	#ZL XPIXEL/2+x,YSTART+18+3*ystep,"Individual values, scaling"
+	#ZL XPIXEL/2+x,YSTART+18+4*ystep,"Connectabel to brightness,"
+	#ZL XPIXEL/2+x,YSTART+18+5*ystep,"user values, analog inputs"
+	;#ZL XPIXEL/2+x,YSTART+18+6*ystep,"xxx"
+	;#ZL XPIXEL/2+x,YSTART+18+7*ystep,"xxx"
+
+
+	x=3
+	#FZ BLUE,TRANSPARENT
+	#ZL XPIXEL/2+x,YSTART+17+0*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+1*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+2*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+3*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+4*ystep,187
+;	#ZL XPIXEL/2+x,YSTART+17+5*ystep,187
+;	#ZL XPIXEL/2+x,YSTART+17+6*ystep,187
+;	#ZL XPIXEL/2+x,YSTART+17+7*ystep,187
+
+	YSTART=80
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+w0 = 0
+w1 = 16
+w2 = 32
+w3 = 48
+w4 = 64
+w5 = 80
+w6 = 96
+w7 = 112
+w8 = 128
+w9 = 144
+w10= 160
+w11= 176
+w12= 192
+w13= 208
+w14= 224
+w15= 240
+
+ProcessMAKRO: INSTUMENT0
+	#IA 1, w0
+ProcessMAKRO: INSTUMENT1
+	#IA 1, w1
+ProcessMAKRO: INSTUMENT2
+	#IA 1, w2
+ProcessMAKRO: INSTUMENT3
+	#IA 1, w3
+ProcessMAKRO: INSTUMENT4
+	#IA 1, w4
+ProcessMAKRO: INSTUMENT5
+	#IA 1, w5
+ProcessMAKRO: INSTUMENT6
+	#IA 1, w6
+ProcessMAKRO: INSTUMENT7
+	#IA 1, w7
+ProcessMAKRO: INSTUMENT8
+	#IA 1, w8
+ProcessMAKRO: INSTUMENT9
+	#IA 1, w9
+ProcessMAKRO: INSTUMENT10
+	#IA 1, w10
+ProcessMAKRO: INSTUMENT11
+	#IA 1, w11
+ProcessMAKRO: INSTUMENT12
+	#IA 1, w12
+ProcessMAKRO: INSTUMENT13
+	#IA 1, w13
+ProcessMAKRO: INSTUMENT14
+	#IA 1, w14
+ProcessMAKRO: INSTUMENT15
+	#IA 1, w15
+

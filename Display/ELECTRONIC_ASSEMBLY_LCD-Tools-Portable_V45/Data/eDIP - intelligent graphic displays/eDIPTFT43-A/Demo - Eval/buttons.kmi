@@ -1,0 +1,319 @@
+Path <..\..\bitmaps\color\>
+MAXSIZE XPIXEL,YPIXEL,1
+Button 1 <button\RadioButton95x20_0.bmp>,<button\RadioButton95x20_1.bmp>
+MAXSIZE XPIXEL/2-25, YPIXEL/4-20, 0
+Button 2 <button\andromeda0.gif>,<button\andromeda1.gif>
+MAXSIZE XPIXEL, YPIXEL, 1
+
+TouchMacro: BTNTEST
+	#AL 0,1
+	#DL
+	#MN BACK
+	#GD 0,YPIXEL/2,XPIXEL/2, YPIXEL/2
+	#GD XPIXEL/2,0,XPIXEL/2,YPIXEL
+	#GD 0,YPIXEL-YPIXEL/4,XPIXEL/2,YPIXEL-YPIXEL/4
+	#ZF ARIAL
+	#FZ WHITE,TRANSPARENT
+	#ZL XSTART, 3,"Radio-Buttons:"
+	#ZL XPIXEL/2+5, 3,"Keyboard:"
+	#ZL XSTART,YPIXEL/2+3, "Touch-Key:"
+	#ZL XSTART, YPIXEL-YPIXEL/4+3, "Touch-Switch:"
+
+
+;--------------------------------------------------
+;---- Radiogroup ----
+;--------------------------------------------------
+OriginX = XSTART				; using a constant makes it more easy to move the group later
+OriginY = 20
+PitchY = 25
+
+	#AF ARIAL							
+	#FA WHITE,YELLOW
+	#AR 1	
+	#AC 1,0,1,1	
+
+	#AJ OriginX,OriginY+0*PitchY,RADIOGROUP_a,0 "L       Number 1"	; draw Touch switch - this will put a "1" ($31, 49 dec.) into send buffer
+									; the first "L" means "left aligned text"
+	#AJ OriginX,OriginY+1*PitchY,RADIOGROUP_b,0 "L       Number 2"	; draw Touch switch - this will put a "2" ($32, 50 dec.) into send buffer
+	#AJ OriginX,OriginY+2*PitchY,RADIOGROUP_c,0 "L       Number 3"	; draw Touch switch - this will put a "3" ($33, 51 dec.) into send buffer
+	#AJ OriginX,OriginY+3*PitchY,RADIOGROUP_d,0 "L       Number 4"	; draw Touch switch - this will put a "4" ($34, 52 dec.) into send buffer
+	#AR 0								; next Buttons arr free of groups
+	#AP RADIOGROUP_a, 1
+	#MT RADIOGROUP_a
+
+
+;--------------------------------------------------
+;---- 2. Keyboard ----
+;--------------------------------------------------
+
+	#FT YELLOW,BLUE		; define terminal colors
+	#TW 2,35,12,20,3		; define the font (8x16), origin (5x8=40,7x16=112), width (20 character) and height (7 lines)
+					; note: origin is defined as column no.7 and line no.10 (not dots)
+	#TC 1				; Terminal on
+
+
+	#FA YELLOW,BLACK				; define color for touch font
+	#AF SWISS30B  				; set font for touch area
+	#AE 20,0					; set border no. 20
+	#FE WHITE,BLACK,BLUE, WHITE,BLACK,YELLOW	; set border colors normal and for selection
+
+pitch =(YPIXEL-80)/4					; using a constant for (touch)size and (touch)pitch makes it more easy to move the whole key group later
+size  =pitch-4					; XPIXEL=320 and YPIXEL=240 are defined in the file <..\..\default_constant.kmi>, see line 12
+STARTX=XPIXEL/2+20				; YPIXEL-80 to have enough space for the header
+STARTY=22
+
+x=STARTX
+y=STARTY
+	#AT x,y,x+size,y+size, TASTATUR1,TASTATURABBRUCH, "1"		; define a touchkey with number "1". When pressed, touchmacro no. 1 will be executed
+x=x+pitch						; while release, touchmacro no. 20 will be executed
+	#AT x,y,x+size,y+size, TASTATUR2,TASTATURABBRUCH, "2"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR3,TASTATURABBRUCH, "3"	
+
+x=STARTX
+y=y+pitch
+	#AT x,y,x+size,y+size, TASTATUR4,TASTATURABBRUCH, "4"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR5,TASTATURABBRUCH, "5"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR6,TASTATURABBRUCH, "6"	
+
+x=STARTX
+y=y+pitch
+	#AT x,y,x+size,y+size, TASTATUR7,TASTATURABBRUCH, "7"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR8,TASTATURABBRUCH, "8"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR9,TASTATURABBRUCH, "9"	
+
+x=x+pitch
+	#AT x,y,x+size,y+size,TASTATUR10,TASTATURABBRUCH, "0"
+	#AT x,STARTY,x+size,y-pitch+size,TASTATUR11,0,127
+
+;--------------------------------------------------
+;---- Picture buttons ----
+;--------------------------------------------------
+	#AF TAHOMA				
+	#AC 2,0,1,1	
+	#FA WHITE,BLACK		
+	#AU XSTART,YPIXEL/2+20,BTNKEY_a,BTNKEY_b, "Key"
+	#AJ XSTART,YPIXEL-YPIXEL/4+20,BTNSWITCH_a,BTNSWITCH_b,"Switch"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed	
+	
+
+
+DelayTime  = 7			; define a constant for DelayTime (autorepeat process)
+RepeatTime = 1			; define a constant for RepeatTime (autorepeat process)
+
+TouchMacro: TASTATUR1
+	#ZT "1"			; sends number "1" to terminal window
+	#MD 1,2, PROCESS1,PROCESS1, DelayTime 	; defines a process for autorepeating touchkey "1",
+							; macro process no.1, type is "run cyclical", run from processmacro no.1 to processmacro no.1 (see line 171)
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: TASTATUR2
+	#ZT "2"
+	#MD 1,2, PROCESS2,PROCESS2, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR3
+	#ZT "3"
+	#MD 1,2, PROCESS3,PROCESS3, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR4
+	#ZT "4"
+	#MD 1,2, PROCESS4,PROCESS4, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR5
+	#ZT "5"
+	#MD 1,2, PROCESS5,PROCESS5, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR6
+	#ZT "6"
+	#MD 1,2, PROCESS6,PROCESS6, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR7
+	#ZT "7"
+	#MD 1,2, PROCESS7,PROCESS7, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR8
+	#ZT "8"
+	#MD 1,2, PROCESS8,PROCESS8, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR9
+	#ZT "9"
+	#MD 1,2, PROCESS9,PROCESS9, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR10
+	#ZT "0"
+	#MD 1,2, PROCESS10,PROCESS10, DelayTime 
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: TASTATUR11
+	#ZT CR LF			;next Line in terminal
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;---------------------------------------------------------------------
+;---- 5. Define one touch macro if any touch key 0..9 is released ----
+;---------------------------------------------------------------------
+
+TouchMacro: TASTATURABBRUCH
+	#MZ 1,0			; stop autorepeat process (= macro process no. 1) after touchkey release
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;---------------------------------------------------------
+;---- 6. Define 10 process macros for repeat function ----
+;---------------------------------------------------------
+
+ProcessMacro: PROCESS1
+	#ZT "1"			; sends number "1" to terminal window
+	#MZ 1,RepeatTime		; for macro process no.1 change process time to RepeatTime
+					; (was originally DelayTime)
+
+ProcessMacro: PROCESS2
+	#ZT "2"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS3
+	#ZT "3"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS4
+	#ZT "4"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS5
+	#ZT "5"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS6
+	#ZT "6"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS7
+	#ZT "7"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS8
+	#ZT "8"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS9
+	#ZT "9"
+	#MZ 1,RepeatTime 
+
+ProcessMacro: PROCESS10
+	#ZT "0"
+	#MZ 1,RepeatTime 
+	
+	
+
+
+
+
+
+TouchMacro: RADIOGROUP_a
+	#ZW 1
+	#FZ WHITE,BLACK
+	#ZL XPIXEL/2-20, YPIXEL/2-5,"Radiobutton 1 is active"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: RADIOGROUP_b
+	#ZW 1
+	#FZ WHITE,BLACK
+	#ZL XPIXEL/2-20, YPIXEL/2-5,"Radiobutton 2 is active"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: RADIOGROUP_c
+	#ZW 1
+	#FZ WHITE,BLACK
+	#ZL XPIXEL/2-20, YPIXEL/2-5,"Radiobutton 3 is active"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: RADIOGROUP_d
+	#ZW 1
+	#FZ WHITE,BLACK
+	#ZL XPIXEL/2-20, YPIXEL/2-5,"Radiobutton 4 is active"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: BTNKEY_a
+	#ZW 1
+	#FZ WHITE,BLACK
+	#RL XPIXEL/2-20, YPIXEL/2+2, XPIXEL/2-1, YPIXEL
+	#ZL XPIXEL/2-20, YPIXEL-5,"Button key is pressed"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: BTNKEY_b
+	#ZW 1
+	#FZ WHITE,BLACK
+	#RL XPIXEL/2-20, YPIXEL/2+2, XPIXEL/2-1, YPIXEL
+	#ZL XPIXEL/2-20, YPIXEL-5,"Button key is released"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: BTNSWITCH_a
+	#ZW 1
+	#FZ WHITE,BLACK
+	#RL XPIXEL/2-20, YPIXEL/2+2, XPIXEL/2-1, YPIXEL
+	#ZL XPIXEL/2-20, YPIXEL-5,"Button switch on"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: BTNSWITCH_b
+	#ZW 1
+	#FZ WHITE,BLACK
+	#RL XPIXEL/2-20, YPIXEL/2+2, XPIXEL/2-1, YPIXEL
+	#ZL XPIXEL/2-20, YPIXEL-5,"Button switch off"
+	#ZW 0
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+	
+

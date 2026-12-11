@@ -1,0 +1,186 @@
+TOUCHMAKRO: TmFont
+  #LB $38,$0C,$06, $80+$00	; Init + Cursor auf 1. Zeile setzen
+  #LD "   font demo    "
+
+  #MN MnClrReturn2HauptMenu
+x=146 
+  #FG WEISS,TRANSPARENT
+  #RI x,0,319,10
+  #GR x,0,319,128
+  #RI 0,128,319,138
+  #GR 0,128,319,213
+  #GD 86,128,86,213
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT
+  #ZC 235,2,"Font-Demo"
+  #ZC 43,130,"monospaced"
+  #ZC 205,130,"proportional"
+
+  #FZ WEISS,TRANSPARENT
+  #ZF Font6x8
+  #ZY 1
+  #ZL x+6,20,"- 6 intern monospaced fonts"
+  #ZL x+6,35,"- 7 int. proportional fonts"
+  #ZL x+6,50,"- 10 user defined fonts|  monospaced / proportional"
+  #ZL x+6,75,"- up to 8x zoom"
+  #ZL x+6,90,"- 90ø turn, vertical"
+  #ZW W270
+  #ZL x+134,97,"Text"
+  #ZW W0
+
+  #FZ GELB,TRANSPARENT
+  #ZF Font8x8
+  #ZL 10,218,"illumination (monospaced)"
+  #ZF CHICAGO16
+  #ZL 10,226,"illumination     (proportional)"
+
+x=38
+  #FZ GELB,TRANSPARENT
+  #ZF Font4x6
+  #ZC x+4,145,"4X6 DOTS"
+  #ZF Font5x6
+  #ZC x+5,153,"5X6 Dots"
+  #FZ CYAN,TRANSPARENT
+  #ZF Font6x8
+  #ZC x+5,161,"6x8 Dots"
+  #ZF Font8x8
+  #ZC x+6,171,"8x8 Dots"
+  #FZ MAGENTA,TRANSPARENT
+  #ZF Font7x12
+  #ZC x+3,180,"7x12 Dots"
+  #FZ GRUEN,TRANSPARENT
+  #ZF Font8x16
+  #ZC x+3,193,"8x16 Dots"
+
+x=134
+  #FZ CYAN,TRANSPARENT
+  #ZF GENEVA12
+  #ZC x+4,140,"Geneva 12"
+  #FZ MAGENTA,TRANSPARENT
+  #ZF CHICAGO16 
+  #ZC x+3,152,"Chicago 16"
+  #FZ ROT,TRANSPARENT
+  #ZF TIMES20
+  #ZC x+3,168,"Times 20"
+  #ZF TIMES26
+  #ZC x+3,188,"Times 26"
+
+x=247
+  #FZ GRUEN,TRANSPARENT
+  #ZF SWISS28
+  #ZC x+4,146,"Swiss 28"
+  #ZF SWISS38
+  #ZC x+4,176,"Swiss 38"
+
+  #ZF FONT8x16
+  #FZ GELB,SCHWARZ
+  #MA MnZoom1,MnZoom1W,7
+
+;-----------------------------------------------------------------------------
+; Animiertes A Zoom 1 bis Zoom 8
+
+zx=64
+
+MAKRO: MnZoom1
+  #ZC zx,48,'  '
+  #ZZ 1,1
+  #ZC zx,56,'EA'
+
+MAKRO: MnZoom1_90
+  #ZW W90
+  #ZL 56,71,'EA'
+
+MAKRO: MnZoom1_180
+  #ZW W180
+  #ZL 71,71,'EA'
+
+MAKRO: MnZoom1_270
+  #ZW W270
+  #ZL 71,56,'EA'
+
+MAKRO: MnZoom1_0
+  #ZW W0
+  #ZC zx,56,'EA'
+  
+MAKRO: MnZoom1W
+  #MA MnZoom2,MnZoom7,1
+
+MAKRO: MnZoom2
+  #ZZ 2,2
+  #ZC zx,48,'EA'
+
+MAKRO: MnZoom3
+  #ZZ 3,3
+  #ZC zx,40,'EA'
+
+MAKRO: MnZoom4
+  #ZZ 4,4
+  #ZC zx,32,'EA'
+
+MAKRO: MnZoom5
+  #ZZ 5,5
+  #ZC zx,24,'EA'
+
+MAKRO: MnZoom6
+  #ZZ 6,6
+  #ZC zx,16,'EA'
+
+MAKRO: MnZoom7
+  #ZZ 7,7
+  #ZC zx,8,'EA'
+  #MA MnZoom8,MnZoom27,7
+
+MAKRO: MnZoom8
+  #ZZ 8,8
+  #ZC zx,0,'EA'
+
+MAKRO: MnZoom8_90
+  #ZW W90
+  #ZL 0,127,'EA'
+
+MAKRO: MnZoom8_180
+  #ZW W180
+  #ZL 127,127,'EA'
+
+MAKRO: MnZoom8_270
+  #ZW W270
+  #ZL 127,0,'EA'
+
+MAKRO: MnZoom8_0
+  #ZW W0
+  #ZL 0,0,'EA'
+  
+MAKRO: MnZoom27
+  #ZC zx,0,'  '
+  #ZZ 7,7
+  #ZC zx,8,'EA'
+  #MA MnZoom26,MnZoom2E,1
+
+MAKRO: MnZoom26
+  #ZC zx,8,'  '
+  #ZZ 6,6
+  #ZC zx,16,'EA'
+
+MAKRO: MnZoom25
+  #ZC zx,16,'  '
+  #ZZ 5,5
+  #ZC zx,24,'EA'
+
+MAKRO: MnZoom24
+  #ZC zx,24,'  '
+  #ZZ 4,4
+  #ZC zx,32,'EA'
+
+MAKRO: MnZoom23
+  #ZC zx,32,'  '
+  #ZZ 3,3
+  #ZC zx,40,'EA'
+
+MAKRO: MnZoom22
+  #ZC zx,40,'  '
+  #ZZ 2,2
+  #ZC zx,48,'EA'
+
+MAKRO: MnZoom2E
+  #MA MnZoom1,MnZoom1W,7
+

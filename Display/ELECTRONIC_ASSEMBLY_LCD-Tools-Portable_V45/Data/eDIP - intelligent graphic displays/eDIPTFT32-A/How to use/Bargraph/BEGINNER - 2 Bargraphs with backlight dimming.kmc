@@ -1,0 +1,89 @@
+eDIPTFT32-A "2 Bargraphs with backlight dimming" ; Projectname" max. 32 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea2_making_things_easy_178x63.bmp>	; double click to open
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 70,10,1			; place Picture no. 1
+	#GD 60,75,260,75		; draw a Line
+
+
+;---- Place a bargraph no. 1 ----
+	#BM 0					; set fill pattern for bargraph (none)
+	#FB GREEN,BLACK,WHITE		; set colour for bargraph pattern, background and frame
+						; same as "#FB 4,1,8
+	#BE 114				; set the bargraph frame type
+	#BR 1,20,150,250,170,0,100,5	; define bargraph no. 1 with size, value and type
+	#BA 1,57				; actualize bargraph no. 1 value
+	#AB 1					; define bargraph no. 1 to be adjusted by the touch
+
+;---- show the value of the bargraph 1 on the display ----
+	#FX GREEN,BLACK			; set the colour of the value text and the background
+	#BF 7					; set the textfont no.7
+	#BZ 1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#BX 1,160,95,"0=0;100=100"		; place the value of bargraph 1 to row 160 and line 95
+						; set the bottom value to 0 and the top to 100
+
+;---- writing "%" as Text to the display ----
+	#ZF 6					; set the textfont no.6;
+	#FZ GREEN,BLACK			; set the colour of the value text and the background
+	#ZZ 1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#ZR 190,120,"%"			; place the text "%" to row 190 and line 120
+
+;---- Place another bargraph no. 2 ----
+	#FB YELLOW,BLACK,YELLOW		; set colour for bargraph pattern, background and frame
+	#BE 123				; set the bargraph frame type
+	#BO 2,290,230,310,90,0,100,5	; define bargraph no. 2 with size, value and type
+	#BA 2,38				; actualize bargraph no. 2 value
+	#AB 2					; define bargraph no. 2 to be adjusted by the touch
+
+;---- show the value of the bargraph 2 on the display ----
+	#FX RED,BLACK				; set the colour of the value text and the background
+	#BF 6					; set the textfont no.6;
+	#BZ 1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#BX 2,280,200,"0=-12,00;100=12,00"	; place the value of bargraph 2 to row 210 and line 190
+						; set the bottom value to -12,00 and the top to 12,00
+;---- Brightness adjustment by bargraph 1 ----
+	#YB 1					; brightness is adjusted by bargraph no. 1
+						; the actual brightness value has higher priority than the bargraph value
+						; in this example 100% brightness is adjusted after the YB command
+	#BA 1,79				; actualize bargraph no. 1 value; now brightness is set to 79%
+;---- Deactivate transmission of bar ----
+
+	#AQ 0					; deactivate transmision of bar-value to display's sendbuffer	

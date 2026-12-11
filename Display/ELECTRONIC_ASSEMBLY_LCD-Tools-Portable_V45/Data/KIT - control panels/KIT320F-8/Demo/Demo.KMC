@@ -1,0 +1,742 @@
+KIT320F-8   "Gesamt-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+;SIMULATION		; start simulation
+
+COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+
+include <BILDER.KMI>
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+; Verknüpfungsmodi
+ODER    = 1
+DELETE  = 2
+EXOR    = 3
+REPLACE = 4
+INVREPL = 5
+
+;------------------------------------------------------------------------------
+; Konstanten für Farbeinstellungen definieren
+
+SCHWARZ     = 0
+BLAU        = 1
+ROT         = 2
+GRUEN       = 3
+MAGENTA     = 4
+CYAN        = 5
+GELB        = 6
+WEISS       = 7
+DUNKELGRAU  = 8
+ORANGE      = 9
+VIOLETT     = 10
+WEINROT     = 11
+GRUENCYAN   = 12
+GRUENGELB   = 13
+HELLBLAU    = 14
+HELLGRAU    = 15
+TRANSPARENT = 64	; Dummy-Farbe: keine Farbe Zeichnen Ursprünglicher Hintergrund bleibt erhalten
+
+NOATTRIBUT  = 0	; kein Attribut: kein Blinken, Farbe ist invertiernbar
+SOLID       = 16	; Attribut: Farbe ist nicht invertierbar z.B für Touchtasten
+BLINKINVERS = 32	; Attribut: Farbe blinkt invers (Neuzuordung der inversen Blinkfarbe mit #QE möglich)
+BLINKONOFF  = 48	; Attribut: Farbe blinkt AN/AUS (AUS Farbe mit #QF einstellbar)
+
+CHANGECOLOR    = 128	; 128 + neue Farbnummer 0..15 oder 64 -> Attribut bleibt unverändert
+CHANGEATTRIBUT = 200	; 200 + neues Attribut (SOLID, BLINKONOFF, BLINKINVERS) -> Farbe bleibt unverändert
+
+NOCHANGE       = 255	; aktuelle Farbnummer und Attribut beibehalten
+
+;------------------------------------------------------------------------------
+; interne Fontkonstanten
+
+FONT4x6  = 1
+FONT5x6  = 2
+FONT6x8  = 3
+FONT8x8  = 4
+FONT7x12 = 5
+FONT8x16 = 6
+
+GENEVA12  = 17
+CHICAGO16 = 18
+TIMES20   = 19
+TIMES26   = 20
+SWISS28   = 21
+SWISS38   = 22
+BIGZIF57  = 23
+
+;-------------------------------
+; Normal-Makro Nummern Konstanten
+
+MnPowerOn = 0
+MnStart   = 1
+MnClrReturn2HauptMenu = 2
+
+MnZoom1 = 20
+MnZoom1_90  = MnZoom1+1
+MnZoom1_180 = MnZoom1+2
+MnZoom1_270 = MnZoom1+3
+MnZoom1_0   = MnZoom1+4
+MnZoom1W= MnZoom1+5
+MnZoom2 = MnZoom1+6
+MnZoom3 = MnZoom1+7
+MnZoom4 = MnZoom1+8
+MnZoom5 = MnZoom1+9
+MnZoom6 = MnZoom1+10
+MnZoom7 = MnZoom1+11
+MnZoom8 = MnZoom1+12
+MnZoom8_90  = MnZoom1+13
+MnZoom8_180 = MnZoom1+14
+MnZoom8_270 = MnZoom1+15
+MnZoom8_0   = MnZoom1+16
+MnZoom27= MnZoom1+17
+MnZoom26= MnZoom1+18
+MnZoom25= MnZoom1+19
+MnZoom24= MnZoom1+20
+MnZoom23= MnZoom1+21
+MnZoom22= MnZoom1+22
+MnZoom2E= MnZoom1+23
+
+MnTextLeft   = 50
+MnTextCenter = MnTextLeft+1
+MnTextRight = MnTextLeft+2
+
+MnGrafik1 = 55
+MnGrafik2 = MnGrafik1+1
+MnGrafik3 = MnGrafik1+2
+MnGrfMst  = MnGrafik1+3
+
+MnBar1  = 61
+MnBar2  = MnBar1+1
+MnBar3  = MnBar1+2
+MnBar4  = MnBar1+3
+MnBar5  = MnBar1+4
+MnBar6  = MnBar1+5
+MnBar7  = MnBar1+6
+MnBar8  = MnBar1+7
+MnBar9  = MnBar1+8
+MnBar10 = MnBar1+9
+MnBar11 = MnBar1+10
+MnBar12 = MnBar1+11
+MnBar13 = MnBar1+12
+MnBar14 = MnBar1+13
+MnBar15 = MnBar1+14
+
+MnMakeZifBlock    = 81
+MnClrZifBlock     = MnMakeZifBlock+1
+MnMakeTastForm    = MnMakeZifBlock+2
+MnMakeColMenu     = MnMakeZifBlock+3
+
+MnCmDraw = 90
+
+MnTerm1  = 100
+MnTerm2  = MnTerm1+1
+MnTerm3  = MnTerm1+2
+MnTerm4  = MnTerm1+3
+MnTerm5  = MnTerm1+4
+MnTerm6  = MnTerm1+5
+MnTerm7  = MnTerm1+6
+MnTerm8  = MnTerm1+7
+MnTerm9  = MnTerm1+8
+MnTerm10 = MnTerm1+9
+
+;-------------------------------
+; Touch-Makro Nummern Konstanten
+
+TmHauptMenu = 1
+
+TmFont      = 2
+TmText      = 3
+TmGrafik    = 4
+TmBitmap    = 5
+TmColorMode = 6
+TmBar       = 7
+TmTouch     = 8
+TmTerminal  = 9
+TmMacro     = 10
+TmPort      = 11
+
+TmPort1Ein  = 12
+TmPort1Aus  = TmPort1Ein+1
+TmPort2Ein  = TmPort1Ein+2
+TmPort2Aus  = TmPort1Ein+3
+TmPort3Ein  = TmPort1Ein+4
+TmPort3Aus  = TmPort1Ein+5
+TmPort4Ein  = TmPort1Ein+6
+TmPort4Aus  = TmPort1Ein+7
+TmPort5Ein  = TmPort1Ein+8
+TmPort5Aus  = TmPort1Ein+9
+TmPort6Ein  = TmPort1Ein+10
+TmPort6Aus  = TmPort1Ein+11
+TmPort7Ein  = TmPort1Ein+12
+TmPort7Aus  = TmPort1Ein+13
+TmPort8Ein  = TmPort1Ein+14
+TmPort8Aus  = TmPort1Ein+15
+
+TmColSol1Ein = 30
+TmColSol1Aus = TmColSol1Ein+1
+TmColSol2Ein = TmColSol1Ein+2
+TmColSol2Aus = TmColSol1Ein+3
+TmColSol3Ein = TmColSol1Ein+4
+TmColSol3Aus = TmColSol1Ein+5
+TmColSol4Ein = TmColSol1Ein+6
+TmColSol4Aus = TmColSol1Ein+7
+TmColSolTEin = TmColSol1Ein+8
+TmColSolTAus = TmColSol1Ein+9
+
+TmTouchZif0 = 40
+TmTouchZif1 = TmTouchZif0+1
+TmTouchZif2 = TmTouchZif0+2
+TmTouchZif3 = TmTouchZif0+3
+TmTouchZif4 = TmTouchZif0+4
+TmTouchZif5 = TmTouchZif0+5
+TmTouchZif6 = TmTouchZif0+6
+TmTouchZif7 = TmTouchZif0+7
+TmTouchZif8 = TmTouchZif0+8
+TmTouchZif9 = TmTouchZif0+9
+
+TmTastForm01= 50
+TmTastForm02= TmTastForm01+1
+TmTastForm03= TmTastForm01+2
+TmTastForm04= TmTastForm01+3
+TmTastForm05= TmTastForm01+4
+TmTastForm06= TmTastForm01+5
+TmTastForm07= TmTastForm01+6
+TmTastForm08= TmTastForm01+7
+TmTastForm09= TmTastForm01+8
+TmTastForm10= TmTastForm01+9
+TmTastForm11= TmTastForm01+10
+TmTastForm12= TmTastForm01+11
+TmTastForm13= TmTastForm01+12
+TmTastForm14= TmTastForm01+13
+TmTastForm15= TmTastForm01+14
+TmTastForm16= TmTastForm01+15
+TmTastForm17= TmTastForm01+16
+TmTastForm18= TmTastForm01+17
+TmTastForm19= TmTastForm01+18
+TmTastForm20= TmTastForm01+19
+
+TmSumEin    = 70
+TmSumAus    = TmSumEin+1 
+TmInvEin    = TmSumEin+2 
+TmInvAus    = TmSumEin+3 
+
+TmTermW0       = 80
+TmTermW0Aus    = TmTermW0+1
+TmTermW90      = TmTermW0+2
+TmTermW90Aus   = TmTermW0+3
+TmTermW180     = TmTermW0+4
+TmTermW180Aus  = TmTermW0+5
+TmTermW270     = TmTermW0+6
+TmTermW270Aus  = TmTermW0+7
+TmTermF6x8     = TmTermW0+8
+TmTermF6x8Aus  = TmTermW0+9
+TmTermF7x12    = TmTermW0+10
+TmTermF7x12Aus = TmTermW0+11
+
+TmCmBlauV        = 100
+TmCmRotV         = TmCmBlauV+1
+TmCmGruenV       = TmCmBlauV+2
+TmCmMagentaV     = TmCmBlauV+3
+TmCmCyanV        = TmCmBlauV+4
+TmCmGelbV        = TmCmBlauV+5
+TmCmTransparentV = TmCmBlauV+6
+TmCmBlinkInvOnV  = TmCmBlauV+7
+TmCmBlinkInvOffV = TmCmBlauV+8
+
+TmCmBlauH        = 110
+TmCmRotH         = TmCmBlauH+1
+TmCmGruenH       = TmCmBlauH+2
+TmCmMagentaH     = TmCmBlauH+3
+TmCmCyanH        = TmCmBlauH+4
+TmCmGelbH        = TmCmBlauH+5
+TmCmTransparentH = TmCmBlauH+6
+TmCmBlinkInvOnH  = TmCmBlauH+7
+TmCmBlinkInvOffH = TmCmBlauH+8
+
+TmMacro01        = 120
+TmMacro02        = TmMacro01+1
+TmMacro03        = TmMacro01+2
+TmMacro04        = TmMacro01+3
+TmMacro05        = TmMacro01+4
+TmMacro06        = TmMacro01+5
+TmMacro07        = TmMacro01+6
+TmMacro08        = TmMacro01+7
+TmMacro09        = TmMacro01+8
+TmMacro10        = TmMacro01+9
+TmMacro11        = TmMacro01+10
+TmMacro12        = TmMacro01+11
+TmMacro13        = TmMacro01+12
+TmMacro14        = TmMacro01+13
+TmMacro15        = TmMacro01+14
+TmMacro16        = TmMacro01+15
+TmMacro17        = TmMacro01+16
+TmMacro18        = TmMacro01+17
+TmMacro19        = TmMacro01+18
+TmMacro20        = TmMacro01+19
+TmMacro21        = TmMacro01+20
+TmMacro22        = TmMacro01+21
+TmMacro23        = TmMacro01+22
+TmMacro24        = TmMacro01+23
+TmMacro25        = TmMacro01+24
+TmMacroEasy      = TmMacro01+25
+TmMacroHard      = TmMacro01+26
+
+TmClearDemo      = 254
+TmClearFlash     = 255
+
+;-------------------------------
+; Menu-Makro Nummern Konstanten
+
+MmCol1Farbe0 = 1
+MmCol1Farbe1 = MmCol1Farbe0+1
+MmCol1Farbe2 = MmCol1Farbe0+2
+MmCol1Farbe3 = MmCol1Farbe0+3
+MmCol1Farbe4 = MmCol1Farbe0+4
+MmCol1Farbe5 = MmCol1Farbe0+5
+MmCol1Farbe6 = MmCol1Farbe0+6
+MmCol1Farbe7 = MmCol1Farbe0+7
+
+MmCol2Farbe0 = 10
+MmCol2Farbe1 = MmCol2Farbe0+1
+MmCol2Farbe2 = MmCol2Farbe0+2
+MmCol2Farbe3 = MmCol2Farbe0+3
+MmCol2Farbe4 = MmCol2Farbe0+4
+MmCol2Farbe5 = MmCol2Farbe0+5
+MmCol2Farbe6 = MmCol2Farbe0+6
+MmCol2Farbe7 = MmCol2Farbe0+7
+
+MmCol3Farbe0 = 20
+MmCol3Farbe1 = MmCol3Farbe0+1
+MmCol3Farbe2 = MmCol3Farbe0+2
+MmCol3Farbe3 = MmCol3Farbe0+3
+MmCol3Farbe4 = MmCol3Farbe0+4
+MmCol3Farbe5 = MmCol3Farbe0+5
+MmCol3Farbe6 = MmCol3Farbe0+6
+MmCol3Farbe7 = MmCol3Farbe0+7
+
+MmCol4Farbe0 = 30
+MmCol4Farbe1 = MmCol4Farbe0+1
+MmCol4Farbe2 = MmCol4Farbe0+2
+MmCol4Farbe3 = MmCol4Farbe0+3
+MmCol4Farbe4 = MmCol4Farbe0+4
+MmCol4Farbe5 = MmCol4Farbe0+5
+MmCol4Farbe6 = MmCol4Farbe0+6
+MmCol4Farbe7 = MmCol4Farbe0+7
+
+MmColTFarbe0 = 40
+MmColTFarbe1 = MmColTFarbe0+1
+MmColTFarbe2 = MmColTFarbe0+2
+MmColTFarbe3 = MmColTFarbe0+3
+MmColTFarbe4 = MmColTFarbe0+4
+MmColTFarbe5 = MmColTFarbe0+5
+MmColTFarbe6 = MmColTFarbe0+6
+MmColTFarbe7 = MmColTFarbe0+7
+
+;-------------------------------------------------------------------------------
+; Prozess Konstanten - Makro Nummern
+
+ONETIME  = 1
+ZYKLISCH = 2
+PINPPONG = 3
+
+ProzDotmatrix = 1
+
+McDotmatStart = 10
+McDotmat2     = McDotmatStart+1
+McDotmat3     = McDotmatStart+2
+McDotmat4     = McDotmatStart+3
+McDotmat5     = McDotmatStart+4
+McDotmat6     = McDotmatStart+5
+McDotmat7     = McDotmatStart+6
+McDotmat8     = McDotmatStart+7
+McDotmat9     = McDotmatStart+8
+McDotmat10    = McDotmatStart+9
+McDotmat11    = McDotmatStart+10
+McDotmatEnd   = McDotmatStart+11
+
+;=============================================================================
+
+include <TmFont.kmi>
+include <TmText.kmi>
+include <TmGrafik.kmi>
+include <TmBitmap.kmi>
+include <TmColorMod.kmi>
+include <TmBar.kmi>
+include <TmTouch.kmi>
+include <TmTerm.kmi>
+include <TmMacro.kmi>
+include <TmPort.kmi>
+
+;=============================================================================
+
+PowerOnMakro:		; wird nach dem Einschalten ausgef³hrt
+	#MN MnPowerOn
+	
+ResetMakro:		; wird nach einem externen Reset ausgef³hrt
+	#MN MnPowerOn
+	
+WatchdogMakro:		; wird nach einem Fehlerfall ausgef³hrt
+	#MN MnPowerOn
+
+;=============================================================================
+
+MAKRO: MnPowerOn            ; Power-On/Reset Makro
+  #TC AUS                       ; Terminal: Cursor unsichtbar
+  #AI AUS                       ; Touch Invertieren aus
+  #AS EIN                       ; Summer ein
+  #MD prozDotmatrix, PINPPONG, McDotmatStart,McDotmatEnd, 20
+  #MT TmHauptMenu               ; Hauptmenu anzeigen
+
+;-------------------------------
+
+MAKRO: MnClrReturn2HauptMenu
+  #DL
+  #AL 0,0
+  #AF CHICAGO16
+  #AE 12
+  #FE SCHWARZ,MAGENTA,GELB,GELB
+  #FA BLAU,TRANSPARENT
+  #AT 245,220,319,239,TmHauptMenu,0,"mainpage"
+
+;=============================================================================
+
+TOUCHMAKRO: TmHauptMenu
+  #LB $38,$0C,$06, $80+$00	; Init + Cursor auf 1. Zeile setzen
+  #LD "KIT320 mainmenue"
+
+  #AI AUS
+  #YW 0,0
+  #YI EIN
+  #YA AUS			; Porteingänge nicht scannnen
+  #VA AUS			; Analogeingänge nicht scannnen
+  #TN 
+  #QR 0,0,0,0			; Paletten rotieren aus
+  #QZ 7
+  #QF SCHWARZ
+  
+  #DL                           ; Display löschen
+  #ZF CHICAGO16                 ; Grafikfont 8x16 einstellen
+  #ZW W0
+  #ZZ 1,1
+  #ZM 0
+  #UW 0
+  #UZ 1,1
+  #FU ROT,TRANSPARENT
+  #UI 0,0,BEA2
+  #FZ GELB,TRANSPARENT
+  #ZC 56,40,"presents"
+  #ZC 56,60,"EA KIT320F-8CTP"
+  #ZC 56,76,"Color 1/4 VGA"
+  #FZ CYAN,SCHWARZ
+  #ZC 160,222,"@please touch an icon@"
+  #FU GRUEN+BLINKONOFF,TRANSPARENT
+  #UI 180,40,BFingerG
+  #UB 0
+  #FZ BLAU,TRANSPARENT
+
+  #AL 0,0                           ; Touch Tasten Reset (alle deaktivieren)
+  #AS EIN
+  
+  #FA WEISS,TRANSPARENT
+  #FG WEISS,TRANSPARENT
+  #AF FONT4x6
+  #AT 273,0,319,12, TmClearDemo,0, "CLEAR DEMO"
+  
+  #FE SCHWARZ,WEISS,SCHWARZ,SCHWARZ
+  #AE 20
+
+tb = 320 / 5 
+th = 240 / 4
+ys = 100
+a  = 3
+;------------- Fonts
+x1 = 0*tb + a
+y1 = ys
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmFont,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Fonts"
+  #ZF Font4x6
+  #ZL x1+15,y1+24,'\64'
+  #ZF Font5x6
+  #ZL x1+20,y1+34,'\5B'
+  #ZF FONT6x8
+  #ZL x1+23,y1+20,'\4C'
+  #ZF Font8x8
+  #ZL x1+6,y1+29,'\23'
+  #ZF Font7x12
+  #ZL x1+42,y1+38,'\3d'
+  #ZF Font8x16
+  #ZL x1+35,y1+20,'\1A'
+
+;------------- Text
+x1 = 1*tb + a
+y1 = ys
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmText,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Text"
+  #ZF FONT4x6
+  #ZL x1+5,y1+25,"\4HORI-|ZONTAL"
+  #ZW W270
+  #ZC x1+48,y1+30,"\5VERTI-|CAL"
+  #ZW W0
+
+;------------- Grafik
+x1 = 2*tb + a
+y1 = ys
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmGrafik,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Graphic"
+  #FG GELB,TRANSPARENT
+  #GD x1+7,y1+25,x1+7,y1+42
+  #GD x1+5,y1+40,x1+30,y1+40
+  #FG ROT,TRANSPARENT
+  #GD x1+8,y1+33,x1+12,y1+26
+  #GW x1+18,y1+25
+  #GW x1+20,y1+33
+  #GW x1+28,y1+36
+  #RF x1+34,y1+20,x1+51,y1+34,GELB
+  #RF x1+35,y1+21,x1+50,y1+33,GRUEN
+
+;------------- Bitmap
+x1 = 3*tb + a
+y1 = ys
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmBitmap,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Bitmap"
+  #FU CYAN,TRANSPARENT
+  #UI x1+12,y1+18,BThermo
+  #FU MAGENTA,TRANSPARENT
+  #UI x1+30,y1+24,BTel
+  
+;------------- Grafik Modes 
+x1 = 4*tb + a
+y1 = ys
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmColorMode,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Colormode"
+  #FG GELB,TRANSPARENT
+  #GR x1+ 4,y1+21,x1+20,y1+41
+  #RF x1+13,y1+21,x1+20,y1+41,GELB
+  #GR x2- 5,y1+21,x2-21,y1+41
+  #RF x2- 5,y1+21,x2-12,y1+41,GELB
+  #ZF FONT4x6
+  #ZL x1+22,y1+29,"\7+"
+  #ZL x1+33,y1+29,"\7="
+  #ZF FONT8x16
+  #ZL x1+25,y1+23,"\2A"
+  #ZL x2-16,y1+23,"\2A"
+
+;------------- Bar
+x1 = 0*tb + a
+y1 = ys + th + a
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmBar,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Bargraph"
+  #RF x1+12,y1+22,x1+15,y1+48,MAGENTA
+  #RF x1+19,y1+32,x1+22,y1+48,BLAU 
+  #RF x1+26,y1+27,x1+29,y1+48,ROT
+  #RF x1+33,y1+36,x1+36,y1+48,CYAN
+  #RF x1+40,y1+25,x1+43,y1+48,GELB
+  
+;------------- Touch-Menu
+x1 = 1*tb + a
+y1 = ys + th + a
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmTouch,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"TouchMenu"
+  #FU CYAN,TRANSPARENT
+  #UI x1+3,y1+22,BFingerK
+  #FG GELB,TRANSPARENT
+  #GR x1+27,y1+17,x1+51,y1+48
+  #ZF FONT5x6
+  #ZY 1
+  #ZL x1+30,y1+20,"\4EDIT|LOAD|SAVE|QUIT"
+  
+;------------- Terminal
+x1 = 2*tb + a
+y1 = ys + th + a
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmTerminal,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Terminal"
+  #ZF FONT4x6
+  #ZY 2
+  #ZL x1+8,y1+18,"\6AUTOSCROLL|FREE WINDOW|CR, LF, FF|CURSOR POS."
+
+;------------- Makros
+x1 = 3*tb + a
+y1 = ys + th + a
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmMacro,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Macros"
+  #ZF FONT4x6
+  #ZL x1+8,y1+16,"\4NORMAL-"
+  #ZL x1+33,y1+21,"\7MENU-"
+  #ZL x1+ 5,y1+25,"\6TOUCH-"
+  #ZL x1+29,y1+29,"\4MATRIX-"
+  #ZL x1+ 3,y1+35,"\5PORT-"
+  #ZL x1+24,y1+37,"\3ANALOG-"
+  #ZL x1+39,y1+44,"\5BIT-"
+  #ZL x1+ 6,y1+45,"\2PROZESS-"
+  
+;------------- I/O Ports
+x1 = 4*tb + a
+y1 = ys + th + a
+x2 = x1 + tb - 2*a 
+y2 = y1 + th - 2*a
+  #AT x1,y1,x2,y2,TmPort,0,""
+  #RS x1+4,y1+1,x2-5,y1+3
+  #RS x1+2,y1+3,x2-3,y1+5
+  #RS x1+1,y1+5,x2-1,y1+12
+  #ZF GENEVA12
+  #ZC x1+tb/2-a,y1,"Ports"
+  #UI x1+8, y1+17,BIOPort
+
+;-----------------------------------------------------------------------------
+
+TouchMakro: TmClearDemo
+	#AL 0,0
+	#DL
+	#ZF SWISS28
+        #FZ WEISS,TRANSPARENT
+        #ZY 15
+	#ZC 160,20, "are you sure ?|this command deletes|the entire FLASH !"
+	#AF SWISS28
+	#FA WEISS,TRANSPARENT
+	#AT  30,150,150,210, TmClearFlash,0, "delete|flash"
+	#AT 170,150,290,210, TmHauptmenu,0, "cancel"
+
+TouchMakro: TmClearFlash
+	#DL
+	#ZC 160,100, "delete FLASH ..."
+	#MS AUS
+
+	; ACHTUNG die folgenden zwei Zeilen müssen inherhlab der absoluten
+	; Adrese von $xxxx00 - $xxxxFF im Datenflash liegen, sonst funktioniert
+	; der Jump zu $000000 nicht.
+	#&D $00,$00,$00, $01,$00,$00, 'W', $FF
+	#&D $00,$00,$00, $00,$00,$00, 'J'
+
+;-----------------------------------------------------------------------------
+
+ProzessMakro: McDotmatStart
+	#LB $38,$0C,$06, $80+$40	; Init + Cursor auf 2. Zeile setzen
+	#LD "direct connectio"
+        #MZ prozDotmatrix,20
+        
+ProzessMakro: McDotmat2
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "irect connection"
+        #MZ prozDotmatrix,1
+        
+ProzessMakro: McDotmat3
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "rect connection "
+
+ProzessMakro: McDotmat4
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "ect connection t"
+
+ProzessMakro: McDotmat5
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "ct connection to"
+
+ProzessMakro: McDotmat6
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "t connection to "
+
+ProzessMakro: McDotmat7
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD " connection to K"
+
+ProzessMakro: McDotmat8
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "connection to KI"
+
+ProzessMakro: McDotmat9
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "onnection to KIT"
+
+ProzessMakro: McDotmat10
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "nnection to KIT3"
+
+ProzessMakro: McDotmat11
+	#LB $80+$40			; Cursor auf 2. Zeile setzen
+	#LD "nection to KIT32"
+        #MZ prozDotmatrix,1
+        
+ProzessMakro: McDotmatEnd
+	#LB $38,$0C,$06, $80+$40	; Init + Cursor auf 2. Zeile setzen
+	#LD "ection to KIT320" 
+        #MZ prozDotmatrix,20

@@ -1,0 +1,219 @@
+eDIPTFT57-A "Instrument slide show controlled by analog input" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+LOGO = 1 ; using constants makes it easier
+Picture: LOGO, <ea logo making things easy black.bmp>	; double click to open
+path <..\..\..\instruments>
+;next line: defines an instrument 
+;double click to open instrument preview and to edit/change instrument settings
+Instrument_1=1
+Instrument_2=2
+Instrument_3=3
+Instrument_4=4
+Instrument_5=5
+Instrument_6=6
+
+Instrument_max=20
+
+
+Instrument: Instrument_1 <voltmeterdown.i16>
+Instrument: Instrument_2 <green amperemeter.i16>
+Instrument: Instrument_3 <handwheel4.i16>
+Instrument: Instrument_4 <tachometer.i16>
+Instrument: Instrument_5 <WattmeterOutside.i16>
+Instrument: Instrument_6 <hygrometer.i16>
+Instrument: Instrument_max <EA.i16>
+
+Wingdings=9
+WinFont: Wingdings,"Wingdings",1,0, 231-232, 18
+;-------------------------------------------------------------------------------
+BT_Left_xstart=10
+BT_Left_ystart=400
+BT_width=80
+BT_height=YMAX-BT_Left_ystart-50
+
+BT_Right_xstart=XMAX-BT_width-BT_Left_xstart
+BT_Right_ystart=BT_Left_ystart
+
+
+
+Macro: MnAutoStart
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+yoff = 10
+YoffLOGO=yoff+PICTURE_H(LOGO)+20
+YSPACE=YPIXEL-YoffLOGO
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,YoffLOGO,(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),YoffLOGO
+		
+	#VA 1		; enable analog inputs
+	#VE "0=0.00;5000=5.00" ; set user string for analog output
+	#VF 1, SWISS30B ; set font for analog output
+
+	#ZF Chicago14
+	#AF Wingdings
+
+	#MT Instrument_1
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: Instrument_1
+	#AL 0,0	; delete Touchbutton, but remain visible
+	#RL BT_Left_xstart+BT_width+1,YoffLOGO+1, BT_Right_xstart-1,YMAX ; delete old instrument including name
+	#RL 0,YoffLOGO+1,XMAX,YoffLOGO+1+20
+;---- Place Instrument ----
+	; place instument no. 1 with angle and start/end value
+	#IP 1,(XPIXEL-INSTRUMENT_W(INSTRUMENT_1))/2,YoffLOGO+(YSPACE-INSTRUMENT_H(INSTRUMENT_1))/2, INSTRUMENT_1,0, 0,250	
+	#ZR XMAX,YoffLOGO+1,"voltmeterdown.i16"
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	#VR 1		; redraw instrument 1 with new anlog value
+;---- Place navigation buttons ----
+	#AT BT_Left_xstart,BT_Left_ystart,BT_Left_xstart+BT_width,BT_Left_ystart+BT_height,0,Instrument_max,{E7}
+	#AT BT_Right_xstart,BT_Right_ystart,BT_Right_xstart+BT_width,BT_Right_ystart+BT_height,0,Instrument_2,{E8}
+
+	#MV 0 ; run analog macro 0 to update instrument
+
+TouchMacro: Instrument_2
+	#AL 0,0	; delete Touchbutton, but remain visible
+	#RL BT_Left_xstart+BT_width+1,YoffLOGO+1, BT_Right_xstart-1,YMAX ; delete old instrument including name
+	#RL 0,YoffLOGO+1,XMAX,YoffLOGO+1+20
+;---- Place Instrument ----
+	#IP 1,(XPIXEL-INSTRUMENT_W(INSTRUMENT_2))/2,YoffLOGO+(YSPACE-INSTRUMENT_H(INSTRUMENT_2))/2, INSTRUMENT_2,0, 0,250
+	#ZR XMAX,YoffLOGO+1,"green amperemeter.i16"
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	#VR 1		; redraw instrument 1 with new anlog value
+;---- Place navigation buttons ----
+	#AT BT_Left_xstart,BT_Left_ystart,BT_Left_xstart+BT_width,BT_Left_ystart+BT_height,0,Instrument_1,{E7}
+	#AT BT_Right_xstart,BT_Right_ystart,BT_Right_xstart+BT_width,BT_Right_ystart+BT_height,0,Instrument_3,{E8}
+
+	#MV 0 ; run analog macro 0 to update instrument
+	
+TouchMacro: Instrument_3
+	#AL 0,0	; delete Touchbutton, but remain visible
+	#RL BT_Left_xstart+BT_width+1,YoffLOGO+1, BT_Right_xstart-1,YMAX ; delete old instrument including name
+	#RL 0,YoffLOGO+1,XMAX,YoffLOGO+1+20
+;---- Place Instrument ----
+	#IP 1,(XPIXEL-INSTRUMENT_W(INSTRUMENT_3))/2,YoffLOGO+(YSPACE-INSTRUMENT_H(INSTRUMENT_3))/2, INSTRUMENT_3,0, 0,250
+	#ZR XMAX,YoffLOGO+1,"handwheel4.i16"
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	#VR 1		; redraw instrument 1 with new anlog value
+;---- Place navigation buttons ----
+	#AT BT_Left_xstart,BT_Left_ystart,BT_Left_xstart+BT_width,BT_Left_ystart+BT_height,0,Instrument_2,{E7}
+	#AT BT_Right_xstart,BT_Right_ystart,BT_Right_xstart+BT_width,BT_Right_ystart+BT_height,0,Instrument_4,{E8}
+
+	#MV 0 ; run analog macro 0 to update instrument
+	
+
+TouchMacro: Instrument_4
+	#AL 0,0	; delete Touchbutton, but remain visible
+	#RL BT_Left_xstart+BT_width+1,YoffLOGO+1, BT_Right_xstart-1,YMAX ; delete old instrument including name
+	#RL 0,YoffLOGO+1,XMAX,YoffLOGO+1+20
+;---- Place Instrument ----
+	#IP 1,(XPIXEL-INSTRUMENT_W(INSTRUMENT_4))/2,YoffLOGO+(YSPACE-INSTRUMENT_H(INSTRUMENT_4))/2, INSTRUMENT_4,0, 0,250
+	#ZR XMAX,YoffLOGO+1,"tachometer.i16"
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	#VR 1		; redraw instrument 1 with new anlog value
+;---- Place navigation buttons ----
+	#AT BT_Left_xstart,BT_Left_ystart,BT_Left_xstart+BT_width,BT_Left_ystart+BT_height,0,Instrument_3,{E7}
+	#AT BT_Right_xstart,BT_Right_ystart,BT_Right_xstart+BT_width,BT_Right_ystart+BT_height,0,Instrument_5,{E8}
+
+	#MV 0 ; run analog macro 0 to update instrument
+	
+
+TouchMacro: Instrument_5
+	#AL 0,0	; delete Touchbutton, but remain visible
+	#RL BT_Left_xstart+BT_width+1,YoffLOGO+1, BT_Right_xstart-1,YMAX ; delete old instrument including name
+	#RL 0,YoffLOGO+1,XMAX,YoffLOGO+1+20
+;---- Place Instrument ----
+	#IP 1,(XPIXEL-INSTRUMENT_W(INSTRUMENT_5))/2,YoffLOGO+(YSPACE-INSTRUMENT_H(INSTRUMENT_5))/2, INSTRUMENT_5,0, 0,250
+	#ZR XMAX,YoffLOGO+1,"WattmeterOutside.i16"
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	#VR 1		; redraw instrument 1 with new anlog value
+;---- Place navigation buttons ----
+	#AT BT_Left_xstart,BT_Left_ystart,BT_Left_xstart+BT_width,BT_Left_ystart+BT_height,0,Instrument_4,{E7}
+	#AT BT_Right_xstart,BT_Right_ystart,BT_Right_xstart+BT_width,BT_Right_ystart+BT_height,0,Instrument_6,{E8}
+
+	#MV 0 ; run analog macro 0 to update instrument
+
+
+TouchMacro: Instrument_6
+	#AL 0,0	; delete Touchbutton, but remain visible
+	#RL BT_Left_xstart+BT_width+1,YoffLOGO+1, BT_Right_xstart-1,YMAX ; delete old instrument including name
+	#RL 0,YoffLOGO+1,XMAX,YoffLOGO+1+20
+;---- Place Instrument ----
+	#IP 1,(XPIXEL-INSTRUMENT_W(INSTRUMENT_6))/2,YoffLOGO+(YSPACE-INSTRUMENT_H(INSTRUMENT_6))/2, INSTRUMENT_6,0, 0,250
+	#ZR XMAX,YoffLOGO+1,"Hygrometer.i16"
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	#VR 1		; redraw instrument 1 with new anlog value
+;---- Place navigation buttons ----
+	#AT BT_Left_xstart,BT_Left_ystart,BT_Left_xstart+BT_width,BT_Left_ystart+BT_height,0,Instrument_5,{E7}
+	#AT BT_Right_xstart,BT_Right_ystart,BT_Right_xstart+BT_width,BT_Right_ystart+BT_height,0,Instrument_max,{E8}
+
+	#MV 0 ; run analog macro 0 to update instrument
+
+TouchMacro: Instrument_max
+	#AL 0,0	; delete Touchbutton, but remain visible
+	#RL BT_Left_xstart+BT_width+1,YoffLOGO+1, BT_Right_xstart-1,YMAX ; delete old instrument including name
+	#RL 0,YoffLOGO+1,XMAX,YoffLOGO+1+20
+;---- Place Instrument ----
+	#IP 1,(XPIXEL-INSTRUMENT_W(Instrument_max))/2,YoffLOGO+(YSPACE-INSTRUMENT_H(Instrument_max))/2, Instrument_max,0, 0,250
+	#ZR XMAX,YoffLOGO+1,"EA.i16"
+
+	#V+ 1,1	; connect instrument 1 and analog input 1 (AIN1)
+	#VR 1		; redraw instrument 1 with new anlog value
+;---- Place navigation buttons ----
+	#AT BT_Left_xstart,BT_Left_ystart,BT_Left_xstart+BT_width,BT_Left_ystart+BT_height,0,Instrument_6,{E7}
+	#AT BT_Right_xstart,BT_Right_ystart,BT_Right_xstart+BT_width,BT_Right_ystart+BT_height,0,Instrument_1,{E8}
+
+	#MV 0 ; run analog macro 0 to update instrument
+	
+
+;-------------------------------------------------------------------------------
+;using string constants makes it easier to calculate positions
+!VOLTAGE! = "Voltage|AnlogIn 1:"
+x=560
+y=300
+AnalogeMacro: 0	; rising analog input 1 (->hysteresis)
+	#VR 1		; redraw instrument 1 with new anlog value
+	#ZL x,y, !VOLTAGE!
+str_p = STRING_P(1,1,0,0,0,0) ; You have to set STRING_P before using STRING_W. Please have a look at the help files (F1) if you need further information
+	#VG 1, x+STRING_W(!VOLTAGE!, str_p, Chicago14),y+STRING_H(!VOLTAGE!, str_p, Chicago14)+3 ;diplay analog value

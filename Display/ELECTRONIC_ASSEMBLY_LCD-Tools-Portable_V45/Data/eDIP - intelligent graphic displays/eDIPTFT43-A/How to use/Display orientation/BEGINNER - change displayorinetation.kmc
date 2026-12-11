@@ -1,0 +1,95 @@
+eDIPTFT43-A   "Displayorientation"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+;Include Pictures
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea logo making things easy black.bmp>	; double click to open
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 122,20,1			; place Picture no. 1
+	#GD 50,120,429,120		; draw a Line
+
+;---- Place Button ----
+	#AF CHICAGO14					; define next buttons as radiogroup 1
+	#AE 2, 0						; slect touchframe
+	#AT 170, 150, 310, 175, 1,0,"CChange orientation"	; place button to change orientation, 'C'=center aligned
+
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: 1
+	#DO 1		; set displayorientation to 90°
+	#AL 0,0	; delete touchbuttons
+	#DL		; clear display
+	#UI 18,20,1	; place logo
+	#GD 10,120,262,120		; draw a Line
+	#AT 66, 150, 206, 175, 2,0,"CChange orientation"	; place button to change orientation, 'C'=center aligned
+
+TouchMacro: 2
+	#DO 2		; set displayorientation to 180°
+	#AL 0,0	; delete touchbuttons
+	#DL		; clear display
+	#UI 122,20,1			; place Picture no. 1
+	#GD 50,120,429,120		; draw a Line
+	#AT 170, 150, 310, 175, 3,0,"CChange orientation"	; place button to change orientation, 'C'=center aligned
+
+TouchMacro: 3
+	#DO 3		; set displayorientation to 270°
+	#AL 0,0	; delete touchbuttons
+	#DL		; clear display
+	#UI 18,20,1	; place logo
+	#GD 10,120,262,120		; draw a Line
+	#AT 66, 150, 206, 175, 4,0,"CChange orientation"	; place button to change orientation, 'C'=center aligned
+
+TouchMacro: 4
+	#DO 0		; set displayorientation to 0°
+	#AL 0,0	; delete touchbuttons
+	#DL		; clear display
+	#MN 0		; call Macro MnAutoStart
+
+
+	
+
+
+	
+	
+	
+
+	

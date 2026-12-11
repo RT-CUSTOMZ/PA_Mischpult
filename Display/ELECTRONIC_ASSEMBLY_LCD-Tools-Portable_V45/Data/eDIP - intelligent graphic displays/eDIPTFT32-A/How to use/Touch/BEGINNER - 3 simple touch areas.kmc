@@ -1,0 +1,77 @@
+eDIPTFT32-A "3 simple touch areas" ; Projectname" max. 32 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea2_making_things_easy_178x63.bmp>	; double click to open Bitmap Editor
+Button 1 <button\Button34x34_0.bmp>,<button\Button34x34_1.bmp>
+Button 2 <button\andromeda0.gif>,<button\andromeda1.gif>
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 70,10,1			; place Picture no. 1
+	#GD 60,75,260,75		; draw a Line
+
+
+;---- Place the left touch ----
+	#AE 14,0			; set Frame style no. 14 and rotation for Touch (1..20)
+	#AF 6				; set font no. 6 for Touch area
+	#AT 10,110,80,180,65,0 "L A" 	;draw Touch area - this will put a $41 (65 dec.) into send buffer
+					; the first "L" means left justify text
+
+;---- Place the middle touch as a bitmap ----
+	#AF 6				; set font no. 6for Touch area
+	#AC 1,0,2,2			; set Button no.1 , rotation and size
+	#AU 120,110,66,0 "CB" 	;draw Touch area - this will put a $42 (66 dec.) into send buffer
+					;the first "c" means centered text
+
+;---- Place the right touch as a bitmap ----
+	#AF 6				; set font no. 6for Touch area
+	#AC 2,0,1,1			; set Button no.2 , rotation and size
+	#AU 210,110,67,68 "RC  "	; draw Touch area - this will run TouchMacro 67 (button down) and
+					; afterwards TouchMacro 68 (button up)
+					; the first "R" means rigth justify text
+
+;---- Touch Macro for the right touch ----	
+TouchMacro: 67
+	#FZ 3,0			; set color for text
+	#ZF 6				; set font no. 6
+	#ZC 160,200 "Macro #67"	; place text
+	
+;---- Release the right touch ----
+TouchMacro: 68
+	#RL 60,190,260,240		; delete area (text)

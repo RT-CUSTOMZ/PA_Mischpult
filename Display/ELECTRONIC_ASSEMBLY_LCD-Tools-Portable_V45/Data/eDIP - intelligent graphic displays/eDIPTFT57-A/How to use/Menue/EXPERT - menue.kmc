@@ -1,0 +1,209 @@
+eDIPTFT57-A   "Menu"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+LOGO = 1 ; define constants makes it easier to use
+Picture: LOGO, <..\..\..\bitmaps\color\ea logo making things easy black.bmp>	; double click to open Bitmap Editor
+
+;-------------------------------------------------------------------------------
+;define normal macros
+;in the NM_MENUE_.. macros 4 postions of the menu are drawn
+NM_MENUE_TOP    = 1
+NM_MENUE_LEFT   = NM_MENUE_TOP+1
+NM_MENUE_RIGHT  = NM_MENUE_LEFT+1
+NM_MENUE_BOTTOM = NM_MENUE_RIGHT+1
+
+;define menu macros
+;menu macros that are called 
+MM_POS  = 10
+MM_LANG = MM_POS+10
+
+;-------------------------------------------------------------------------------
+;define additional fonts
+ARIAL28=9
+
+ExportOverview: 0 ; deactivate overview bitmap
+Winfont: ARIAL28, "Arial",-32,0, 32-127, 28
+
+;-------------------------------------------------------------------------------
+;string constants for menu alignment
+!MEN_DOWN!  = "UC"
+!MEN_LEFT!  = "LC"
+!MEN_RIGHT! = "RC"
+!MEN_UP!    = "OC"
+
+;string table
+ENG = 0 ; constants for language (macropages)
+GER = 1
+
+MENU_POS    = 1 ; constants for string table
+MENU_LANG   = 2
+MENBOX_POS  = 3
+MENBOX_LANG = 4
+
+; definition of later used strings, devided in header of menu
+String: MENU_POS[ENG]  "Menu position"
+String: MENU_POS[GER]  "Menü-Position"
+String: MENU_LANG[ENG] "Language"
+String: MENU_LANG[GER] "Sprache"
+; and menu items
+String: MENBOX_POS[ENG] "|Top|Bottom|Left|Right"
+String: MENBOX_POS[GER] "|Oben|Unten|Links|Rechts"
+String: MENBOX_LANG[ENG]"|English|German"
+String: MENBOX_LANG[GER]"|Englisch|Deutsch"
+
+; definition of fonts
+ft_men = SWISS30B
+ft_menboy = ARIAL28
+
+; set parameter for calculation of STRING_W() function
+zx=1
+zy=zx
+w=0
+h=w
+sp=0
+st=$01
+st_par = STRING_P(zx,zy,w,h,sp,st)
+
+;-------------------------------------------------------------------------------
+;start of macros
+Macro: MnAutoStart
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+yoff = 10
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+	#ST st	;define string table code and activate it
+
+	#FN WHITE,BLUE,WHITE ; set colors of menu
+	#AF ft_men 	; set font for touchlabels (menu header)
+	#NF ft_menboy ; set font for menu (menu box = items)
+	#NY 0, 4 	; add additional height in  menubox
+	#MN NM_MENUE_TOP ; call normal macro (show menu)
+
+
+
+; det the width of the menu strings, every language 
+w_st1 = STRING_W(MENU_POS, st_par, ft_men, GER)
+w_st2 = STRING_W(MENU_POS, st_par, ft_men, ENG)
+w_st3 = STRING_W(MENU_LANG, st_par, ft_men, GER)
+w_st4 = STRING_W(MENU_LANG, st_par, ft_men, ENG)
+; get the maximum stribg witdh and add additional space (width of menue)
+xwidth = max(w_st1, w_st2, w_st3, w_st4)+20
+xs=(XPIXEL-2*xwidth)/2 ; calculate the start of menu, that it is displayed in the middle of the screen
+ys=180 ; ystart of the menu
+yheight=35 ; height of menu-button
+offset=20 ;offset for the left, right and bottom side of menu
+
+;place menu to the top
+Macro: NM_MENUE_TOP
+angle = 0
+x=xs
+xw=xwidth
+y=ys
+yh=yheight
+	#AL 0,1  ;delete old menu
+	#AW angle ; set angle of button
+	#NW angle ; set angle of menubox
+	;place first menu, calling menumacro MM_pos. The menu box is openung down (=!MEN_DOWN!)
+	;using stringtable (st). Use Stringtable MENU_Pos and MENBOX_POS as menuentries
+	#AM x,y,x+xw,y+yh, 0,0, MM_POS, !MEN_DOWN!, st, MENU_POS,MENBOX_POS 
+x+=xw
+	#AM x,y,x+xw,y+yh, 0,0, MM_LANG,!MEN_DOWN!,st, MENU_LANG,MENBOX_LANG
+
+;place menu to the bottom
+Macro: NM_MENUE_BOTTOM
+angle = 0
+x=xs
+xw=xwidth
+y=YPIXEL-offset-yheight
+yh=yheight
+	#AL 0,1 
+	#AW angle
+	#NW angle
+	#AM x,y,x+xw,y+yh, 0,0, MM_POS, !MEN_UP!, st, MENU_POS,MENBOX_POS ; same as above, but opening menu box to the top
+x+=xw
+	#AM x,y,x+xw,y+yh, 0,0, MM_LANG,!MEN_UP!,st, MENU_LANG,MENBOX_LANG
+
+
+;place menu to the left
+Macro: NM_MENUE_LEFT
+angle = 1
+x=offset
+xw=yheight
+y=(YPIXEL-2*xwidth)/2
+yh=xwidth
+y+=yh
+	#AL 0,1 
+	#AW angle
+	#NW angle ; spin menu box also with 90 degrees, so it has to open to the bottom = !MEN_DOWN!
+	#AM x,y,x+xw,y+yh, 0,0, MM_POS, !MEN_DOWN!, st, MENU_POS,MENBOX_POS
+y-=yh
+	#AM x,y,x+xw,y+yh, 0,0, MM_LANG,!MEN_DOWN!,st, MENU_LANG,MENBOX_LANG
+
+;place menu to the right
+Macro: NM_MENUE_RIGHT
+angle = 3
+x=XPIXEL-offset-yheight
+xw=yheight
+y=(YPIXEL-2*xwidth)/2
+yh=xwidth
+	#AL 0,1 
+	#AW angle
+	#NW 0 ; don't spin menu box, so it stays correctly readable, but open to the middle of the screen = !MEN_LEFT!
+	#AM x,y,x+xw,y+yh, 0,0, MM_POS, !MEN_LEFT!, st, MENU_POS,MENBOX_POS
+y+=yh
+	#AM x,y,x+xw,y+yh, 0,0, MM_LANG,!MEN_LEFT!,st, MENU_LANG,MENBOX_LANG
+
+
+;-------------------------------------------------------------------------------
+; menu macros
+;change language
+MenuMacro: MM_LANG
+	#MK ENG ; set macro page
+	#MN NM_MENUE_TOP ; call standard macro to show new language
+MenuMacro: MM_LANG+1
+	#MK GER
+	#MN NM_MENUE_TOP
+
+;change position of menue
+MenuMacro: MM_POS
+	#MN NM_MENUE_TOP
+MenuMacro: MM_POS+1
+	#MN NM_MENUE_BOTTOM
+MenuMacro: MM_POS+2
+	#MN NM_MENUE_LEFT
+MenuMacro: MM_POS+3
+	#MN NM_MENUE_RIGHT

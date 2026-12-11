@@ -1,0 +1,145 @@
+eDIP160-7   "Keypad"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makles it easier to use
+Picture: LOGO <howtouselogo1.bmp>
+
+;-------------------------------------------------------------------------------
+;define constants for Touchmaros
+KB1 = 1
+KB2 = KB1+1
+KB3 = KB2+1
+KB4 = KB3+1
+KB5 = KB4+1
+KB6 = KB5+1
+KB7 = KB6+1
+KB8 = KB7+1
+KB9 = KB8+1
+KB10= KB9+1
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;--- Place Keypad ---
+	#AF Geneva10
+;define some constants to place buttons easily
+xw=19
+yh=18
+pitch=2
+xs=XPIXEL-3*xw-2*pitch
+ys=YPIXEL-4*yh-3*pitch
+x=xs
+y=ys
+	#AT x, y, x+xw, y+yh, KB1, 0, "1"
+x+=xw+pitch
+	#AT x, y, x+xw, y+yh, KB2, 0, "2"
+x+=xw+pitch
+	#AT x, y, x+xw, y+yh, KB3, 0, "3"
+x=xs
+y+=yh+pitch
+	#AT x, y, x+xw, y+yh, KB4, 0, "4"
+x+=xw+pitch
+	#AT x, y, x+xw, y+yh, KB5, 0, "5"
+x+=xw+pitch
+	#AT x, y, x+xw, y+yh, KB6, 0, "6"
+x=xs
+y+=yh+pitch
+	#AT x, y, x+xw, y+yh, KB7, 0, "7"
+x+=xw+pitch
+	#AT x, y, x+xw, y+yh, KB8, 0, "8"
+x+=xw+pitch
+	#AT x, y, x+xw, y+yh, KB9, 0, "9"
+x=xs
+y+=yh+pitch
+;	#AT x, y, x+xw, y+yh, 0, 0, "1"
+x+=xw+pitch
+	#AT x, y, x+xw, y+yh, KB10, 0, "0"
+x+=xw+pitch
+;	#AT x, y, x+xw, y+yh, 0, 0, "3"
+
+
+	;define Fonts for Touchmacros (because using the same in all touchmacros
+	#ZF BIGZIF57		; define Font
+
+;-------------------------------------------------------------------------------
+;Show the numbers which are pressed
+x=20
+y=35
+TouchMacro: KB1
+	#ZL x,y, "1"	; write number
+TouchMacro: KB2
+	#ZL x,y, "2"
+TouchMacro: KB3
+	#ZL x,y, "3"
+TouchMacro: KB4
+	#ZL x,y, "4"
+TouchMacro: KB5
+	#ZL x,y, "5"
+TouchMacro: KB6
+	#ZL x,y, "6"
+TouchMacro: KB7
+	#ZL x,y, "7"
+TouchMacro: KB8
+	#ZL x,y, "8"
+TouchMacro: KB9
+	#ZL x,y, "9"
+TouchMacro: KB10
+	#ZL x,y, "0"
+	
+
+
+
+
+
+
+	
+
+
+	
+	
+	
+
+	

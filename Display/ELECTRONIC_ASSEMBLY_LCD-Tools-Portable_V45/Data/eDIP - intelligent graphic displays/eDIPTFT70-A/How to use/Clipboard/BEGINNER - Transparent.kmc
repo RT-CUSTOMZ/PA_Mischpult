@@ -1,0 +1,89 @@
+eDIPTFT70-A "Transparent Animation" ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+; aditional fonts
+Path: <..\..\..\Fonts>
+ARIALZIF73 = 10
+Font: ARIALZIF73 , <Arial_Color_0-9.G16>
+
+;------------------------------------------------------------------------------
+; include picture
+Path <..\..\..\bitmaps\color\>
+Picture: 1 <ea logo making things easy black.bmp>	; double click to open
+Picture: 2 <.\Snake.G16>
+;------------------------------------------------------------------------------
+; include animations
+PATH: <..\..\..\BITMAPS\color\Animation>
+Animation: 1  <ClownColorTransparent.G16>
+
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+	#UI 0,0, 2			; place background
+	#UT 1				; make logo transparent
+	#UI 282,0,1			; place Picture no. 1
+	#GD 280,100,516,100		; draw a Line
+	
+	#ZF ARIALZIF73		; set font for counting characters
+	#CB				; save display content,neccessary for fonts (backgroundcolor)
+	#FZ NOCHANGE,BACKGROUND 	; color for fonts; it's to restore background from clipboard
+	#MD 1,2, 1,10, 2		; define process macro
+
+	#WD 1, 200, 200, 1, CYCLIC,DEFAULTTIME	; define animation
+
+
+x = 450
+y = 210
+
+ProzessMacro: 1
+	#ZL x,y, "1"
+ProzessMacro: 2
+	#ZL x,y, "2"
+ProzessMacro: 3
+	#ZL x,y, "3"
+ProzessMacro: 4
+	#ZL x,y, "4"
+ProzessMacro: 5
+	#ZL x,y, "5"
+ProzessMacro: 6
+	#ZL x,y, "6"
+ProzessMacro: 7
+	#ZL x,y, "7"
+ProzessMacro: 8
+	#ZL x,y, "8"
+ProzessMacro: 9
+	#ZL x,y, "9"
+ProzessMacro: 0
+	#ZL x,y, "0"

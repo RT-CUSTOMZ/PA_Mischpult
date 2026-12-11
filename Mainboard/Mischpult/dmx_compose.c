@@ -3,14 +3,15 @@
 * Based on ATxMega256A3U µController
 *
 * Module: DMX_COMPOSE.c
-* Builds the frames for DMX_PAOUT and DMX_STROBE once per output frame (25 ms)
+* Builds the frame for DMX_PAOUT once per output frame (25 ms), DMX_STROBE always mirrors it
 *
-* Work light : all channels of both outputs at master level
-* Effect held: the target output gets the received frame with all patched fixtures flashing
+* Work light : all channels at master level
+* Effect held: the received frame with the scope flashing
 *              (Strobe = current colors, Puke = random color per pixel, Flash = full white), independent of Link
-* Link on    : the target output gets the received frame with all patched fixtures set to the generated color
-* Otherwise  : both outputs pass the received frame on unchanged
-* The output that is not the target always passes the received frame on unchanged
+* Link on    : the received frame with the scope set to the generated color
+* Otherwise  : the received frame unchanged
+* Scope      : Group = the defined addresses of the PA elements (dmx_patch),
+*              Global = the whole DMX universe as R-G-B pixels from channel 1
 *
 */
 
@@ -54,7 +55,7 @@ static const dmx_fixture_t dmx_patch[] =
 //Puke colors as bit masks: bit 0 = red, bit 1 = green, bit 2 = blue
 static const uint8_t dmx_puke_colors[7] = {1, 2, 4, 3, 6, 5, 7};
 
-static uint8_t dmx_target = DMX_OUT_PA;
+static uint8_t dmx_scope = DMX_SCOPE_GROUP;
 static uint8_t dmx_effect = DMX_FX_NONE;
 static _Bool dmx_effect_start;
 
@@ -67,15 +68,15 @@ static uint8_t dmx_strobe_slider = 0xFF;
 static uint16_t dmx_random = 1;
 
 
-void dmx_compose_target(uint8_t out)
+void dmx_compose_scope(uint8_t scope)
 {
-	dmx_target = out;
+	dmx_scope = scope;
 }
 
 
-uint8_t dmx_compose_get_target(void)
+uint8_t dmx_compose_get_scope(void)
 {
-	return dmx_target;
+	return dmx_scope;
 }
 
 
@@ -124,43 +125,57 @@ static uint16_t dmx_rand(void)
 }
 
 
-//Write one color into every pixel of every patched fixture
-static void dmx_fill(uint8_t *frame, uint8_t red, uint8_t green, uint8_t blue)
+//Write R-G-B pixels into a range of channels, a new random puke color per pixel if puke_level is not 0
+static void dmx_fill_range(uint8_t *channel, uint16_t count, const uint8_t *rgb, uint8_t puke_level)
 {
-	uint8_t i, p;
+	uint8_t color[3] = {rgb[0], rgb[1], rgb[2]};
+	uint8_t c = 0;
 
-	for (i = 0; i < DMX_PATCH_COUNT; i++)
+	while (count--)
 	{
-		uint8_t *pixel = &frame[dmx_patch[i].address];
-
-		for (p = 0; p < dmx_patch[i].pixels; p++)
+		if (c == 0 && puke_level)
 		{
-			*pixel++ = red;
-			*pixel++ = green;
-			*pixel++ = blue;
+			uint8_t mask = dmx_puke_colors[((dmx_rand() & 0xFF) * 7) >> 8];
+
+			color[0] = (mask & 1) ? puke_level : 0;
+			color[1] = (mask & 2) ? puke_level : 0;
+			color[2] = (mask & 4) ? puke_level : 0;
 		}
+		*channel++ = color[c];
+		if (++c == 3) c = 0;
 	}
 }
 
 
-//Write a random puke color into every pixel of every patched fixture
-static void dmx_fill_random(uint8_t *frame, uint8_t level)
+//Write R-G-B pixels into the scope: Group = all defined addresses, Global = the whole universe from channel 1 (511 = R, 512 = G)
+static void dmx_paint(uint8_t *frame, uint8_t red, uint8_t green, uint8_t blue, uint8_t puke_level)
 {
-	uint8_t i, p;
+	const uint8_t rgb[3] = {red, green, blue};
+	uint8_t i;
 
+	if (dmx_scope == DMX_SCOPE_GLOBAL)
+	{
+		dmx_fill_range(&frame[1], DMX_CHANNELS, rgb, puke_level);
+		return;
+	}
 	for (i = 0; i < DMX_PATCH_COUNT; i++)
 	{
-		uint8_t *pixel = &frame[dmx_patch[i].address];
-
-		for (p = 0; p < dmx_patch[i].pixels; p++)
-		{
-			uint8_t color = dmx_puke_colors[((dmx_rand() & 0xFF) * 7) >> 8];
-
-			*pixel++ = (color & 1) ? level : 0;
-			*pixel++ = (color & 2) ? level : 0;
-			*pixel++ = (color & 4) ? level : 0;
-		}
+		dmx_fill_range(&frame[dmx_patch[i].address], dmx_patch[i].pixels * 3, rgb, puke_level);
 	}
+}
+
+
+//Write one color into every pixel of the scope
+static void dmx_fill(uint8_t *frame, uint8_t red, uint8_t green, uint8_t blue)
+{
+	dmx_paint(frame, red, green, blue, 0);
+}
+
+
+//Write a random puke color into every pixel of the scope
+static void dmx_fill_random(uint8_t *frame, uint8_t level)
+{
+	dmx_paint(frame, 0, 0, 0, level);
 }
 
 
@@ -231,30 +246,28 @@ void dmx_compose(void)
 
 	if (toogle_worklight)
 	{
-		uint8_t level = dmx_level(DMX_SLIDER_MAX);
-
-		memset(pa + 1, level, DMX_CHANNELS);
-		memset(strobe + 1, level, DMX_CHANNELS);
+		memset(pa + 1, dmx_level(DMX_SLIDER_MAX), DMX_CHANNELS);
 	}
 	else
 	{
 		uint8_t seq;
 		const uint8_t *input = dmx_rx_acquire(&seq);
-		uint8_t *target = (dmx_target == DMX_OUT_STROBE) ? strobe : pa;
 
 		memcpy(pa + 1, input + 1, DMX_CHANNELS);
-		memcpy(strobe + 1, input + 1, DMX_CHANNELS);
 		dmx_rx_release();
 
 		if (dmx_effect != DMX_FX_NONE)
 		{
-			dmx_generate_effect(target);
+			dmx_generate_effect(pa);
 		}
 		else if (selected_linked)
 		{
-			dmx_generate(target);
+			dmx_generate(pa);
 		}
 	}
+
+	//DMX_STROBE mirrors DMX_PAOUT
+	memcpy(strobe + 1, pa + 1, DMX_CHANNELS);
 
 	dmx_tx_commit(DMX_OUT_PA);
 	dmx_tx_commit(DMX_OUT_STROBE);

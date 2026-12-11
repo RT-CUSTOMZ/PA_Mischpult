@@ -1,0 +1,133 @@
+eDIP160-7   "Text link mode"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier
+Picture: LOGO <howtouselogo1.bmp>
+
+
+; define font
+ExportWinFont: 0	; export all following WinFonts as *.fxt and save to the project folder
+ExportOverview: 0	; export all following WinFonts as BMP-File and save to the project folder
+ARIAL = 8
+WinFont: ARIAL, "Arial",0,0, 48,58, 40	; doubleclick 'fontname' to edit, only numbers (48-58 --> 0-9)
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;--- Place stripes ---
+xs=0
+xe=XMAX
+yh=2
+pitch=2
+ys=YMAX-13*yh-12*pitch
+y=ys
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+y+=yh+pitch
+	#RS xs,y,xe,y+yh
+
+
+
+
+	
+;--- Place information ---
+	#ZF FONT4x6			; use font Geneva 10
+					; same as #ZF 4 (see default_font line 10)
+	#ZZ 1,1			; set font zoom factor to 1(x-axses), 1(y-axes) (default)
+	#ZL 9, 40, "SET"			; place text
+	#ZL 32, 40, "DELETE"			; place text
+	#ZL 60,40, "INVERS"			; place text
+	#ZL 91,40, "REPLACE"			; place text
+	#ZR 158, 34, "INVERSE|REPLACE"	; place text
+
+	
+	
+
+;--- Text link modes ---
+	#ZF ARIAL		; set text font (Arial see line 48)
+
+	#ZV 1				; text link mode: 1 = set
+	#ZL 0, 58, "8"		; place text in the box
+	#ZV 2				; text link mode: 2 = delete
+	#ZL 28,58,"8"			; place text in the box
+	#ZV 3				; text link mode: 3 = inverse
+	#ZL 57,58, "8"		; place text in the box
+	#ZV 4				; text link mode: 4 = replace
+	#ZL 90,58, "8"		; place text in the box
+	#ZV 5				; text link mode: 5 = inverse replace
+	#ZR 158,58, "8"		; place text in the box
+
+
+
+	
+
+
+	
+	
+	
+
+	

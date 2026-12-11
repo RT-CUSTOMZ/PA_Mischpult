@@ -1,0 +1,40 @@
+;---------------------------------------------------------
+; 6x1 Matrix-Tastatur am Touchpanelanschluss
+;
+; Pin 1: Bottom  (Pin 1 ist am Platinenrand)
+; Pin 2: Left
+; Pin 3: Top
+; Pin 4: Right
+;
+; zwischen Left und Right  7x 100 Ohm Widerstände schalten
+; zwischen Top  und Bottom 2x 100 Ohm Widerstände schalten
+;---------------------------------------------------------
+
+x = 6
+y = 1
+
+b = 240/(x+1)
+h = 128/(y+1)
+ 
+x1 = b/2
+x2 = x1 + b
+x3 = x2 + b
+x4 = x3 + b
+x5 = x4 + b
+x6 = x5 + b
+
+y1 = h/2
+
+;---------------------------------------------------------
+
+Makro: MnTastenInit
+	#AE 1       ; kein Touchrahmen zeichnen
+	#AI AUS     ; Touch Invertierung Aus
+	#AS AUS     ; Touch Summer Aus
+
+	#AT x1, y1, x1+b, y1+h,  1,0, ""
+	#AT x2, y1, x2+b, y1+h,  2,0, ""
+	#AT x3, y1, x3+b, y1+h,  3,0, ""
+	#AT x4, y1, x4+b, y1+h,  4,0, ""
+	#AT x5, y1, x5+b, y1+h,  5,0, ""
+	#AT x6, y1, x6+b, y1+h,  6,0, ""

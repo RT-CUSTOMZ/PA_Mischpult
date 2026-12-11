@@ -1,0 +1,111 @@
+MENUNUMBER_1=10
+MENUNUMBER_2=MENUNUMBER_1+10
+MENUNUMBER_3=MENUNUMBER_2+10
+
+
+TouchMacro: MENU6
+	#AL 0,0
+	#DL
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#MN BACK
+	#ZF CHICAGO14
+	#ZW 1
+	#ZC 0,YPIXEL/2,"Menu"
+	#ZW 0
+	#GD 15,0,15,YMAX
+	#ZF ARIAL
+	#AF GENEVA10
+
+xs=20
+xb=30
+ys=0
+yb=15
+	#NY 3
+	#NF GENEVA10
+	#AM xs,ys+0*yb,xs+xb,ys+1*yb,0,0,MENUNUMBER_1, "UCMenu1|Item1|Item2|Item3"		; place Menu1, opening down (U), text centered (C)
+												; MenuMacro 10+Itemnumber is called
+xs+=xb											; Item1 has no. 0, Item2 has 1...
+	#AM xs,ys+0*yb,xs+xb,ys+1*yb,0,0,MENUNUMBER_2, "UCMenu2|Item1|Item2"			; place Menu2, opening down (U), text centered (C)
+xs+=xb										; MenuMacro 20+Itemnumber is called
+	#AM xs,ys+0*yb,xs+xb,ys+1*yb,0,0,MENUNUMBER_3, "UCMenu3|Item1|Item2|Item3|Item4"	; place Menu3, opening down (U), text centered (C)
+xs=20										;MenueMacro 30+Itemnumber is called
+	#ZF ARIAL14
+	#ZL xs+1,ys+yb+5,"Selected:"
+
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+MenueMacro: MENUNUMBER_1	;Menu 1 Item 1
+	#ZL xs,YMAX-30,"Menue 1, Item 1" ; place text
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+MenueMacro: MENUNUMBER_1+1	;Menu 1 Item 2
+	#ZL xs,YMAX-30,"Menue 1, Item 2" ; place text
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+MenueMacro: MENUNUMBER_1+2	;Menu 1 Item 3
+	#ZL xs,YMAX-30,"Menue 1, Item 3" ; place text
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+MenueMacro: MENUNUMBER_2	;Menu 2 Item 1
+	#ZL xs,YMAX-30,"Menue 2, Item 1" ; place text
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+MenueMacro: MENUNUMBER_2+1	;Menu 2 Item 2
+	#ZL xs,YMAX-30,"Menue 2, Item 2" ; place text
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+MenueMacro: MENUNUMBER_3	;Menu 3 Item 1
+	#ZL xs,YMAX-30,"Menue 3, Item 1" ; place text
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+MenueMacro: MENUNUMBER_3+1	;Menu 3 Item 2
+	#ZL xs,YMAX-30,"Menue 3, Item 2" ; place text
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+MenueMacro: MENUNUMBER_3+2	;Menu 3 Item 3
+	#ZL xs,YMAX-30,"Menue 3, Item 3" ; place text
+
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+MenueMacro: MENUNUMBER_3+3	;Menu 3 Item 3
+	#ZL xs,YMAX-30,"Menue 3, Item 4" ; place text
+
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed

@@ -1,0 +1,103 @@
+eDIPTFT57-A "Different Borders" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea logo making things easy black.bmp>	; double click to open
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0					; Cursor invisible
+	#UI 202,0,1				; place picture no. 1
+	#GD 200,100,438,100			; draw a Line
+
+;--- Place 5 Buttons to select different Boarders ---
+	; use default paramters for Border, color and font of Touchbuttons
+	#AT 10,150,150,175,1,0,"Border 1"
+	#AT 10,185,150,210,2,0,"Border 2"
+	#AT 10,220,150,245,3,0,"Border 3"
+	#AT 10,255,150,280,4,0,"Border 4"
+	#AT 10,290,150,315,5,0,"Border 5"
+
+	#MT 2	; run a TouchMacro to show something on the screen at startup
+
+
+
+TouchMacro 1: ; Called by Button Border1
+	#FR GREEN,GREEN,TRANSPARENT	; set color for border
+	#RE 2,0			; set border no. 2
+	#MN 1				; call Macro 1 (draw frame)
+
+TouchMacro 2: ;Called by Button Border2
+	#FR RED,RED,TRANSPARENT	; set color for border
+	#RE 15,0			; set border
+	#MN 1				; call Macro 1 (draw frame)
+
+TouchMacro 3: ; Called by Button Border3
+	#FR BLUE,WHITE,BLUE		; set color for border
+	#RE 18,0			; set border no. 18
+	#MN 1				; call Macro 1 (draw frame)
+
+TouchMacro 4:  ;Called by Button Border4
+	#BD 1,0			; delete bargraph (only touch area)
+	#RL 300,150,600,400		; delete area, to draw button
+	#FE BLUE,WHITE,BLUE, YELLOW,WHITE,YELLOW ; set colors for touchbutton
+	#AE 18, 0			; set touchframe no. 18
+	#FA YELLOW,BLUE		; set colors for fontcolor of touchbutton
+	#AT 300,160,500,210,6,0,"Border-Button" ; define button
+
+TouchMacro 5:  ;Called by Button Border5
+	#AL 6,0				; delete Border Button (only touch area)
+	#RL 300,150,600,400	
+	#BM 0					; set fill pattern for bargraph (none)
+	#FB GREEN,BLACK,TRANSPARENT		; set colour for bargraph pattern, background and frame
+	#BE 18					; set the bargraph frame type				
+	#BR 1,300,200,600,230,0,100,5	; define bargraph no. 1 with size, value and type
+	#AB 1					; define bargraph no. 1 to be adjusted by the touch
+	#BA 1,75				; set bargraph no. 1 to value 75
+	#ZL 300,260,"Bargraph with border"; place info-text
+	
+
+
+Macro 1: ; Draw Rectangel with selected Border
+	#AL 6,0				; delete Border Button (only touch area)
+	#BD 1,0				; delete bargraph (only touch area)
+	#RL 300,150,600,400			; delete area, to draw new frame
+	#RR 300,150,600,400			; draw new frame
+
+TouchMacro 6: ; called by  Boder-Button
+	#ZL 300,250,"Border Button was|pressed" 	; place text, that Border-Button was touched
+							; '|' means new line
+	

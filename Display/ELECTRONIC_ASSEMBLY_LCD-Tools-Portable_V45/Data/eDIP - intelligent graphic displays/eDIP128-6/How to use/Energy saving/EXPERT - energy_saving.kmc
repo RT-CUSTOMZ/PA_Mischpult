@@ -1,0 +1,98 @@
+eDIP128-6   "Energy saving modes"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>	; define searchpath
+LOGO = 6 ;using constnats makes it easier
+Picture: LOGO <howtouselogo2.bmp>		; add picture
+
+;-------------------------------------------------------------------------------
+;Constants for TouchMacros
+DISP_OFF = 1
+BACK_OFF = 2
+CPU_OFF  = 3
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;---- Place touch ----
+;define constants
+xs=56
+xw=70
+ys=15
+yh=12
+pitch=5
+y=ys
+	#AE 1				; set Frame style no. 1
+	#AF GENEVA10			; set Touchfont (same as #AF 4, see default_font.kmi)
+	#AT xs,y,xs+xw,y+yh,0,DISP_OFF, "Display off"		; place touch
+y+=yh+pitch
+	#AT xs,y,xs+xw,y+yh,0,BACK_OFF, "Backlight off"	; place touch
+y+=yh+pitch
+	#AT xs,y,xs+xw,y+yh,0,CPU_OFF, "CCPU suspend"	; place touch
+
+;--- Place information ---
+	#ZF GENEVA10
+	#ZL 2,ys+1,"Wake up:|Just touch|anywere"
+					
+
+;---- Touch Macro for the middle touch (set) ----	
+TouchMacro: DISP_OFF
+	#PD 0,1 	; Power down mode, LED disabled, display disabled, 1 wakeup by touch
+TouchMacro: BACK_OFF
+	#PD 1,1	; Power down mode, LED disabled, display enabled, 1 wakeup by touch
+TouchMacro: CPU_OFF
+	#PD 2,1	; Power down mode, LED endabled, display enabled, 1 wakeup by touch
+	
+
+
+
+	
+
+
+	
+	
+	
+
+	

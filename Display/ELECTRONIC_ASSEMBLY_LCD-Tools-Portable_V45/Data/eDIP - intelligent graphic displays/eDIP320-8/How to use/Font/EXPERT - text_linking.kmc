@@ -1,0 +1,113 @@
+eDIP320-8   "Text link mode"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier to use
+Picture: LOGO <howtouselogo_230x50.bmp>
+
+Winfont 8: "Arial",-48,0, 48-57, 72	; import winfont Arial with 72pt, but only the numbers
+					    	; double click on fontname to open
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;--- Place stripes ---
+xs = 0
+xe = XMAX
+yh = 6
+pitch = 4
+ys=YPIXEL-9*yh-8*pitch
+y=ys
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+
+
+
+
+	
+;--- Place information ---
+	#ZF CHICAGO14			; use font Geneva 10
+					; same as #ZF 4 (see default_font line 10)
+	#ZZ 1,1			; set font zoom factor to 1(x-axses), 1(y-axes) (default)
+	#ZC 20, 120, "Set"			; place text
+	#ZC 84, 120, "Delete"		; place text
+	#ZC 145,120, "Invers"		; place text
+	#ZC 210,120, "Replace"		; place text
+	#ZC 290,105, "Inverse|Replace"	; place text
+
+	
+	
+
+;--- Text link modes ---
+	#ZF 8
+
+	#ZV 1				; text link mode: 1 = set
+	#ZC 20, 160, "8"		; place text in the box
+	#ZV 2				; text link mode: 2 = delete
+	#ZC 84,160,"8"			; place text in the box
+	#ZV 3				; text link mode: 3 = inverse
+	#ZC 145,160, "8"		; place text in the box
+	#ZV 4				; text link mode: 4 = replace
+	#ZC 210,160, "8"		; place text in the box
+	#ZV 5				; text link mode: 5 = inverse replace
+	#ZC 290,160, "8"		; place text in the box
+
+
+
+	
+
+
+	
+	
+	
+
+	

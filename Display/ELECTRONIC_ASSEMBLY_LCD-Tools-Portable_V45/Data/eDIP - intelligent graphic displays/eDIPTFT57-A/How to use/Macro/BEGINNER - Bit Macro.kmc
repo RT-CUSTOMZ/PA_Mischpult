@@ -1,0 +1,102 @@
+eDIPTFT57-A "Bit Macro" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Picture 1 <..\..\..\bitmaps\color\ea logo making things easy black.bmp>	; double click to open Bitmap Editor
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+	#UI 202,0,1			; place Picture no. 1
+	#GD 200,90,438,90		; draw a Line
+
+
+;----- OUTPUTS ---
+	#FZ WHITE, BLACK	;String color
+	#ZF SWISS30B		;String font
+	#ZL 30,120, "OUTPUTS"
+	#ZL 30,160, "Port 1 (Pin 33):"
+	#ZL 30,240, "Port 2 (Pin 34):"
+	#ZL 30,320, "All ports (Pin 33-40):"	
+
+
+	#FE BLUE, WHITE, BLUE, YELLOW, WHITE, YELLOW	; Define button colors
+	#FA YELLOW, BLUe					; Define text colors 
+	#AF SWISS30B	 					; Touchfont
+	
+	#AT 30,190,130,230,1,0,"CToggle"		; Define Button with TouchMacro 1
+							; "C" means aligment centered
+	#AT 30,270,130,310,2,0,"CSet"			; Define Button with TouchMacro 2(down code) and 3 (up code)
+	#AT 160,270,260,310,3,0,"CReset"		; Define Button with TouchMacro 2(down code) and 3 (up code)
+	#AT 30,350,130,390,4,0,"CSet"			; Define Button with TouchMacro 3
+	#AT 160,350,260,390,5,0,"CReset"		; Define Button with TouchMacro 4
+
+;---- INPUTS ---
+	#FZ WHITE, BLACK	;String color
+	#ZF SWISS30B		;String font
+	#ZL 430, 120, "INPUTS"
+	#ZL 430, 160, "Port 1 (Pin 41):"
+	#ZL 430, 240, "Port 2 (Pin 42):"
+	
+
+
+;-------------------------------------------------------------------------------
+TouchMacro 1:
+	#YW 1, 2		; Toggle port 1
+
+TouchMacro 2:
+	#YW 2, 1		; Set port 2
+
+TouchMacro 3:
+	#YW 2, 0		; Reset port 2
+
+TouchMacro 4:
+	#YW 0, $FF		; Set all ports
+
+TouchMacro 5:
+	#YW 0, 0		; Reset all ports
+
+;-------------------------------------------------------------------------------
+BitMacro 9: 			;Port 1 rising edge
+	#FZ YELLOW, BLACK	;String color
+	#ZL 430, 190, "1"
+BitMacro 1: 			;Port 1 falling edge
+	#FZ YELLOW, BLACK	;String color
+	#ZL 430, 190, "0"
+
+BitMacro 10: 			;Port 2 rising edge
+	#FZ YELLOW, BLACK	;String color
+	#ZL 430, 270, "1"
+BitMacro 2: 			;Port 2 falling edge
+	#FZ YELLOW, BLACK	;String color
+	#ZL 430, 270, "0"

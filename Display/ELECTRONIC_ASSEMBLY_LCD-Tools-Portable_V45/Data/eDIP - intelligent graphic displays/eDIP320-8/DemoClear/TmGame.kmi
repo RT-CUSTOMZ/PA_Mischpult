@@ -1,0 +1,390 @@
+TOUCHMAKRO: TmGame
+	#AL 0,0
+	#AS AUS
+	#UI 0,0,BPuzzleBorder 
+
+xs=57
+ys=75
+	#ZF SWISS30B
+	#ZL xs,ys-31, "mini game"
+	#ZF GENEVA10
+	#ZL 190,138, "turn all squares|into same color"
+
+x=190
+b=75
+h=20
+y=ys
+	#AF CHICAGO14
+	#AE 17
+	#AT x,y,x+b,y+h, TmGameEasy,0, "easy"
+y=y+30
+	#AT x,y,x+b,y+h, TmGameHard,0, "hard"
+y=174
+	#AT x,y,x+b,y+h, TmGameEnd,0,  "mainpage"
+
+
+b=24
+h=24
+
+x1=xs
+x2=x1+b
+x3=x2+b
+x4=x3+b
+x5=x4+b
+
+y1=ys
+y2=y1+h
+y3=y2+h
+y4=y3+h
+y5=y4+h
+	#AE 1
+	#AT x1,y1, x1+b,y1+h, TmGame01,0, ""
+	#AT x2,y1, x2+b,y1+h, TmGame02,0, ""
+	#AT x3,y1, x3+b,y1+h, TmGame03,0, ""
+	#AT x4,y1, x4+b,y1+h, TmGame04,0, ""
+	#AT x5,y1, x5+b,y1+h, TmGame05,0, ""
+
+	#AT x1,y2, x1+b,y2+h, TmGame06,0, ""
+	#AT x2,y2, x2+b,y2+h, TmGame07,0, ""
+	#AT x3,y2, x3+b,y2+h, TmGame08,0, ""
+	#AT x4,y2, x4+b,y2+h, TmGame09,0, ""
+	#AT x5,y2, x5+b,y2+h, TmGame10,0, ""
+
+	#AT x1,y3, x1+b,y3+h, TmGame11,0, ""
+	#AT x2,y3, x2+b,y3+h, TmGame12,0, ""
+	#AE 2
+	#AT x3,y3, x3+b,y3+h, TmGame13,0, ""
+	#AE 1
+	#AT x4,y3, x4+b,y3+h, TmGame14,0, ""
+	#AT x5,y3, x5+b,y3+h, TmGame15,0, ""
+
+	#AT x1,y4, x1+b,y4+h, TmGame16,0, ""
+	#AT x2,y4, x2+b,y4+h, TmGame17,0, ""
+	#AT x3,y4, x3+b,y4+h, TmGame18,0, ""
+	#AT x4,y4, x4+b,y4+h, TmGame19,0, ""
+	#AT x5,y4, x5+b,y4+h, TmGame20,0, ""
+
+	#AT x1,y5, x1+b,y5+h, TmGame21,0, ""
+	#AT x2,y5, x2+b,y5+h, TmGame22,0, ""
+	#AT x3,y5, x3+b,y5+h, TmGame23,0, ""
+	#AT x4,y5, x4+b,y5+h, TmGame24,0, ""
+	#AT x5,y5, x5+b,y5+h, TmGame25,0, ""
+
+
+;--------------------------------------------------------------------------------   
+
+TOUCHMAKRO: TmGameEnd
+	#YS 2
+	#MT TmHauptMenu
+
+;--------------------------------------------------------------------------------   
+
+x1=x1+2 
+x2=x2+2
+x3=x3+2
+x4=x4+2
+x5=x5+2
+
+y1=y1+2
+y2=y2+2
+y3=y3+2
+y4=y4+2
+y5=y5+2
+
+b=b-4
+h=h-4
+
+TOUCHMAKRO: TmGameEasy
+	#YS 2
+
+	#RL x1, y1, x1+b, y1+h  
+	#RL x2, y1, x2+b, y1+h  
+	#RL x3, y1, x3+b, y1+h  
+	#RL x4, y1, x4+b, y1+h  
+	#RL x5, y1, x5+b, y1+h  
+
+	#RL x1, y2, x1+b, y2+h  
+	#RL x2, y2, x2+b, y2+h  
+	#RL x3, y2, x3+b, y2+h  
+	#RL x4, y2, x4+b, y2+h  
+	#RL x5, y2, x5+b, y2+h  
+
+	#RL x1, y3, x1+b, y3+h  
+	#RL x2, y3, x2+b, y3+h  
+	#RS x3, y3, x3+b, y3+h
+	#RL x4, y3, x4+b, y3+h  
+	#RL x5, y3, x5+b, y3+h  
+
+	#RL x1, y4, x1+b, y4+h  
+	#RL x2, y4, x2+b, y4+h  
+	#RL x3, y4, x3+b, y4+h  
+	#RL x4, y4, x4+b, y4+h  
+	#RL x5, y4, x5+b, y4+h  
+
+	#RL x1, y5, x1+b, y5+h  
+	#RL x2, y5, x2+b, y5+h  
+	#RL x3, y5, x3+b, y5+h  
+	#RL x4, y5, x4+b, y5+h  
+	#RL x5, y5, x5+b, y5+h  
+
+;--------------------------------------------------------------------------------   
+
+TOUCHMAKRO: TmGameHard
+	#YS 2
+
+	#RL x1, y1, x1+b, y1+h  
+	#RS x2, y1, x2+b, y1+h
+	#RL x3, y1, x3+b, y1+h  
+	#RS x4, y1, x4+b, y1+h
+	#RL x5, y1, x5+b, y1+h  
+
+	#RS x1, y2, x1+b, y2+h
+	#RL x2, y2, x2+b, y2+h  
+	#RS x3, y2, x3+b, y2+h
+	#RL x4, y2, x4+b, y2+h  
+	#RS x5, y2, x5+b, y2+h
+
+	#RL x1, y3, x1+b, y3+h  
+	#RS x2, y3, x2+b, y3+h
+	#RL x3, y3, x3+b, y3+h 
+	#RS x4, y3, x4+b, y3+h
+	#RL x5, y3, x5+b, y3+h  
+
+	#RS x1, y4, x1+b, y4+h
+	#RL x2, y4, x2+b, y4+h  
+	#RS x3, y4, x3+b, y4+h
+	#RL x4, y4, x4+b, y4+h  
+	#RS x5, y4, x5+b, y4+h
+
+	#RL x1, y5, x1+b, y5+h  
+	#RS x2, y5, x2+b, y5+h
+	#RL x3, y5, x3+b, y5+h  
+	#RS x4, y5, x4+b, y5+h
+	#RL x5, y5, x5+b, y5+h  
+
+;--------------------------------------------------------------------------------   
+
+TOUCHMAKRO: TmGame01
+	#RI x1, y1, x1+b, y1+h
+	#RI x2, y1, x2+b, y1+h
+	#RI x1, y2, x1+b, y2+h
+	#RI x2, y2, x2+b, y2+h
+
+TOUCHMAKRO: TmGame02
+	#RI x1, y1, x1+b, y1+h
+	#RI x2, y1, x2+b, y1+h
+	#RI x3, y1, x3+b, y1+h
+	#RI x1, y2, x1+b, y2+h
+	#RI x2, y2, x2+b, y2+h
+	#RI x3, y2, x3+b, y2+h
+
+TOUCHMAKRO: TmGame03
+	#RI x2, y1, x2+b, y1+h
+	#RI x3, y1, x3+b, y1+h
+	#RI x4, y1, x4+b, y1+h
+	#RI x2, y2, x2+b, y2+h
+	#RI x3, y2, x3+b, y2+h
+	#RI x4, y2, x4+b, y2+h
+
+TOUCHMAKRO: TmGame04
+	#RI x3, y1, x3+b, y1+h
+	#RI x4, y1, x4+b, y1+h
+	#RI x5, y1, x5+b, y1+h
+	#RI x3, y2, x3+b, y2+h
+	#RI x4, y2, x4+b, y2+h
+	#RI x5, y2, x5+b, y2+h
+
+TOUCHMAKRO: TmGame05
+	#RI x4, y1, x4+b, y1+h
+	#RI x5, y1, x5+b, y1+h
+	#RI x4, y2, x4+b, y2+h
+	#RI x5, y2, x5+b, y2+h
+
+
+TOUCHMAKRO: TmGame06
+	#RI x1, y1, x1+b, y1+h
+	#RI x2, y1, x2+b, y1+h
+	#RI x1, y2, x1+b, y2+h
+	#RI x2, y2, x2+b, y2+h
+	#RI x1, y3, x1+b, y3+h
+	#RI x2, y3, x2+b, y3+h
+
+TOUCHMAKRO: TmGame07
+	#RI x1, y1, x1+b, y1+h
+	#RI x2, y1, x2+b, y1+h
+	#RI x3, y1, x3+b, y1+h
+	#RI x1, y2, x1+b, y2+h
+	#RI x2, y2, x2+b, y2+h
+	#RI x3, y2, x3+b, y2+h
+	#RI x1, y3, x1+b, y3+h
+	#RI x2, y3, x2+b, y3+h
+	#RI x3, y3, x3+b, y3+h
+
+TOUCHMAKRO: TmGame08
+	#RI x2, y1, x2+b, y1+h
+	#RI x3, y1, x3+b, y1+h
+	#RI x4, y1, x4+b, y1+h
+	#RI x2, y2, x2+b, y2+h
+	#RI x3, y2, x3+b, y2+h
+	#RI x4, y2, x4+b, y2+h
+	#RI x2, y3, x2+b, y3+h
+	#RI x3, y3, x3+b, y3+h
+	#RI x4, y3, x4+b, y3+h
+
+TOUCHMAKRO: TmGame09
+	#RI x3, y1, x3+b, y1+h
+	#RI x4, y1, x4+b, y1+h
+	#RI x5, y1, x5+b, y1+h
+	#RI x3, y2, x3+b, y2+h
+	#RI x4, y2, x4+b, y2+h
+	#RI x5, y2, x5+b, y2+h
+	#RI x3, y3, x3+b, y3+h
+	#RI x4, y3, x4+b, y3+h
+	#RI x5, y3, x5+b, y3+h
+
+TOUCHMAKRO: TmGame10
+	#RI x4, y1, x4+b, y1+h
+	#RI x5, y1, x5+b, y1+h
+	#RI x4, y2, x4+b, y2+h
+	#RI x5, y2, x5+b, y2+h
+	#RI x4, y3, x4+b, y3+h
+	#RI x5, y3, x5+b, y3+h
+
+
+TOUCHMAKRO: TmGame11
+	#RI x1, y2, x1+b, y2+h
+	#RI x2, y2, x2+b, y2+h
+	#RI x1, y3, x1+b, y3+h
+	#RI x2, y3, x2+b, y3+h
+	#RI x1, y4, x1+b, y4+h
+	#RI x2, y4, x2+b, y4+h
+
+TOUCHMAKRO: TmGame12
+	#RI x1, y2, x1+b, y2+h
+	#RI x2, y2, x2+b, y2+h
+	#RI x3, y2, x3+b, y2+h
+	#RI x1, y3, x1+b, y3+h
+	#RI x2, y3, x2+b, y3+h
+	#RI x3, y3, x3+b, y3+h
+	#RI x1, y4, x1+b, y4+h
+	#RI x2, y4, x2+b, y4+h
+	#RI x3, y4, x3+b, y4+h
+
+TOUCHMAKRO: TmGame13
+	#RI x2, y2, x2+b, y2+h
+	#RI x3, y2, x3+b, y2+h
+	#RI x4, y2, x4+b, y2+h
+	#RI x2, y3, x2+b, y3+h
+	#RI x3, y3, x3+b, y3+h
+	#RI x4, y3, x4+b, y3+h
+	#RI x2, y4, x2+b, y4+h
+	#RI x3, y4, x3+b, y4+h
+	#RI x4, y4, x4+b, y4+h
+
+TOUCHMAKRO: TmGame14
+	#RI x3, y2, x3+b, y2+h
+	#RI x4, y2, x4+b, y2+h
+	#RI x5, y2, x5+b, y2+h
+	#RI x3, y3, x3+b, y3+h
+	#RI x4, y3, x4+b, y3+h
+	#RI x5, y3, x5+b, y3+h
+	#RI x3, y4, x3+b, y4+h
+	#RI x4, y4, x4+b, y4+h
+	#RI x5, y4, x5+b, y4+h
+
+TOUCHMAKRO: TmGame15
+	#RI x4, y2, x4+b, y2+h
+	#RI x5, y2, x5+b, y2+h
+	#RI x4, y3, x4+b, y3+h
+	#RI x5, y3, x5+b, y3+h
+	#RI x4, y4, x4+b, y4+h
+	#RI x5, y4, x5+b, y4+h
+
+
+TOUCHMAKRO: TmGame16
+	#RI x1, y3, x1+b, y3+h
+	#RI x2, y3, x2+b, y3+h
+	#RI x1, y4, x1+b, y4+h
+	#RI x2, y4, x2+b, y4+h
+	#RI x1, y5, x1+b, y5+h
+	#RI x2, y5, x2+b, y5+h
+
+TOUCHMAKRO: TmGame17
+	#RI x1, y3, x1+b, y3+h
+	#RI x2, y3, x2+b, y3+h
+	#RI x3, y3, x3+b, y3+h
+	#RI x1, y4, x1+b, y4+h
+	#RI x2, y4, x2+b, y4+h
+	#RI x3, y4, x3+b, y4+h
+	#RI x1, y5, x1+b, y5+h
+	#RI x2, y5, x2+b, y5+h
+	#RI x3, y5, x3+b, y5+h
+
+TOUCHMAKRO: TmGame18
+	#RI x2, y3, x2+b, y3+h
+	#RI x3, y3, x3+b, y3+h
+	#RI x4, y3, x4+b, y3+h
+	#RI x2, y4, x2+b, y4+h
+	#RI x3, y4, x3+b, y4+h
+	#RI x4, y4, x4+b, y4+h
+	#RI x2, y5, x2+b, y5+h
+	#RI x3, y5, x3+b, y5+h
+	#RI x4, y5, x4+b, y5+h
+
+TOUCHMAKRO: TmGame19
+	#RI x3, y3, x3+b, y3+h
+	#RI x4, y3, x4+b, y3+h
+	#RI x5, y3, x5+b, y3+h
+	#RI x3, y4, x3+b, y4+h
+	#RI x4, y4, x4+b, y4+h
+	#RI x5, y4, x5+b, y4+h
+	#RI x3, y5, x3+b, y5+h
+	#RI x4, y5, x4+b, y5+h
+	#RI x5, y5, x5+b, y5+h
+
+TOUCHMAKRO: TmGame20
+	#RI x4, y3, x4+b, y3+h
+	#RI x5, y3, x5+b, y3+h
+	#RI x4, y4, x4+b, y4+h
+	#RI x5, y4, x5+b, y4+h
+	#RI x4, y5, x4+b, y5+h
+	#RI x5, y5, x5+b, y5+h
+
+
+TOUCHMAKRO: TmGame21
+	#RI x1, y4, x1+b, y4+h
+	#RI x2, y4, x2+b, y4+h
+	#RI x1, y5, x1+b, y5+h
+	#RI x2, y5, x2+b, y5+h
+
+TOUCHMAKRO: TmGame22
+	#RI x1, y4, x1+b, y4+h
+	#RI x2, y4, x2+b, y4+h
+	#RI x3, y4, x3+b, y4+h
+	#RI x1, y5, x1+b, y5+h
+	#RI x2, y5, x2+b, y5+h
+	#RI x3, y5, x3+b, y5+h
+
+TOUCHMAKRO: TmGame23
+	#RI x2, y4, x2+b, y4+h
+	#RI x3, y4, x3+b, y4+h
+	#RI x4, y4, x4+b, y4+h
+	#RI x2, y5, x2+b, y5+h
+	#RI x3, y5, x3+b, y5+h
+	#RI x4, y5, x4+b, y5+h
+
+TOUCHMAKRO: TmGame24
+	#RI x3, y4, x3+b, y4+h
+	#RI x4, y4, x4+b, y4+h
+	#RI x5, y4, x5+b, y4+h
+	#RI x3, y5, x3+b, y5+h
+	#RI x4, y5, x4+b, y5+h
+	#RI x5, y5, x5+b, y5+h
+
+TOUCHMAKRO: TmGame25
+	#RI x4, y4, x4+b, y4+h
+	#RI x5, y4, x5+b, y4+h
+	#RI x4, y5, x4+b, y5+h
+	#RI x5, y5, x5+b, y5+h
+
+

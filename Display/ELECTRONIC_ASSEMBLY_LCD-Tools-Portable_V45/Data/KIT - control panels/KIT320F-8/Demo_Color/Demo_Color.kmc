@@ -1,0 +1,425 @@
+KIT320F-8   "Farb-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+;SIMULATION		; start simulation
+
+COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+'°' = $F8
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+UPDATE = 2
+
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+;------------------------------------------------------------------------------
+; Konstanten für Farben definieren
+
+SCHWARZ     = 0
+BLAU        = 1
+ROT         = 2
+GRUEN       = 3
+MAGENTA     = 4
+CYAN        = 5
+GELB        = 6
+WEISS       = 7
+DUNKELGRAU  = 8
+ORANGE      = 9
+VIOLETT     = 10
+WEINROT     = 11
+GRUENCYAN   = 12
+GRUENGELB   = 13
+HELLBLAU    = 14
+HELLGRAU    = 15
+TRANSPARENT = 64	; Dummy-Farbe: keine Farbe Zeichnen Ursprünglicher Hintergrund bleibt erhalten
+
+NOATTRIBUT  = 0	; kein Attribut: kein Blinken, Farbe ist invertiernbar
+SOLID       = 16	; Attribut: Farbe ist nicht invertierbar z.B für Touchtasten
+BLINKINVERS = 32	; Attribut: Farbe blinkt invers (Neuzuordung der inversen Blinkfarbe mit #QE möglich)
+BLINKONOFF  = 48	; Attribut: Farbe blinkt AN/AUS (AUS Farbe mit #QF einstellbar)
+
+CHANGECOLOR    = 128	; 128 + Farbnummer 0..15 oder 64 Transparent -> Attribut bleibt unverändert
+CHANGEATTRIBUT = 200	; 200 + Attribut (SOLID, BLINKONOFF, BLINKINVERS) -> Farbe bleibt unverändert
+
+NOCHANGE       = 255	; Alte Farbnummer und Attribut beibehalten
+
+;------------------------------------------------------------------------------
+; Konstanten für interne Fonts
+
+FONT4x6   = 1
+FONT5x6   = 2
+FONT6x8   = 3
+FONT8x8   = 4
+FONT7x12  = 5
+FONT8x16  = 6
+
+GENEVA12  = 17
+CHICAGO16 = 18
+TIMES20   = 19
+TIMES26   = 20
+SWISS28   = 21
+SWISS38   = 22
+BIGZIF57  = 23
+
+;------------------------------------------------------------------------------
+; zusätzliche externe Fonts einbinden max. 10 (FontNr. 7..16)
+
+
+;-------------------------------
+; Normal-Makro Nummern Konstanten
+
+MnCmDraw = 90
+
+;-------------------------------
+; Touch-Makro Nummern Konstanten
+
+TmCmBlauV        = 10
+TmCmRotV         = TmCmBlauV+1
+TmCmGruenV       = TmCmBlauV+2
+TmCmMagentaV     = TmCmBlauV+3
+TmCmCyanV        = TmCmBlauV+4
+TmCmGelbV        = TmCmBlauV+5
+TmCmTransparentV = TmCmBlauV+6
+TmCmBlinkInvOnV  = TmCmBlauV+7
+TmCmBlinkInvOffV = TmCmBlauV+8
+
+TmCmBlauH        = 200
+TmCmRotH         = TmCmBlauH+1
+TmCmGruenH       = TmCmBlauH+2
+TmCmMagentaH     = TmCmBlauH+3
+TmCmCyanH        = TmCmBlauH+4
+TmCmGelbH        = TmCmBlauH+5
+TmCmTransparentH = TmCmBlauH+6
+TmCmBlinkInvOnH  = TmCmBlauH+7
+TmCmBlinkInvOffH = TmCmBlauH+8
+
+;------------------------------------------------------------------------------
+; Buttons einbinden
+
+PATH: <..\..\BITMAPS\color\button\>
+
+ButRadioSW75 = 1
+BUTTON:  ButRadioSW75  <RadioBlack75x15_1.bmp>,<RadioBlack75x15_0.bmp>
+
+ButCheckSW75 = 2
+BUTTON:  ButCheckSW75  <CheckBlack75x15_1.bmp>,<CheckBlack75x15_0.bmp>
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+	
+WatchdogMakro:	; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Makro: 0
+  #TN
+x=180  
+  #RF x,0,319,10, WEISS
+  #GR x,0,319,215
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT 
+  #ZC x+75,2,"Color - Demo"
+
+  #ZF Font6x8
+  #ZY 1
+  #FZ WEISS,TRANSPARENT
+  #ZL x+5,20,"- 16 colors"
+  #ZL x+5,147,"- 2 dummy colors:|  transparent, invers"
+  #ZL x+5,169,"- attributes:  solid,|    blink on/off,|    blink invers"
+  #ZL x+5,201,"- redefine colors"
+
+xs=198
+y=30
+b=24
+h=b
+a=5
+f=0
+x=xs
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=xs
+y=y+h+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=xs
+y=y+h+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=xs
+y=y+h+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+
+  #QZ 5
+
+  #AF GENEVA12
+  #FA WEISS+SOLID, TRANSPARENT
+  
+x=0
+ys=100
+ya=16
+x1=x+18
+x2=x+74
+a1=2
+a2=15-a1-1
+y=ys
+  #AR TmCmBlauH
+  #AJ x,y, ButRadioSW75, TmCmBlauH,0 ,""
+  #FO BLAU+SOLID,BLAU+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmRotH,0 ,""
+  #FO ROT+SOLID,ROT+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGruenH,0 ,""
+  #FO GRUEN+SOLID,GRUEN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmMagentaH,0 ,""
+  #FO MAGENTA+SOLID,MAGENTA+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmCyanH,0 ,""
+  #FO CYAN+SOLID,CYAN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGelbH,0 ,""
+  #FO GELB+SOLID,GELB+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmTransparentH,0 ,"     Transparent"
+
+y=y+ya+8
+  #AR 0
+  #AJ x,y, ButCheckSW75, TmCmBlinkInvOnH,TmCmBlinkInvOffH ,"     Blink invers"
+
+x=98  
+x1=x+18
+x2=x+75
+y=ys
+  #AR TmCmBlauV
+  #AJ x,y, ButRadioSW75, TmCmBlauV,0 ,""
+  #FO BLAU+SOLID,BLAU+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmRotV,0 ,""
+  #FO ROT+SOLID,ROT+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGruenV,0 ,""
+  #FO GRUEN+SOLID,GRUEN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmMagentaV,0 ,""
+  #FO MAGENTA+SOLID,MAGENTA+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmCyanV,0 ,""
+  #FO CYAN+SOLID,CYAN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGelbV,0 ,""
+  #FO GELB+SOLID,GELB+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmTransparentV,0 ,  "     Transparent"
+
+y=y+ya+8
+  #AR 0
+  #AJ x,y, ButCheckSW75, TmCmBlinkInvOnV,TmCmBlinkInvOffV ,"     Blink invers"
+
+x1=0
+y1=0
+x2=x1+56
+y2=y1+80
+xm=x1+(x2-x1)/2 + 1
+ym=y1+(y2-y1)/2 + 4
+yA=y1+8
+  #FD ORANGE,SCHWARZ
+  #RS x1+1,y1+1,xm-1,ym-1
+  #FD VIOLETT,SCHWARZ
+  #RS xm,ym,x2-1,y2-1
+  #FD WEISS,SCHWARZ
+  #RS xm,y1+1,x2-1,ym-1
+  #RM x1+1,ym,xm-1,y2-1,1
+  #GR x1,y1,x2,y2
+
+  #FZ WEISS,TRANSPARENT
+  #ZF CHICAGO16
+  #ZL 0,ys-16,"background    character"
+
+  #ZF Font8x16
+  #ZL x2+4,ym-7,"+"
+  #ZL x2+49,ym-7,"="
+  #ZZ 5,4
+  #ZL x2+10,yA,"A"
+
+  #AP TmCmBlauH,1
+  #AP TmCmGelbV,1
+  #FZ GELB,BLAU
+  #MN MnCmDraw
+    
+;-------------------------------------------------------------------------------------------
+
+Makro: MnCmDraw
+  #DU AUS
+  #CS x1,y1,x2,y2
+  #CK 116,y1
+  #ZL 125,yA,"A"
+  #DU EIN
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmCmBlauV    
+  #FZ CHANGECOLOR+BLAU,NOCHANGE
+  #MN MnCmDraw
+
+TouchMakro: TmCmRotV    
+  #FZ CHANGECOLOR+ROT,NOCHANGE
+  #MN MnCmDraw
+
+TouchMakro: TmCmGruenV    
+  #FZ CHANGECOLOR+GRUEN,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmMagentaV    
+  #FZ CHANGECOLOR+MAGENTA,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmCyanV    
+  #FZ CHANGECOLOR+CYAN,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmGelbV    
+  #FZ CHANGECOLOR+GELB,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmTransparentV    
+  #FZ CHANGECOLOR+TRANSPARENT,NOCHANGE
+  ;#AP TmCmBlinkInvOnV,0
+  #MN MnCmDraw
+
+TouchMakro: TmCmBlinkInvOnV
+  #FZ CHANGEATTRIBUT+BLINKINVERS,NOCHANGE
+  #MN MnCmDraw
+
+TouchMakro: TmCmBlinkInvOffV
+  #FZ CHANGEATTRIBUT+0,NOCHANGE
+  #MN MnCmDraw
+
+;-------------------------  
+
+TouchMakro: TmCmBlauH    
+  #FZ NOCHANGE,CHANGECOLOR+BLAU
+  #MN MnCmDraw
+
+TouchMakro: TmCmRotH    
+  #FZ NOCHANGE,CHANGECOLOR+ROT
+  #MN MnCmDraw
+
+TouchMakro: TmCmGruenH    
+  #FZ NOCHANGE,CHANGECOLOR+GRUEN
+  #MN MnCmDraw
+  
+TouchMakro: TmCmMagentaH    
+  #FZ NOCHANGE,CHANGECOLOR+MAGENTA
+  #MN MnCmDraw
+  
+TouchMakro: TmCmCyanH    
+  #FZ NOCHANGE,CHANGECOLOR+CYAN
+  #MN MnCmDraw
+  
+TouchMakro: TmCmGelbH    
+  #FZ NOCHANGE,CHANGECOLOR+GELB
+  #MN MnCmDraw
+  
+TouchMakro: TmCmTransparentH    
+  #FZ NOCHANGE,CHANGECOLOR+TRANSPARENT
+  #MN MnCmDraw
+  
+TouchMakro: TmCmBlinkInvOnH
+  #FZ NOCHANGE,CHANGEATTRIBUT+BLINKINVERS
+  #MN MnCmDraw
+
+TouchMakro: TmCmBlinkInvOffH
+  #FZ NOCHANGE,CHANGEATTRIBUT+NOATTRIBUT
+  #MN MnCmDraw

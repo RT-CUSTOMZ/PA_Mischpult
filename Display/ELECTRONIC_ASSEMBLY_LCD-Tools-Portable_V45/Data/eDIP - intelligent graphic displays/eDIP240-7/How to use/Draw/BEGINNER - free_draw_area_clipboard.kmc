@@ -1,0 +1,77 @@
+eDIP240-7   "Free drawing area with clipboard"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+Simulation			; simulate eDIP240-7 on PC
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo1.bmp>
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 75,0,6			; place logo
+
+;--- Place information ---
+	#ZF GENEVA10			; set font no.4
+	#ZC 38, 35,"Drawing area:"
+;---- Place buttons ----
+	#AF GENEVA10  				; set font no. 4 for Touch area
+	#AE 5
+	#AT 135,60,220,80,1,0, "Save and clear" 	; place touchbutton 1
+	#AT 135,90,220,110,2,0, "CRecall"		; place touchbutton 2
+	
+;---- Place drawing area ----
+	#GR 10,50,100,115	; place rectangle around drawing area
+	#AD 11,51,99,114,1	; place drawing area, linewith 1
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: 1
+	#CS 11,51,99,114	; drawing area is copied to the clipboard
+	#RL 11,51,99,114	; clear drawing area
+
+TouchMacro: 2
+	#CR			; copy clipboard back to the display
+	
+
+
+	
+	
+	
+
+	

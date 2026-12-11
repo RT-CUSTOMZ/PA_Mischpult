@@ -1,0 +1,151 @@
+eDIPTFT57-A "Glass buttons" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\glas-button\>
+LOGO = 1
+BACKGROUND = 2
+Picture: LOGO, <ea_transparent.g16>	; double click to open
+Picture: BACKGROUND <background.g16>
+
+;--- define picture button ---
+GLASBUT = 1
+Button: GLASBUT <circle-green_40x40-trans.g16>,<circle-green_40x40-trans2.g16> ; double click to open Bitmap Editor
+
+
+;--- define Unicode Font ---
+; double click to open (on Fontname)
+; select regions and characters by pressing shift and mark them with the mouse
+; be sure that the box "use Font for EditBox" is activated, if you want to edit strings (refer to l.20)
+WEB = 9
+DAUPHIN = 10
+WinFont: WEB "Webdings",-52,0, 52 + 55-60 + $F058 + $F0AF + $F0B2-$F0B3, 22
+WinFont: DAUPHIN "Dauphin",-32,1, 32-125, 36
+
+;-------------------------------------------------------------------------------
+;define string-constants for webdings
+; double click between the curly brackets to open EditBox for fonts
+					; use mouse to select characters
+					; You have to select Font no.9 for EditBox to see the characters correctly
+					; by clicking right on the Fontname and "Select Font for EditBox"
+!PLAY! = {34}
+!PAUS! = {39}
+!REW! = {37}
+!FOW! = {38}
+!STOP! = {3A}
+!EARCD! = {3D3C3E}
+
+;-------------------------------------------------------------------------------
+;define coinstants for touch-macros
+play = 1
+paus = 2
+rew = 3
+fow = 4
+stop = 5
+
+;define constants for normal-macros
+delete = 10
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo with background ----
+	#TA 				; Terminal off
+	#FD BLACK,BLACK		; set display colors
+yoff = 10
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+	
+	#UI (XPIXEL-PICTURE_W(BACKGROUND))/2, 2*yoff+PICTURE_H(LOGO),BACKGROUND			; place background
+
+;---- Place buttons ----
+xs = (XPIXEL-PICTURE_W(BACKGROUND))/2 + 250
+pitch = 15
+xw = BUTTON_W(GLASBUT)
+ys = 2*yoff+PICTURE_H(LOGO)+200
+
+	#AC GLASBUT,0,1,1		; use Picturebutton 1
+	#AF WEB			; set Fontlabel for Touchbuttons (refer to l.16Webdings)
+x=xs
+	#AU x,ys,0,play,!PLAY!		; define Picture Button with call touchmacro 1
+x+=pitch+xw
+	#AU x,ys,0,rew,!REW!
+x+=pitch+xw
+	#AU x,ys,0,fow,!FOW!
+x+=pitch+xw
+	#AU x,ys,0,stop,!STOP!		
+
+	#ZF WEB			; select Font 1 (Webdings) 
+	#FZ WHITE,transparent	; set fontcolors 
+	#ZL (XPIXEL-PICTURE_W(BACKGROUND))/2+10,ys,!EARCD!		; place earphone, cd...
+
+
+x=xs
+st_x=x
+st_y=2*yoff+PICTURE_H(LOGO)+280
+TouchMacro: play ;called by Button Play
+	#MN DELETE ; dedlete old string and set font
+	#ZL st_x,st_y, "Pressed play"	; place description
+	#AU x,ys,0,5,!PAUS!	; replace play button as pause button 
+
+TouchMacro: rew ;called by Button rewind
+	#MN DELETE ; dedlete old string and set font
+	#ZL st_x,st_y, "Pressed rewind" 	; place description
+	#AU x,ys,0,1,!PLAY!; replace pause button as play button 
+	
+TouchMacro: fow ;called by Button forward
+	#MN DELETE ; dedlete old string and set font
+	#ZL st_x,st_y, "Pressed forward"	; place description	
+	#AU x,ys,0,1,!PLAY!; replace pause button as play button 
+
+TouchMacro: stop ;called by Button stop
+	#MN DELETE ; dedlete old string and set font
+	#ZL st_x,st_y, "Pressed stop"	; place description
+	#AU x,ys,0,1,!PLAY!; replace pause button as play button
+
+TouchMacro: paus ;called by Button rewind
+	#MN DELETE ; dedlete old string and set font
+	#ZL st_x,st_y,"Pressed pause"	; place description
+	#AU x,ys,0,1,!PLAY!; replace pause button as play button
+
+
+Macro: DELETE
+	#RL st_x,st_y,,XMAX,YMAX 	; delete area to have clear background
+	#ZF DAUPHIN			; set font to Dauphin
+	#FZ WHITE,transparent	; set fontcolors 
+	
+
+
+

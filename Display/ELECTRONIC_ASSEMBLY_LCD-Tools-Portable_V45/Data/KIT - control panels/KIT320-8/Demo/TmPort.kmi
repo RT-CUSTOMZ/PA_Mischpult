@@ -1,0 +1,168 @@
+TOUCHMAKRO: TmPort
+  #MN MnClrReturn2HauptMenu
+x=176
+  #ZF Font8x8
+  #ZC 250,2,"digtal I/O-Ports"
+  #ZC 250,101,"extern Dotmatrix"
+  #RI x,0,319,10
+  #RI x,100,319,110
+  #GR x,0,319,215
+
+  #ZF Font6x8
+  #ZL x+3, 20,"- 8x input / 8x output"
+  #ZL x+3, 35,"- input changes can|  call port/bit-macros"
+  #ZL x+3, 60,"- alternativ function|  matrix keypad <= 8x8"
+  #ZL x+3,120,"- extern dotmatrix port|  HD44780 or compatibel"             
+  #ZL x+3,141,"- easy to use with|  terminal functions"             
+
+
+  #TD 20,4
+  #TX
+
+yi=0	; y-Koordinate fr Inputs
+yo=50	; y-Koordinate fr Outputs
+ym=120	; y-Koordinate fr Matrix
+
+  #ZF CHICAGO
+  #ZC x/2,yi,"inputs"
+  #ZC x/2,yo,"ouputs"
+  #ZC x/2,ym,"3x3 matrix"
+  
+x=20
+ta=20
+b=20
+h=b
+a=10
+  #AF FONT8x16
+  #AE 100 
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort1Ein,TmPort1Aus, "1"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort2Ein,TmPort2Aus, "2"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort3Ein,TmPort3Aus, "3"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort4Ein,TmPort4Aus, "4"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort5Ein,TmPort5Aus, "5"
+
+mx1=176/2-40
+mx2=176/2+41
+my1=144
+my2=239
+  #RT mx1,my1,mx2,my2,107
+
+  #YM 3,3,0
+  #YA EIN			; Porteing„nge scannnen
+
+  #ZF SWISS40
+  #ZZ 3,2
+  #ZV REPLACE
+
+;-----------------------------------------------------------------------------
+
+TouchMakro: TmPort1Ein
+	#YW 1,1
+TouchMakro: TmPort1Aus
+	#YW 1,0
+	
+TouchMakro: TmPort2Ein
+	#YW 2,1
+TouchMakro: TmPort2Aus
+	#YW 2,0
+	
+TouchMakro: TmPort3Ein
+	#YW 3,1
+TouchMakro: TmPort3Aus
+	#YW 3,0
+	
+TouchMakro: TmPort4Ein
+	#YW 4,1
+TouchMakro: TmPort4Aus
+	#YW 4,0
+	
+TouchMakro: TmPort5Ein
+	#YW 5,1
+TouchMakro: TmPort5Aus
+	#YW 5,0
+
+;-----------------------------------------------------------------------------
+; Eingangsmakros
+
+LO=8	; Offset fr fallende Flanke
+HI=0	; Offset fr steigene Flanke
+
+x=20
+b=20
+h=b
+a=10
+roff=8
+ron=14
+
+BitMakro: 1+LO
+	#RT x,yi+ta,x+b,yi+ta+h,roff
+BitMakro: 1+HI
+	#RT x,yi+ta,x+b,yi+ta+h,ron
+
+x=x+b+a
+BitMakro: 2+LO
+	#RT x,yi+ta,x+b,yi+ta+h,roff
+BitMakro: 2+HI
+	#RT x,yi+ta,x+b,yi+ta+h,ron
+
+x=x+b+a
+BitMakro: 3+LO
+	#RT x,yi+ta,x+b,yi+ta+h,roff
+BitMakro: 3+HI
+	#RT x,yi+ta,x+b,yi+ta+h,ron
+
+x=x+b+a
+BitMakro: 4+LO
+	#RT x,yi+ta,x+b,yi+ta+h,roff
+BitMakro: 4+HI
+	#RT x,yi+ta,x+b,yi+ta+h,ron
+
+x=x+b+a
+BitMakro: 5+LO
+	#RT x,yi+ta,x+b,yi+ta+h,roff
+BitMakro: 5+HI
+	#RT x,yi+ta,x+b,yi+ta+h,ron
+
+;----------------------------------------------------------------------------------
+
+zx=mx1+(mx2-mx1)/2 - 3
+zy=my1+11
+zb=50
+zh=50
+
+MatrixMakro: 0
+  #RL mx1+2,my1+2,mx2-8,my2-8
+
+MatrixMakro: 1
+  #ZT '1'
+  #ZC zx,zy,'1'
+MatrixMakro: 2
+  #ZT '2'
+  #ZC zx,zy,'2'
+MatrixMakro: 3
+  #ZT '3'
+  #ZC zx,zy,'3'
+
+MatrixMakro: 4
+  #ZT '4'
+  #ZC zx,zy,'4'
+MatrixMakro: 5
+  #ZT '5'
+  #ZC zx,zy,'5'
+MatrixMakro: 6
+  #ZT '6'
+  #ZC zx,zy,'6'
+
+MatrixMakro: 7
+  #ZT '7'
+  #ZC zx,zy,'7'
+MatrixMakro: 8
+  #ZT '8'
+  #ZC zx,zy,'8'
+MatrixMakro: 9
+  #ZT '9'
+  #ZC zx,zy,'9'

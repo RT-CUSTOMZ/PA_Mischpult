@@ -1,0 +1,153 @@
+TOUCHMAKRO: TmTerminal
+  #MN MnClrReturn2HauptMenu
+x=178
+  #ZF Font8x8
+  #ZC x+70,2,"Terminal-Demo"
+  #RI x,0,319,10
+  #GR x,0,319,210
+
+  #ZF Font6x8
+  #ZL x+3,20,"- ASCII-terminal"
+  #ZL x+3,35,"- separate layer|  for terminal" 
+  #ZL x+3,60,"- free terminal window|  in position and size" 
+  #ZL x+3,85,"- 6 intern monospaced|  terminal fonts" 
+  #ZL x+3,110,"- cursor on/off, blink" 
+  #ZL x+3,125,"- cursor position" 
+  #ZL x+3,140,"- autoscrolling" 
+  #ZL x+3,155,"- terminal screen|  visible/invisible" 
+  #ZL x+3,180,"- extern dotmatrix|  (HD44780) as terminal"             
+
+  #AE 6
+x=0
+y=0
+b=80
+h=20
+a=10
+  #AK x,y,x+b,y+h,TmTermF6x8,TmTermF6x8Aus,"font 6x8"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermF7x12,TmTermF7x12Aus,"font 7x12"
+  #AP TmTermF7x12,1
+
+x=0
+b=38
+y=220
+h=20
+a=6
+  #AK x,y,x+b,y+h,TmTermW0,TmTermW0Aus,"0ø"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermW90,TmTermW90Aus,"90ø"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermW180,TmTermW180Aus,"180ø"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermW270,TmTermW270Aus,"270ø"
+  #AP TmTermW0,1
+
+x1=0
+y1=30
+x2=170
+y2=210
+  #GR x1,y1,x2,y2
+  #TW x1+2,y1+2,x2-2,y2-2,W0
+  #TF FONT7x12
+  #TY 2
+  #TI
+  #MA MnTerm1,MnTerm9,9
+
+;-----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW0
+  #AP TmTermW90,0
+  #AP TmTermW180,0
+  #AP TmTermW270,0
+  #TW x1+2,y1+2,x2-2,y2-2,W0
+  #MA MnTerm1,MnTerm9,9
+
+TouchMakro: TmTermW0Aus
+  #AP TmTermW0,1
+  #MA MnTerm1,MnTerm9,9
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW90
+  #AP TmTermW0,0
+  #AP TmTermW180,0
+  #AP TmTermW270,0
+  #TW x1+2,y1+2,x2-2,y2-2,W90
+  #MA MnTerm1,MnTerm9,9
+
+TouchMakro: TmTermW90Aus
+  #AP TmTermW90,1
+  #MA MnTerm1,MnTerm9,9
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW180
+  #AP TmTermW0,0
+  #AP TmTermW90,0
+  #AP TmTermW270,0
+  #TW x1+2,y1+2,x2-2,y2-2,W180
+  #MA MnTerm1,MnTerm9,9
+
+TouchMakro: TmTermW180Aus
+  #AP TmTermW180,1
+  #MA MnTerm1,MnTerm9,9
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW270
+  #AP TmTermW0,0
+  #AP TmTermW90,0
+  #AP TmTermW180,0
+  #TW x1+2,y1+2,x2-2,y2-2,W270
+  #MA MnTerm1,MnTerm9,9
+
+TouchMakro: TmTermW270Aus
+  #AP TmTermW270,1
+  #MA MnTerm1,MnTerm9,9
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermF6x8
+  #AP TmTermF7x12,0
+  #ZT FF
+  #TF FONT6x8
+  #TY 3
+  #MA MnTerm1,MnTerm9,9
+
+TouchMakro: TmTermF6x8Aus
+  #AP TmTermF6x8,1
+  #MA MnTerm1,MnTerm9,9
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermF7x12
+  #AP TmTermF6x8,0
+  #ZT FF
+  #TF FONT7x12
+  #TY 2
+  #MA MnTerm1,MnTerm9,9
+
+TouchMakro: TmTermF7x12Aus
+  #AP TmTermF7x12,1
+  #MA MnTerm1,MnTerm9,9
+
+;----------------------------------------------------------------------------------
+
+Makro: MnTerm1
+  #ZT "    terminal demo",CR,LF 
+Makro: MnTerm2
+  #ZT CR,LF,"- separate layer",CR,LF,"  for terminal",CR,LF 
+Makro: MnTerm3
+  #ZT CR,LF,"- free terminal window",CR,LF,"  in position and size" ,CR,LF
+Makro: MnTerm4
+  #ZT CR,LF,"- CR,LF, autoscrolling" ,CR,LF
+Makro: MnTerm5
+  #ZT CR,LF,"- cursor on/off, blink" ,CR,LF
+Makro: MnTerm6
+  #ZT CR,LF,"- cursor position" ,CR,LF
+Makro: MnTerm7
+  #ZT CR,LF,"- 6 intern monospaced",CR,LF,"  terminal fonts" ,CR,LF
+Makro: MnTerm8
+  #ZT CR,LF,"- dotmatrix (HD44780)",CR,LF,"  as external terminal" ,CR,LF
+Makro: MnTerm9
+  #ZT CR,LF,"- terminal screen",CR,LF,"  visible/invisible",CR,LF,CR,LF 

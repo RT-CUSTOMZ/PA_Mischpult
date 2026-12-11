@@ -1,0 +1,78 @@
+TOUCHMAKRO: TmText
+  #MN MnClrReturn2HauptMenu
+x=180
+  #RR 0,0,x,YMAX, 13
+
+  #RR x+10,0,319,210, 13
+  #GD x+10,15,319,15 
+  #ZF CHICAGO14
+  #ZC x+(XMAX-x)/2,1,"Text-Demo"
+
+a = 10 + 6
+  #ZF GENEVA10
+  #ZV REPLACE
+  #ZL x+a,20,"- multiline strings"
+  #ZL x+a,35,"- left, center or|  right adjustment"
+  #ZL x+a,60,"- orientation: 0°, 90°,|  180° and 270°"
+  #ZL x+a,85,"- blink attributes:|  ~blink~ and @inverse@"
+  #ZL x+a,110,"- use graphic modes: or|  delete, exor, replace|  and inverse replace"
+  #ZL x+a,145,"- combine with pattern"
+
+  #ZF SWISS30B
+  #ZV SET
+  #ZZ 3,2
+  #ZM 4
+  #ZL x+a+4,158, "OK"
+
+  #GR x/2,0,x/2,239
+  #GR 0,120,x,120
+
+  #ZF CHICAGO14
+  #ZM 1
+  #ZZ 1,1
+  #MA MnTextLeft,MnTextRight,30
+
+;------------------------------------------------------------------------------
+; Textausrichtungs Makros
+
+MAKRO: MnTextLeft
+  #RL 1,20,89,100
+  #ZW W0
+  #ZL 1,40,"Left|aligned|3 line text"
+  #RL 105,1,165,119
+  #ZW W90
+  #ZL 110,119,"Left|aligned|3 line text"
+  #RL 15,121,75,238
+  #ZW W270
+  #ZL 70,121,"Left|aligned|3 line text"
+  #RL 91,141,179,219
+  #ZW W180
+  #ZL 179,200,"Left|aligned|3 line text"
+
+MAKRO: MnTextCenter
+  #RL 1,20,89,100
+  #ZW W0
+  #ZC 45,40,"Center|aligned|3 line text"
+  #RL 105,1,165,119
+  #ZW W90
+  #ZC 110,60,"Center|aligned|3 line text"
+  #RL 15,121,75,238
+  #ZW W270
+  #ZC 70,180,"Center|aligned|3 line text"
+  #RL 91,141,179,219
+  #ZW W180
+  #ZC 135,200,"Center|aligned|3 line text"
+
+MAKRO: MnTextRight
+  #RL 1,20,89,100
+  #ZW W0
+  #ZR 89,40,"Right|aligned|3 line text"
+  #RL 105,1,165,119
+  #ZW W90
+  #ZR 110,1,"Right|aligned|3 line text"
+  #RL 15,121,75,238
+  #ZW W270
+  #ZR 70,238,"Right|aligned|3 line text"
+  #RL 91,141,179,219
+  #ZW W180
+  #ZR 91,200,"Right|aligned|3 line text"

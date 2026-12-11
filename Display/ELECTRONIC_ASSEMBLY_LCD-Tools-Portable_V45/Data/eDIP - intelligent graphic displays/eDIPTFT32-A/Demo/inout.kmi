@@ -1,0 +1,73 @@
+Picture 11, <inoutput2.bmp>
+TouchMacro: INOUT
+
+	#AL 0,1
+	#DL
+	#MN BACK
+	#ZF ARIAL
+	#FZ WHITE,TRANSPARENT
+	#ZL XSTART, 3,"Inputs and Outputs:"
+	#ZL XSTART, 20,"Example shematic:"
+      ;--- Place Info-Box ---
+	YSTART=3
+	OFFSET=20
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR XPIXEL/2+OFFSET,YSTART,XMAX,YSTART+18
+	#ZF CHICAGO14
+	#FZ YELLOW,TRANSPARENT
+	x=XPIXEL/2+OFFSET
+	#ZC x+(XMAX-x)/2,YSTART+3,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR XPIXEL/2+OFFSET,YSTART+18,XMAX,YMAX-BTNY-BTNPITCH
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=14
+	x=10+OFFSET
+	#ZL XPIXEL/2+x,YSTART+18+0*ystep,"8 digital inputs"
+	#ZL XPIXEL/2+x,YSTART+18+1*ystep,"8 digital outputs"
+	#ZL XPIXEL/2+x,YSTART+18+2*ystep,"2 analog inputs"
+	#ZL XPIXEL/2+x,YSTART+18+3*ystep,"Port Macros"
+	#ZL XPIXEL/2+x,YSTART+18+4*ystep,"Bit Macros"
+	#ZL XPIXEL/2+x,YSTART+18+5*ystep,"Buzzer out"
+	#ZL XPIXEL/2+x,YSTART+18+6*ystep,"External 8x8 matrix "
+	#ZL XPIXEL/2+x,YSTART+18+7*ystep,"keyboard connectable"
+	#ZL XPIXEL/2+x,YSTART+18+8*ystep,"Portexpansion; up to"
+	#ZL XPIXEL/2+x,YSTART+18+9*ystep,"256 outputs possible"
+	#ZL XPIXEL/2+x,YSTART+18+10*ystep,"Automatic port scan"
+	#ZL XPIXEL/2+x,YSTART+18+11*ystep,"Calibrtable analog inputs"
+
+
+	x=3+OFFSET
+	#FZ BLUE,TRANSPARENT
+	#ZL XPIXEL/2+x,YSTART+17+0*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+1*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+2*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+3*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+4*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+5*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+6*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+17+7*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+8*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+17+9*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+10*ystep,187
+	#ZL XPIXEL/2+x,YSTART+17+11*ystep,187
+	YSTART=80
+
+	#UI XSTART,40,11
+	#ZF ARIAL
+	#FZ WHITE, TRANSPARENT
+	#ZL 60,185, "eDIPTFT3.2"
+	#FZ BLACK, TRANSPARENT
+	#ZC 30,50, "Out 1..8|Pin25..32"
+	#ZC 85,50, "In 1..8|Pin33..40"
+	#ZC 140,50, "Analog in 1..2|Pin23..24"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+

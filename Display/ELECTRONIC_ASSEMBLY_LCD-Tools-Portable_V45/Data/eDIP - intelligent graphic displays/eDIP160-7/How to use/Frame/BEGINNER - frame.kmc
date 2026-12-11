@@ -1,0 +1,91 @@
+eDIP160-7 "Different Borders" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo1.bmp>
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 35,0,6			; place logo
+
+;--- Place 3 Buttons to select different Boarders ---
+	; use default paramters for Border, color and font of Touchbuttons
+	#AF GENEVA10				;use Geneva 10 as Touchbutton font
+	#AT 5, 35,50,50,1,0,"Border1"
+	#AT 5,60,50,75,2,0,"Border2"
+	#AT 5,85,50,100,3,0,"Border3"
+
+
+	#MT 1	; run a TouchMacro to show something on the screen at startup
+
+
+
+TouchMacro 1: ; Called by Button Border1
+	#MN 1				; call Macro 1 (delete area to draw new frames)
+	#RR 80,35,155,100,15		; draw new frame with border no. 15
+
+
+TouchMacro 2:  ;Called by Button Border2
+	#MN 1
+	#AE 18				; set touchframe no. 18
+	#AT 80,50,155,70,4,0,"Border-Button" ; define button
+
+TouchMacro 3:  ;Called by Button Border3
+	#MN 1
+	#BR 1,80,50,155,70,0,100,1,5	; define bargraph no. 1 with size, value and type
+	#AB 1					; define bargraph no. 1 to be adjusted by the touch
+	#BA 1,75				; set bargraph no. 1 to value 75
+	#ZF GENEVA10				; switch textfont to Geneva 10 (same as #ZF 4)
+	#ZL 80,80,"Bargraph with|fill-pattern"	; place info-text
+						; '|' means new line
+	
+
+
+Macro 1: ; Draw Rectangel with selected Border
+	#RL 80,35,160,120	; delete area, to draw
+	#AV 80,50,0		; delete old touchareas (Bargraph and border button)
+	
+	
+
+TouchMacro 4: ; called by  Boder-Button
+	#ZF GENEVA10					; switch textfont to Geneva 10 (same as #ZF 4)
+	#ZL 80,80,"Border Button|was pressed" 	; place text, that Border-Button was touched
+							; '|' means new line
+
+
+	

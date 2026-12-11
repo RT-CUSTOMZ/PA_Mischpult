@@ -1,0 +1,300 @@
+TOUCHMAKRO: TmMacro
+  #LB $38,$0C,$06, $80+$00	; Init + Cursor auf 1. Zeile setzen
+  #LD "  macro-types   "
+
+  #MN MnClrReturn2HauptMenu
+x=170
+  #FG WEISS,TRANSPARENT
+  #RI x,0,319,10
+  #GR x,0,319,210
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT
+  #ZC x+75,2,"Macro - Types"
+
+  #ZF Font6x8
+  #FZ WEISS,TRANSPARENT
+  #ZY 1
+  #ZL x+3, 16,"- 256 normal macros for|  individually use"
+  #ZL x+3, 40,"- 255 touch macros for|  touchbuttons/switches"
+  #ZL x+3, 64,"- 255 menue macros for|  menue items"
+  #ZL x+3, 88,"- 256 port macros for|  binary inputs IN1..8"
+  #ZL x+3,112,"- 16 bit macros for|  individual input HI/LO"
+  #ZL x+3,136,"- 65 matrix macros for|  keypad on I/O port"
+  #ZL x+3,160,"- 20 analog macros for|  changed ADC input"
+  #ZL x+3,184,"- 256 prozess macros|  (self running macros)"
+
+  #AT 20,220,75,239, TmMacroEasy,0, "easy"
+  #AT 95,220,150,239, TmMacroHard,0, "hard"
+
+  #AS AUS
+  #AE 1
+  #FE SCHWARZ,ROT+SOLID,BLAU,BLAU
+
+b=170/7
+h=b
+  #RF 0,0,7*b,7*h,SCHWARZ+SOLID
+  #FG ROT+SOLID,TRANSPARENT
+  #GR b-1,h-1,6*b,6*h
+  
+  #ZF TIMES20
+  #FZ CYAN+SOLID,TRANSPARENT
+  #ZC x/2,0, "mini game"
+  #ZC x/2,160, "turn all squares|into color \6yellow"
+
+x=b
+y=h
+  #AT x,y,x+b-1,y+h-1, TmMacro01,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro02,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro03,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro04,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro05,0, ""
+x=b
+y=y+h
+  #AT x,y,x+b-1,y+h-1, TmMacro06,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro07,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro08,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro09,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro10,0, ""
+x=b
+y=y+h
+  #AT x,y,x+b-1,y+h-1, TmMacro11,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro12,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro13,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro14,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro15,0, ""
+x=b
+y=y+h
+  #AT x,y,x+b-1,y+h-1, TmMacro16,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro17,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro18,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro19,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro20,0, ""
+x=b
+y=y+h
+  #AT x,y,x+b-1,y+h-1, TmMacro21,0, ""
+x=x+b 
+  #AT x,y,x+b-1,y+h-1, TmMacro22,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro23,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro24,0, ""
+x=x+b
+  #AT x,y,x+b-1,y+h-1, TmMacro25,0, ""
+
+  #MT TmMacroEasy
+
+;--------------------------------------------------------------------------------   
+
+TOUCHMAKRO: TmMacroEasy
+x=b
+y=h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+
+TOUCHMAKRO: TmMacroHard
+x=b
+y=h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=b
+y=y+h
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,GELB
+x=x+b
+  #RF x+1,y+1,x+b-2,y+h-2,BLAU
+
+;--------------------------------------------------------------------------------   
+
+x=0
+y=0
+
+TOUCHMAKRO: TmMacro01
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro02
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro03
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro04
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro05
+  #RI x,y,x+3*b,y+3*h
+x=0
+y=y+h
+TOUCHMAKRO: TmMacro06
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro07
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro08
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro09
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro10
+  #RI x,y,x+3*b,y+3*h
+x=0
+y=y+h
+TOUCHMAKRO: TmMacro11
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro12
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro13
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro14
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro15
+  #RI x,y,x+3*b,y+3*h
+x=0
+y=y+h
+TOUCHMAKRO: TmMacro16
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro17
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro18
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro19
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro20
+  #RI x,y,x+3*b,y+3*h
+x=0
+y=y+h
+TOUCHMAKRO: TmMacro21
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro22
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro23
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro24
+  #RI x,y,x+3*b,y+3*h
+x=x+b
+TOUCHMAKRO: TmMacro25
+  #RI x,y,x+3*b,y+3*h

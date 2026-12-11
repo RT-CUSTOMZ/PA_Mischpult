@@ -1,0 +1,86 @@
+eDIP128-6  "Bargraph adjusted by touch"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ;use constants
+Picture: LOGO <howtouselogo2.bmp>
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo, using compiler-functions ans constants
+
+;---- Place text ----
+	#ZF GENEVA10  				; select font
+	#ZC XPIXEL/2,PICTURE_H(LOGO)+3, "Bargraph adjusted|by touch"	; place text
+
+
+
+;---- Place bargraph ----
+;Bargraph conbstants:
+xs=5
+xw=XPIXEL-2*xs
+ys=45
+yh=15
+sv=0
+ev=100
+typ=1
+pat=6
+	#BR 1,xs,ys,xs+xw,ys+yh,sv,ev,typ,pat		; place bargraph no. 1 with pattern 6
+	#AB 1					; set bargraph by touch
+	#BA 1, 73				; update bar no.1 with new value
+	#AQ 0					; do not send bar values (send buffer overrun occurs if 1)
+	;#BS 1					; send barvalue of bargraph no. 1, be sure, 
+						; that the sendbuffer is called regularly
+
+
+
+
+
+	
+
+
+	
+	
+	
+
+	

@@ -1,0 +1,278 @@
+eDIPTFT57-A "TFT-Demo V1.0" ; define eDIP, "Projectname" max. 32 character
+
+;COM1: 115200			; program eDIP on COM1 with 115200Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer (only Windows 2000/XP/VISTA) 
+				; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\default_constant.kmi>
+include <..\default_font.kmi>
+include <..\default_pattern.kmi>
+include <..\default_border.kmi>
+
+MainMenueTime=250 ; time to switch back to main menue, for trade demo
+
+LTGRAY = 17
+
+ARIAL = 9
+TAHOMA = 10
+CYRILLIC = 11
+ARIAL2 =12
+BAHAMAS=13
+SANS30=14
+ZAHL=15
+WEBDINGS=16
+
+
+
+YSTART = 80
+BTNX=200
+BTNY=45
+BTNPITCH=10
+BTNMAINX=40
+XSTART=2
+
+BARTEST=20
+PICTEST=21
+KEYBOARDTEST=22
+INSTRUMENTTEST=23
+
+EVAL=10
+
+INSTUMENT0=50
+INSTUMENT1=INSTUMENT0+1
+INSTUMENT2=INSTUMENT1+1
+INSTUMENT3=INSTUMENT2+1
+INSTUMENT4=INSTUMENT3+1
+INSTUMENT5=INSTUMENT4+1
+INSTUMENT6=INSTUMENT5+1
+INSTUMENT7=INSTUMENT6+1
+INSTUMENT8=INSTUMENT7+1
+INSTUMENT9=INSTUMENT8+1
+INSTUMENT10=INSTUMENT9+1
+INSTUMENT11=INSTUMENT10+1
+INSTUMENT12=INSTUMENT11+1
+INSTUMENT13=INSTUMENT12+1
+INSTUMENT14=INSTUMENT13+1
+INSTUMENT15=INSTUMENT14+1
+
+FONTS=70
+TEXTANGLE_a=FONTS+1
+TEXTANGLE_b=TEXTANGLE_a+1
+TEXTANGLE_c=TEXTANGLE_b+1
+TEXTANGLE_d=TEXTANGLE_c+1
+
+INOUT=80
+
+PIANO=90
+
+STOP_PLAY = 91
+PLAY 	   = 92
+
+
+BACK2=252
+RETURNMACRO=253
+KOPF=254
+BACK=255
+
+
+PROCESS1=100
+PROCESS2=PROCESS1+1
+PROCESS3=PROCESS1+2
+PROCESS4=PROCESS1+3
+PROCESS5=PROCESS1+4
+PROCESS6=PROCESS1+5
+PROCESS7=PROCESS1+6
+PROCESS8=PROCESS1+7
+PROCESS9=PROCESS1+8
+PROCESS10=PROCESS1+9
+PROCESS11=PROCESS1+10
+
+
+
+Winfont: ARIAL, "Arial",0,0, 32,255, 20
+Winfont: ARIAL2, "Arial",0,0, 32,255, 36
+Winfont: TAHOMA, "Tahoma",0,1, 32,255, 42
+WinFont: BAHAMAS,"Bahamas",0,1, 32,158, 80
+WinFont: SANS30, "Microsoft Sans Serif",0,1, 32,255, 30
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+
+Path <..\..\bitmaps\color\>
+
+Picture: 1 <puzzle3.bmp>
+MaxSize: XPIXEL,YPIXEL, 1
+Path <..\..\bitmaps\color\border\>
+Border: 21 <border18_half.bmp>
+Border: 22 <border18_half_up.bmp>
+Border: 40, <3Dgreyrund.G16>
+Border: 41, <3Dgrey_Border.G16>
+
+Path <.>
+Include <inout.kmi>
+Include <fonts.kmi>
+Include <bargraph.kmi>
+Include <instrument.kmi>
+Include <picture.kmi>
+Include <keyboard.kmi>
+Include <piano.kmi>
+Include <eval.kmi>
+
+;-------------------------------------------------------------------------------
+Macro: KOPF
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#CI 0,75,1
+	;#CR
+;	#UI XPIXEL/2+20,8,1			; place Picture no. 1
+	#FZ WHITE,TRANSPARENT
+	#ZF ARIAL2
+;	#ZC XPIXEL/2+20+(XPIXEL/2-40)/2,43, "making things easy"
+;	#GD 60,75,260,75		; draw a Line
+	#ZF BAHAMAS
+	#ZL 3,0, 'eDIPTFT 5.7"'
+;	#UI 2,0,1
+
+	
+
+Macro: MnAutoStart
+;---- Define new colors ----
+	#FP LTGRAY, 225,225,225
+	#TA
+	#VA 0
+
+	#A* 0 ; buzzer and vibrator off
+	#AS 0
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#MN KOPF
+
+;--- Place Info-Box ---
+	xs=2
+	YSTART=150
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR XS,YSTART,370,YSTART+35
+	#ZF SWISS30B
+	#FZ YELLOW,TRANSPARENT
+	x=XS
+	#ZC ((XPIXEL/2-50)-XS)/2,YSTART+5,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR XS,YSTART+35,370,475
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=25
+	x=25
+	#ZL XS+x,YSTART+40+0*ystep,"640x480 Pixel 16 Bit color"
+	#ZL XS+x,YSTART+40+1*ystep,"4MB Flash on board"
+	#ZL XS+x,YSTART+40+2*ystep,"3 Interfaces:"
+	#ZL XS+x,YSTART+40+3*ystep,"RS232 / I²C / SPI"
+	#ZL XS+x,YSTART+40+4*ystep,"Free positioning and scale"
+	#ZL XS+x,YSTART+40+5*ystep,"Graphic functions: bargraph, instrument,"
+	#ZL XS+x,YSTART+40+6*ystep,"draw, picture, animation..."
+	#ZL XS+x,YSTART+40+7*ystep,"8 digital in-/outputs, 2 analog in"
+	#ZL XS+x,YSTART+40+8*ystep,"Optional analog touch panel"
+	#ZL XS+x,YSTART+40+9*ystep,"Keyboard functions"
+	#ZL XS+x,YSTART+40+10*ystep,"Soundmudule with 80 Jingles"
+
+	x=6
+	#FZ BLUE,TRANSPARENT
+	#ZL XS+x,YSTART+40+0*ystep,187
+	#ZL XS+x,YSTART+40+1*ystep,187
+	#ZL XS+x,YSTART+40+2*ystep,187
+;	#ZL XS+x,YSTART+40+3*ystep,187
+	#ZL XS+x,YSTART+40+4*ystep,187
+	#ZL XS+x,YSTART+40+5*ystep,187
+;	#ZL XS+x,YSTART+40+6*ystep,187
+	#ZL XS+x,YSTART+40+7*ystep,187
+	#ZL XS+x,YSTART+40+8*ystep,187
+	#ZL XS+x,YSTART+40+9*ystep,187
+	#ZL XS+x,YSTART+40+10*ystep,187
+
+;--- Place Buttons ---
+	#FE BLUE,WHITE,BLUE, YELLOW,WHITE,YELLOW
+	#AE 18, 0
+	#FA YELLOW,BLUE
+	#AF SANS30
+	;BTNMAINPITCH=((YMAX-YSTART)-(4*BTNY))/3
+	;#AT XSTART, YSTART+0*BTNMAINPITCH+0*BTNY, BTNX+XSTART+BTNMAINX,YSTART+0*BTNMAINPITCH+1*BTNY, BARTEST,0, "Bargraph"	
+	;#AT XSTART, YSTART+1*BTNMAINPITCH+1*BTNY, BTNX+XSTART+BTNMAINX,YSTART+1*BTNMAINPITCH+2*BTNY, INSTRUMENTTEST,0, "Instrument"
+	;#AT XSTART, YSTART+2*BTNMAINPITCH+2*BTNY, BTNX+XSTART+BTNMAINX,YSTART+2*BTNMAINPITCH+3*BTNY, PICTEST,0, "Picture/Animation"
+	;#AT XSTART, YSTART+3*BTNMAINPITCH+3*BTNY, BTNX+XSTART+BTNMAINX,YSTART+3*BTNMAINPITCH+4*BTNY, BTNTEST,0, "Touchbutton"
+	YSTARTMAIN=YSTART-75
+	BTNMAINPITCH=(340-(7*BTNY))/5
+	xs=XPIXEL-BTNX-BTNMAINX
+	#AT XS, YSTARTMAIN+0*BTNMAINPITCH+0*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+0*BTNMAINPITCH+1*BTNY, INOUT,0, "Input/Output"	
+	#AT XS, YSTARTMAIN+1*BTNMAINPITCH+1*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+1*BTNMAINPITCH+2*BTNY, FONTS,0, "Fonts"
+	#AT XS, YSTARTMAIN+2*BTNMAINPITCH+2*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+2*BTNMAINPITCH+3*BTNY, BARTEST,0, "Bargraph"	
+	#AT XS, YSTARTMAIN+3*BTNMAINPITCH+3*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+3*BTNMAINPITCH+4*BTNY, INSTRUMENTTEST,0, "Instrument"
+	#AT XS, YSTARTMAIN+4*BTNMAINPITCH+4*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+4*BTNMAINPITCH+5*BTNY, PICTEST,0, "Picture/Animation"
+	#AT XS, YSTARTMAIN+5*BTNMAINPITCH+5*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+5*BTNMAINPITCH+6*BTNY, KEYBOARDTEST,0, "Keyboard"
+	#AT XS, YSTARTMAIN+6*BTNMAINPITCH+6*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+6*BTNMAINPITCH+7*BTNY, PIANO,0, "Piano"
+	#AT XS, YSTARTMAIN+7*BTNMAINPITCH+7*BTNY, BTNX+XS+BTNMAINX,YSTARTMAIN+7*BTNMAINPITCH+8*BTNY, EVAL,0, "EvalBoard"
+
+
+
+
+Macro: BACK
+	#FE BLUE,WHITE,BLUE, YELLOW,WHITE,YELLOW
+	#AE 18, 0
+	#FA YELLOW,BLUE
+	#AF SANS30
+	#AT XMAX-BTNX+20, YMAX-BTNY, XMAX,YMAX, BACK,0, "Main Menue"
+
+
+Macro: BACK2
+	#FE BLUE,WHITE,BLUE, YELLOW,WHITE,YELLOW
+	#AE 18, 0
+	#FA YELLOW,BLUE
+	#AF SANS30
+	#AT XMAX-BTNX, YMAX-BTNY, XMAX,YMAX, BACK2,0, "Main Menue"
+
+
+TouchMacro: BACK2
+	#Y- 19,7
+	#MT BACK
+
+TouchMacro: BACK
+	#A- SNDKEY, 19,255	; no sound play if touch is pressed
+
+	#MZ 1,0
+	#YH 100
+	#KD 0
+	#ED 0,0
+	#AL 0,1
+	#DL
+	#TC 0
+	#MN KOPF
+	#WL 1
+	#WL 2
+	#MN MnAutoStart
+
+Macro: ReturnMacro
+	;#MT BACK     ;annotate this line out to turn off autmatic switch back to main menu
+
+
+
+
+
+

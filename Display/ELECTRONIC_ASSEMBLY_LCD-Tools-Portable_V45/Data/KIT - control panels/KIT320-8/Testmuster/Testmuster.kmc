@@ -1,0 +1,129 @@
+KIT320-8   "Testmuster"     ; define KIT, "Projectname" max. 40 character
+
+SIMULATION		; start simulation
+
+COM2: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+;------------------------------------------------------------------------------
+; interne Fontkonstanten
+
+FONT4x6  = 1
+FONT5x6  = 2
+FONT6x8  = 3
+FONT8x8  = 4
+FONT7x12 = 5
+FONT8x16 = 6
+
+;------------------------------------------------------------------------------
+;Fonts einbinden max. 10 (FontNr. 7..16)
+
+GENEVA12 = 7
+GENEVA13 = 8
+GENEVA15 = 9
+GENEVA18 = 10
+CHICAGO  = 11
+SWISS28  = 12
+SWISS40  = 13
+BIGZIF   = 14
+
+PATH: <..\..\FONTS\>
+
+Font: GENEVA12, <GENEVA12.FXT>
+Font: GENEVA13, <GENEVA13.FXT>
+Font: GENEVA15, <GENEVA15.FXT>
+Font: GENEVA18, <GENEVA18.FXT>
+Font: CHICAGO,  <CHICAG16.FXT>
+Font: SWISS28,  <SWISS28.FXT>
+Font: SWISS40,  <SWISS40.FXT>
+Font: BIGZIF,   <BIGZIF57.FXT>
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+	
+WatchdogMakro:	; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Macro: 0
+	#TN
+	#MA 1,6,10
+
+Makro: 1
+	#DS
+
+Makro: 2
+	#DL
+
+Makro: 3
+x=0
+y=0
+b=80
+h=80
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x=0
+y+=h
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x=0
+y+=h
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+x+=b
+	#GR x,y,x+b-1,y+h-1
+
+Makro: 4	
+	; Lücke damit Makro 3 doppelt solange stehen bleibt
+
+Makro: 5
+	#DL
+	#RM 0,0,319,239,4
+
+Makro: 6
+	#DI

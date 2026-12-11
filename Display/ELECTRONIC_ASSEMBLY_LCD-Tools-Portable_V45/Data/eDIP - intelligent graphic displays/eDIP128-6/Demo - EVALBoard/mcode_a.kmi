@@ -1,0 +1,182 @@
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+; Blinkmodi
+NOBLINK     = 0
+BLINKONOFF  = 1
+BLINKINVERS = 2
+BLINKOFFON  = 3
+
+;-------------------------------------------------------------------------------
+TouchMacro: MCODE_a 	; Fonts
+	#AL 0,0	; delete all touch areas	
+	#DL		; clear display
+	;#MN BACK	; Back
+	#AE 1
+	#AF GENEVA10
+	#AU XMAX-42,YMAX-14,BACKBUTTON,0,MENU1,""
+
+
+;--- Place font examples---
+	#ZF FONT4x6			; use font Geneva 10
+					; same as #ZF 4 (see default_font line 10)
+	#ZZ 1,1			; set font zoom factor to 1(x-axses), 1(y-axes) (default)
+	#ZL 70,0, "Font 4x6"	; place text center aligned
+	#ZF FONT6x8
+	#ZL 70,8, "Font 6x8"
+	#ZF GENEVA10
+	#ZL 70,20, "Geneva 10"
+	#ZF SWISS30B
+;	#ZL 18,22, "Swiss 30B"
+	#ZF ARIAL
+	#ZW 1
+	#ZR 0,13,"Create your"
+	#ZW 0
+	#ZL 1,0"individual Fonts:"
+	#ZF BIGZIF57
+	#ZL 12,9, "4"
+	#ZF CYRILLIC	; switch to cyrillic font
+	#ZL 60,40,240,243			
+	#ZL 60,30, 223," ",227,238,226,238,240,254," " ,239,238,
+	
+
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: MCODE_a+1	; Angle
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	;#MN BACK	; Back
+	#AE 1
+	#AF GENEVA10
+	#AU XMAX-42,5,BACKBUTTON,0,MENU1,""
+	
+	#ZF SWISS30B
+	#MN Angle_b
+	#MD 1,2,ANGLE_a,ANGLE_b,10
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+TouchMacro: MCODE_a+2	; Graphic mode
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#AE 1
+	#AF GENEVA10
+	#AU  XMAX-41,YMAX-13,BACKBUTTON,0,MENU1,""
+
+x=27
+yb=8
+pitch=2
+	#UI,0,0,BOX3
+	#UI XPIXEL-60,0,BOX 
+	#CS XPIXEL-60,0,XPIXEL-60+27,38	
+
+	#ZV INVERS
+	#ZB NOBLINK
+	;#ZC xr/2,    2, "Graphicmodes"
+	;#ZC xr/2,yu-14, "Blinkmodes"
+
+
+	#AF FONT4x6
+	#AR 1
+x=30
+y=39
+	#AK 0,y+0*yb+1*pitch,x-2,y+1*yb+1*pitch, TmOr,0,      "CSET"
+	#AK 0,y+1*yb+2*pitch,x-2,y+2*yb+2*pitch, TmDelete,0,  "CDELETE"
+x=60
+	#AK 30,y+0*yb+1*pitch,x-2,y+1*yb+1*pitch, TmExor,0,    "CINVERS"
+	#AK 30,y+1*yb+2*pitch,x-2,y+2*yb+2*pitch, TmReplace,0, "CREPLACE"
+	#AP TmReplace,1
+x=90
+	#AK 60,y+0*yb+1*pitch,x-2,y+1*yb+1*pitch, TmInvRepl,0, "CINVREPL"
+
+	#AR 2
+y=0
+x=30
+	#AK XPIXEL-x,y+0*yb+0*pitch,XPIXEL,y+1*yb+0*pitch, TmNoblink,0,     "CSTATIC"
+	#AP TmNoblink,1
+	#AK XPIXEL-x,y+1*yb+1*pitch,XPIXEL,y+2*yb+1*pitch, TmBlinkonoff,0,  "CON/OFF"
+	#AK XPIXEL-x,y+2*yb+2*pitch,XPIXEL,y+3*yb+2*pitch, TmBlinkinvers,0, "CINVERS"
+	#AR 0
+
+	#UV SET
+	#UB 0
+	#UI XPIXEL-60+4,5, THREE 
+	#MT TmReplace
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------------------
+
+Makro: MnDraw
+	;#RL XPIXEL-x,y,XPIXEL,2*y
+	;#UI XPIXEL-x,y,BOX 
+	#CK XPIXEL-60,0,
+	#UI XPIXEL-60+4,5, THREE 
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+Macro: ANGLE_a
+	#RL 0,0,XMAX-43,YMAX-15
+	#ZW 0
+	#ZC XPIXEL/2, 5, "EA|(0"248")"
+Macro: ANGLE_b
+	#RL 0,0,XMAX-43,YMAX
+	#RL 0,30,XMAX,YMAX
+	#ZW 1
+	#ZC 20, YPIXEL/2, "EA|(90"248")"
+	#ZW 0
+							
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmOr    
+  #UV SET
+  #MN MnDraw
+  
+TouchMakro: TmDelete 
+  #UV DELETE
+  #MN MnDraw
+
+TouchMakro: TmExor   
+  #UV INVERS
+  #MN MnDraw
+
+TouchMakro: TmReplace
+  #UV REPLACE
+  #MN MnDraw
+
+TouchMakro: TmInvRepl
+  #UV INVREPL
+  #MN MnDraw
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmNoblink
+  #UB NOBLINK
+  #MN MnDraw
+
+TouchMakro: TmBlinkonoff
+  #UB BLINKONOFF
+  #MN MnDraw
+
+TouchMakro: TmBlinkinvers 
+  #UB BLINKINVERS
+  #MN MnDraw
+

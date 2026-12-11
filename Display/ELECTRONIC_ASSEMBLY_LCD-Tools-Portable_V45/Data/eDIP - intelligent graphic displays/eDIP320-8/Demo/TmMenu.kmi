@@ -1,0 +1,174 @@
+TOUCHMAKRO: TmMenu
+	#MN MnClrReturn2HauptMenu
+x=208
+xs=x-9
+	#RR x,0,XMAX, 200, 13
+	#GD x,15,XMAX,15 
+	#ZF CHICAGO14
+	#ZC x+(XMAX-x)/2,1,"Menu-Demo"
+
+a = 4
+	#ZF GENEVA10
+	#ZV REPLACE
+	#ZL x+a, 20,"- comfortable Menu-|  functions"
+	#ZL x+a, 45,"- easy to use"
+	#ZL x+a, 60,"- free position/fonts"
+	#ZL x+a, 75,"- automatically save/|  restore background"
+	#ZL x+a,100,"- choosing an entry|  can call a makro"
+	#ZL x+a,125,"- orientation: 0°,90°|  180° and 270°"
+	#ZL x+a,150,"- direction: up, down|  left and right"
+
+	#AW 0
+	#AE 1
+	#AF CHICAGO14
+	#NW 0
+	#NF CHICAGO14
+	#MM MmMenuTop
+
+	#ZB BLINKONOFF
+	#ZF SWISS30B
+	#ZW 0
+	#QZ 0
+	#MN MnTextOut
+	#QZ 7
+
+;-------------------------------------------------------------------------------
+
+Makro:	MnTextOut
+	#RL 18,70,xs-18,150
+	#ZC xs/2,80, " EA eDIP320 | Menutest "
+	;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+Makro:	MnClrMenu
+	#AL TmMenuFont,1
+	#AL TmMenuBlink,1
+	#AL TmMenuPositon,1
+	#RR 0,0,xs,YMAX, 13
+	
+;-------------------------------------------------------------------------------
+
+TouchMakro: TmMenuFont		; Dummy Touchmakros um Menue-Touchtasten deaktivieren zu können
+	#DE 
+TouchMakro: TmMenuBlink
+	#DE
+TouchMakro: TmMenuPositon
+	#DE
+
+;-------------------------------------------------------------------------------
+
+yLR=YMAX-31
+
+fh=17
+fb=33
+bb=72
+mb=69
+
+MenuMakro: MmMenuTop
+	#MN MnClrMenu
+	#AW 0
+h=fh
+y=0
+x=12
+b=fb
+	#AM x,y,x+b,y+h, TmMenuFont,0,MmFont_1, "UFont|Font6x8|Font8x8|Font7x12|Geneva10|Chicago14|Swiss30"
+x=x+b
+b=bb
+	#AM x,y,x+b,y+h, TmMenuBlink,0,MmNoBlink, "UBlinkmode|No-Blink|Blink On/Off|Blink Invers"
+x=x+b
+b=mb
+	#AM x,y,x+b,y+h, TmMenuPositon,0,MmMenuTop, "UMenue at|Top|Bottom|Left|Right"
+
+;-------------------------------------------------------------------------------
+
+MenuMakro: MmMenuBottom
+	#MN MnClrMenu
+	#AW 0
+h=fh
+y=YMAX-h+1
+x=12
+b=fb
+	#AM x,y,x+b,y+h, TmMenuFont,0,MmFont_1, "OFont|Font6x8|Font8x8|Font7x12|Geneva10|Chicago14|Swiss30"
+x=x+b
+b=bb
+	#AM x,y,x+b,y+h, TmMenuBlink,0,MmNoBlink, "OBlinkmode|No-Blink|Blink On/Off|Blink Invers"
+x=x+b
+b=mb
+	#AM x,y,x+b,y+h, TmMenuPositon,0,MmMenuTop, "OMenue at|Top|Bottom|Left|Right"
+
+;-------------------------------------------------------------------------------
+
+MenuMakro: MmMenuLeft
+	#MN MnClrMenu
+	#AW 1
+b=fh
+y=yLR
+x=0
+h=fb
+	#AM x,y,x+b,y-h, TmMenuFont,0,MmFont_1, "RFont|Font6x8|Font8x8|Font7x12|Geneva10|Chicago14|Swiss30"
+y=y-h
+h=bb
+	#AM x,y,x+b,y-h, TmMenuBlink,0,MmNoBlink, "RBlinkmode|No-Blink|Blink On/Off|Blink Invers"
+y=y-h
+h=mb
+	#AM x,y,x+b,y-h, TmMenuPositon,0,MmMenuTop, "RMenue at|Top|Bottom|Left|Right"
+
+;-------------------------------------------------------------------------------
+
+MenuMakro: MmMenuRight
+	#MN MnClrMenu
+	#AW 1
+b=fh
+y=yLR
+x=xs
+h=fb
+	#AM x,y,x-b,y-h, TmMenuFont,0,MmFont_1, "LFont|Font6x8|Font8x8|Font7x12|Geneva10|Chicago14|Swiss30"
+y=y-h
+h=bb
+	#AM x,y,x-b,y-h, TmMenuBlink,0,MmNoBlink, "LBlinkmode|No-Blink|Blink On/Off|Blink Invers"
+y=y-h
+h=mb
+	#AM x,y,x-b,y-h, TmMenuPositon,0,MmMenuTop, "LMenue at|Top|Bottom|Left|Right"
+
+;-------------------------------------------------------------------------------
+
+MenuMakro: MmFont_1
+	#ZF FONT6x8
+	#MN MnTextOut
+
+MenuMakro: MmFont_2
+	#ZF FONT8x8
+	#MN MnTextOut
+
+MenuMakro: MmFont_3
+	#ZF FONT7x12
+	#MN MnTextOut
+
+MenuMakro: MmFont_4
+	#ZF GENEVA10
+	#MN MnTextOut
+
+MenuMakro: MmFont_5
+	#ZF CHICAGO14
+	#MN MnTextOut
+
+MenuMakro: MmFont_6
+	#ZF SWISS30B
+	#MN MnTextOut
+
+;-------------------------------------------------------------------------------
+
+MenuMakro: MmNoBlink
+	#ZB NOBLINK
+	#MN MnTextOut
+
+MenuMakro: MmBlinkOnOff
+	#ZB BLINKONOFF
+	#MN MnTextOut
+
+MenuMakro: MmBlinkInvers
+	#ZB BLINKINVERS
+	#MN MnTextOut
+

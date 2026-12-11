@@ -1,0 +1,230 @@
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_d
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+	#ZF CHICAGO14
+	#ZC XPIXEL/2,3,"Radiobuttons"
+
+;---- Place radiobuttons ----
+	#AR 1
+	#AF GENEVA10				; define next buttons as radiogroup 1
+	#AJ 5, 30, RADIOBUTTON , Radiobutton1,0,"RButton 1"
+	#AJ 5, 55, RADIOBUTTON , Radiobutton2,0,"RButton 2"	
+	#AJ 5, 80, RADIOBUTTON , Radiobutton3,0,"RButton 3"
+	#AR 0					; next buttons do not belong to any radiogroup
+	#AP Radiobutton1,1			; activate radiobutton 1
+	#MT Radiobutton1 			; call Touchmacro from radiobutton 1
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: Radiobutton1 
+	#ZF GENEVA10			; use textfont no. 4
+	#ZL 80,50,"Radiobutton 1|is selected"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: Radiobutton2
+	#ZF GENEVA10			; use textfont no. 4
+	#ZL 80,50,"Radiobutton 2|is selected"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: Radiobutton3
+	#ZF GENEVA10			; use textfont no. 4
+	#ZL 80,50,"Radiobutton 3|is selected"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_d+1
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+
+	#AT 10,18,10+XBUTTON,18+YBUTTON, KEY_a,KEY_b, "Key"
+	#AK 10,55,10+XBUTTON,55+YBUTTON,SWITCH_a,SWITCH_b,"Switch"
+	#MT KEY_b
+	#MT SWITCH_b
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: KEY_a
+	#ZF GENEVA10
+	#ZL XPIXEL/2+6,22,"Key is pressed  "
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: KEY_b
+	#ZF GENEVA10
+	#ZL XPIXEL/2+6,22,"Key is released  "
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: SWITCH_a
+	#ZF GENEVA10
+	#ZL XPIXEL/2+6,59,"Switch on "
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: SWITCH_b
+	#ZF GENEVA10
+	#ZL XPIXEL/2+6,59,"Switch off  "
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_d+2
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+
+pitch =(YPIXEL)/4					; using a constant for (touch)size and (touch)pitch makes it more easy to move the whole key group later
+size  =pitch-4					; XPIXEL=320 and YPIXEL=240 are defined in the file <..\..\default_constant.kmi>, see line 12
+Xstart=3				; YPIXEL-80 to have enough space for the header
+Ystart=(YPIXEL)-4*pitch
+
+x=Xstart
+y=Ystart
+	#AT x,y,x+size,y+size, TASTATUR1,0, "1"		; define a touchkey with number "1". When pressed, touchmacro no. 1 will be executed
+x=x+pitch						; while release, touchmacro no. 20 will be executed
+	#AT x,y,x+size,y+size, TASTATUR2,0, "2"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR3,0, "3"	
+
+x=Xstart
+y=y+pitch
+	#AT x,y,x+size,y+size, TASTATUR4,0, "4"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR5,0, "5"	
+x=x+pitch
+	#AT x,y,x+size,y+size,TASTATUR6,0, "6"	
+
+x=Xstart
+y=y+pitch
+	#AT x,y,x+size,y+size, TASTATUR7,0, "7"	
+x=x+pitch
+	#AT x,y,x+size,y+size,TASTATUR8,0, "8"	
+x=x+pitch
+	#AT x,y,x+size,y+size, TASTATUR9,0, "9"	
+
+x=Xstart+pitch
+y=y+pitch
+	#AT x,y,x+size,y+size,TASTATUR0,0, "0"
+
+	#MT TASTATUR0	
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+TouchMacro: TASTATUR1
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"1"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+TouchMacro: TASTATUR2
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"2"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR3
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"3"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR4
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"4"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR5
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"5"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR6
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"6"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR7
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"7"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR8
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"8"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR9
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"9"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: TASTATUR0
+	#ZF BIGZIF57
+	#ZC XPIXEL/4+XPIXEL/2,15,"0"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,82 @@
+eDIP160-7   "Radiogroup"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo1.bmp>
+Picture: 7 <button\Radio60x12_0.bmp>,<button\Radio60x12_1.bmp>
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 35,0,6			; place logo
+
+;---- Place radiobuttons ----
+	#AR 1
+	#AF GENEVA10				; define next buttons as radiogroup 1
+	#AJ 5, 30, 7, 1,0,"RButton 1"	; place radiobutton 1 with picture radiobutton and downcode 1, 'R'= right aligned
+	#AJ 5, 55, 7, 2,0,"RButton 2"	; place radiobutton 1 with picture radiobutton and downcode 2, 'R'= right aligned
+	#AJ 5, 80, 7, 3,0,"RButton 3"	; place radiobutton 1 with picture radiobutton and downcode 3, 'R'= right aligned
+	#AR 0					; next buttons do not belong to any radiogroup
+	#AP 1,1				; activate radiobutton 1
+	#MT 1					; call Touchmacro from radiobutton 1
+
+;-------------------------------------------------------------------------------
+TouchMacro: 1
+	#ZF GENEVA10			; use textfont no. 4
+	#ZL 80,50,"Radiobutton 1|is selcted"
+TouchMacro: 2
+	#ZF GENEVA10			; use textfont no. 4
+	#ZL 80,50,"Radiobutton 2|is selcted"
+TouchMacro: 3
+	#ZF GENEVA10			; use textfont no. 4
+	#ZL 80,50,"Radiobutton 3|is selcted"
+
+
+	
+
+
+	
+	
+	
+
+	

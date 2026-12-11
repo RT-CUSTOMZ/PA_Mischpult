@@ -1,0 +1,75 @@
+eDIP320-8 "2 Bargraphs" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ;using constants makes it easier to use
+Picture: 6 <howtouselogo_230x50.bmp>
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO
+
+	#ZF CHICAGO14				; set Textfont to Chicago14 (same as #ZF 5)
+	#ZL 5,PICTURE_H(LOGO)+20,"2 Bargraphs adjusted by touch"	; Place text
+
+
+;---- Place a bargraph no. 1 ----
+BR1=1
+BR2=2
+sv=0
+ev=100
+BR1_xs=10
+BR1_ys=165
+BR1_xw=190
+BR1_yh=35
+BR1_typ=1
+BR1_pat=5
+	#BR BR1,BR1_xs,BR1_ys,BR1_xs+BR1_xw,BR1_ys+BR1_yh,sv,ev,BR1_typ,BR1_pat	; define bargraph no. 1 with size, value and type
+	#BA BR1,57								; actualize bargraph no. 1 value
+	#AB BR1								; define bargraph no. 1 to be adjusted by the touch
+
+;---- Place another bargraph no. 2 ----
+BR2_xs=280
+BR2_ys=70
+BR2_xw=BR1_yh
+BR2_yh=140
+BR2_typ=1
+BR2_pat=3
+	#BO BR2,BR2_xs,BR2_ys,BR2_xs+BR2_xw,BR2_ys+BR2_yh,sv,ev,BR2_typ,BR2_pat	; define bargraph no. 1 with size, value and typee
+	#BA BR2,38				; actualize bargraph no. 2 value
+	#AB BR2					; define bargraph no. 2 to be adjusted by the touch
+
+	#BA BR2,87				; actualize bargraph no. 2 value = 87

@@ -1,0 +1,61 @@
+;-------------------------------------------------------------------------------
+TouchMacro: mcode_c
+	#AL 0,0	; delete all touch areas
+	#DL		; clear display
+	;#MN BACK	; Back
+	#AE 1
+	#AF GENEVA10
+	#AU XMAX-42,YMAX-14,BACKBUTTON,0,MENU2,""
+
+;--- Place Picture ---
+	#UI 0,15, BALL		; place picture no. 6 at pixelpostion 10|20
+	#UV 5				; next picture is placed inverse
+	#UI XPIXEL/2,15, BALL	; place same picture but inversed
+	#UB 1
+	#UI XPIXEL/2+30, 15, BALL
+	#UB 2
+	#UI 30, 15, BALL
+
+	#ZF ARIAL
+	#ZL 0,0,"Normal-"       
+	#ZL XPIXEL/2,0,"Inverted-BMP:"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+TouchMacro: mcode_c+1
+	#AL 0,0	; delete all touch areas
+	#DL		; clear display
+;	#MN BACK	; Back
+	#AE 1
+	#AF GENEVA10
+	#AU XMAX-42,YMAX-14,BACKBUTTON,0,MENU2,""
+
+	#ZF ARIAL14 
+	#ZL 0,3,"Run an|animation:"
+
+	#UV 5				; invert pictures
+	#MN Animation_2
+	#MD 1,3,Animation_1,Animation_5,3	; run macros 1..6 automatically
+						
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+Macro: Animation_1
+	#UI XPIXEL/2, 5,HEAD_1
+
+Macro: Animation_2
+	#UI XPIXEL/2, 5,HEAD_2
+
+Macro: Animation_3
+	#UI XPIXEL/2, 5,HEAD_3
+
+Macro: Animation_4
+	#UI XPIXEL/2, 5,HEAD_4
+
+Macro: Animation_5
+	#UI XPIXEL/2, 5,HEAD_5

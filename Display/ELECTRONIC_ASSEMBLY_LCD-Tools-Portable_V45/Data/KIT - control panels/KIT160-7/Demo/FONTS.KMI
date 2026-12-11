@@ -1,0 +1,23 @@
+;------------------------------------------------------------------------------
+; Fonts einbinden
+
+FONT4x6 = 1
+FONT5x6 = 2
+FONT6x8 = 3
+FONT8x8 = 4
+FONT8x16= 5
+FONT7x12= 6
+KYR6x8  = 7
+KYR8x16 = 8
+
+Font: FONT4x6,  32, 95  INTERN4x6
+Font: FONT5x6,  32,158  INTERN5x6
+Font: FONT6x8,  32,158  INTERN6x8
+Font: FONT8x8,  32,158  INTERN8x8
+Font: FONT8x16, 32,158  INTERN8x16
+;Font: FONT7x12, 32,158  INTERN7x12
+
+PATH: <..\..\FONTS\>
+
+;Font: KYR6x8   <6X8KYR.FXT>
+;Font: KYR8x16  <8X16KYR.FXT>

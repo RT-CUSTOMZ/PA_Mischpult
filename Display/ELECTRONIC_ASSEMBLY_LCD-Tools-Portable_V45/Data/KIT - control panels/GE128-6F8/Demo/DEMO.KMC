@@ -1,0 +1,121 @@
+GE128-69   "GE128-6F8 Demo V1.0"     ; define GE128-6N9/-6F8, "Projectname" max. 30 character
+
+			; Simulator für GE128 nicht verfügbar
+
+COM1: 115200		; program GE128 on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $9E
+
+;------------------------------------------------------------------------------
+; Fonts einbinden
+
+FONT4x6 = 1
+FONT5x6 = 2
+FONT6x8 = 3
+FONT8x8 = 4
+FONT8x16= 5
+FONT7x12= 6
+KYR6x8  = 7
+KYR8x16 = 8
+
+Font: FONT4x6,  32, 95  INTERN4x6
+Font: FONT5x6,  32,158  INTERN5x6
+Font: FONT6x8,  32,158  INTERN6x8
+Font: FONT8x8,  32,158  INTERN8x8
+Font: FONT8x16, 32,158  INTERN8x16
+;Font: FONT7x12, 32,158  INTERN7x12
+
+PATH: <..\..\FONTS\>
+
+;Font: KYR6x8   <6X8KYR.FXT>
+;Font: KYR8x16  <8X16KYR.FXT>
+
+;------------------------------------------------------------------------------
+; Bilder einbinden
+
+STEGO1 = 2
+STEGO2 = STEGO1+1
+STEGO3 = STEGO1+2
+STEGO4 = STEGO1+3
+STEGO5 = STEGO1+4
+STEGO6 = STEGO1+5
+STEGO7 = STEGO1+6
+
+PATH: <..\..\BITMAPS\monochrome\Stego\>
+
+Picture: STEGO1, <STEGO1.BMP>
+Picture: STEGO2, <STEGO2.BMP>
+Picture: STEGO3, <STEGO3.BMP>
+Picture: STEGO4, <STEGO4.BMP>
+Picture: STEGO5, <STEGO5.BMP>
+Picture: STEGO6, <STEGO6.BMP>
+Picture: STEGO7, <STEGO7.BMP>
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+;Verknüpfungsmodus
+ODER    = 1
+DELETE  = 2
+EXOR    = 3
+REPLACE = 4
+INVREPL = 5
+
+;------------------------------------------------------------------------------
+; Makro Konstanten
+
+MnDino_1  = 1
+MnDino_2  = MnDino_1 + 1
+MnDino_3  = MnDino_1 + 2
+MnDino_4  = MnDino_1 + 3
+MnDino_5  = MnDino_1 + 4
+MnDino_6  = MnDino_1 + 5
+MnDino_7  = MnDino_1 + 6
+
+;------------------------------------------------------------------------------
+
+Makro: 0	         ; Makro Nr. 0 = Power-On/Reset Makro
+  #QC AUS			; Terminal Cursor AUS
+  #MJ MnDino_1, MnDino_7, 1
+
+;------------------------------------------------------------------------------
+
+Makro: MnDino_1
+  #DK 15        ; Kontrast für EA GE128-6F8 einstellen (0..63)
+  #YL EIN			; Beleuchtung ein
+  #UE 0,0, STEGO1
+
+Makro: MnDino_2
+  #UE 0,0, STEGO2
+
+Makro: MnDino_3
+  #UE 0,0, STEGO3
+
+Makro: MnDino_4
+  #UE 0,0, STEGO4
+
+Makro: MnDino_5
+  #UE 0,0, STEGO5
+
+Makro: MnDino_6
+  #UE 0,0, STEGO6
+
+Makro: MnDino_7
+  #YL AUS			; Beleuchtung ein
+  #UE 0,0, STEGO7
+

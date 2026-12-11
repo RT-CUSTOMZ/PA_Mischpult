@@ -1,0 +1,43 @@
+CodeTable: 0
+
+TouchMacro: KEYBOARDTEST
+	#AL 0,0
+	#DL
+       #AI 1
+	#MN BACK
+
+	#FQ 2,3,4
+	#FH WHITE,GREY, YELLOW,BLUE
+	#EH 1
+	#EE 41
+	#EO 5,5,5,5
+	#EF ARIAL2
+b = 400
+x=(XPIXEL-b)/2
+	#EL 1,0, x,  5,x+b, 55,""
+	#EC 2,9, x, 60,x+b,110,"1234567890abcde"
+	#ER 3,8, x,115,x+b,165,"12345"
+	#EP 3,'*'
+	#ET 1, 0,0
+	#ET 2, 0,0
+	#ET 3, 0,0
+
+	#KF ARIAL2,CHICAGO14,ARIAL2,CHICAGO14
+	#KE 20,40
+	#KP 0,180,XMAX,400,3
+	#KH 1,0
+	#KB 1, "^1234567890ß@\8", "|\Cqwertzuiopü+", "|\6\6asdfghjklöä#", "|\5<yxcvbnm,.-\5", "|\A\A\N    \N\D\D"
+	#KB 2, '°!"§$%&/()=?~\8', "|\CQWERTZUIOPÜ*", "|\6\6ASDFGHJKLÖÄ'", "|\5>YXCVBNM;:_\5", "|\A\A\N    \N\D\D"
+	#KL  5, "SHIFT"
+	#KL  6, "CAPS"
+	#KL  8, "BACK"
+	#KL 10, "CANCEL"
+	#KL 12, "CLEAR"
+	#KL 13, "SEND"
+	#KM 13,13
+	#KL ' ',"SPACE"
+	#KS 1,1
+
+MatrixMakro: 13
+	;#EG 0
+	

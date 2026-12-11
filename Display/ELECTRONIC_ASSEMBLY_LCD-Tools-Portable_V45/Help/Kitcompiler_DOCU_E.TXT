@@ -1,0 +1,345 @@
+                     KITCOMPILER.EXE Version 1.7
+Description and Operation of the Kit Macro Compiler for the Kit Series:
+EA KIT120-5, EA KIT129-6, EA KIT160-6, EA KIT160-7, EA KIT240-6, EA KIT240-7 and
+                    EA GE128-6F8, EA GE128-6N9
+                    Status: March 28th. 2003
+                                
+
+What does the KITCOMPILER.EXE program do?
+
+This program is a macro compiler that is required for the EA KIT
+series to create the macros and include fonts and bitmap 
+pictures in order to store them in the EEPROM.
+
+The macro compiler:
+-    Converts easily readable and editable ASCII files into macro
+codes for the EA KIT series
+-    Converts monochrome Windows bitmap graphics (*.BMP) into
+picture data for the EA KIT series
+-    Includes fonts (also editable themselves: EA
+DISKFONT6963 required)
+-    Links the macro codes, fonts and pictures together to form
+a complete EEPROM upload file.
+-    Programs the kit (optionally) at a serial port
+(COM1/COM2)
+
+And what is KITCOMP.EXE program for?
+
+KITCOMP.EXE is for DOS only. It supports EA KIT120-5, EA KIT160-6, EA KIT240-6 and EA KIT240-7.
+
+Hardware requirements for working with KITCOMPILER.EXE
+
+You will need a PC (an 386 or higher) with a COM1 or COM2
+serial port. There should be at least around 1MB of free 
+disk space. A simple ASCII editor (e.g. the DOS editor 
+EDIT.COM) is required to create the macros.
+
+Installing the compiler
+
+Insert the EA DISK240 floppy disk in your floppy disk drive, and
+start INSTALL.BAT. This batch file creates a directory called 
+C:\DISK240 on your PC's C: drive. All the files required are copied
+to this directory from the floppy disk. If you want to install the 
+files on the D: drive, call INSTALL D.
+
+Now connect the EA KITxxx-x to COM1 or COM2, the serial ports on 
+your PC. The module requires an operating voltage of +5V (max. 800mA).
+
+In order to test the serial connection, we recommend that you use
+the TERMINAL.EXE terminal program located in the \DISK240 directory. 
+Start the program, and select COM1 or COM2 with 9600 bps. All the
+keystrokes of the PC keyboard then appear on the LCD. Commands such
+as "Cursor On/Off" (ESC Q C 0) can be executed by means of the
+ESC key. Now try the example for using a command on page x of the
+EA KITxxx-x data sheet. You can access all the coordinates by means
+of the Alt key and the number pad on your PC keyboard (except for
+0: Use the F10 key for the binary 0). Alt-X terminates the
+terminal program. If this test does not work, check the connection
+to the PC.
+
+
+Structure and description of the files
+
+In order to work correctly, the compiler requires the following 
+files:
+-    The project file: *.KMC (Kit Macro Compiler)
+-    Any include files used: *.KMI (Kit Macro Include)
+-    Any font files used: *.FNT
+-    Any picture files used: *.BMP
+
+These files are either located in the working directory, or
+the file is specified with its full path.
+
+Project file (*.KMC) and include files (*.KMI)
+
+You use an ASCII editor to create these (e.g. the DOS editor 
+EDIT.COM). Word processing systems like Word or Word Perfect
+are only suitable to a certain extent (you must always save
+the file as "ASCII" or "Text Only"). The project and include
+files contain the desired fonts, pictures, macros and commands
+for the EA KITxxxx display. The project file is passed as a
+parameter for the kit macro compiler.
+
+Font files (*.FNT) (optional)
+
+In addition to the 6 internal fonts (4x6, 5x6, 6x8, 8x8, 8x16 and 7x12 
+pixels), you can use a number of other fonts available on the
+EA DISKFONT6963 floppy disk, which can be ordered as an
+accessory. You can use the FEDIT.COM program to edit these fonts 
+or create completely new ones.
+
+Picture files (*.BMP) (optional)
+In order to avoid the transmission times of the serial interface or
+to save storage space in the processor system, up to 256 pictures 
+can be stored in the display's internal EEPROM (PICTURE compiler
+statement). The call is executed by means of the "ESC U E" command 
+via the serial port or from a touch/port/ normal macro. All the 
+pictures can be used in Windows BMP format (B/W BMPs only). To create
+and edit them, you can use widely available software packages like 
+Windows Paintbrush or Photoshop.
+
+
+Macros
+
+A number of commands can grouped together in a macro. There are 
+3 different types of macro:
+-    Normal macro (1..255)
+This is started by means of the ESC M N command via the serial
+port or from within another macro. Several macros can be called
+automatically and cyclically one after the other (ESC M A,
+movie, hourglass, help text of several pages).
+Power-on macro
+Normal macro no. 0 is different: It is executed automatically
+when the graphics kit is switched on. You can, for example, 
+switch off the cursor and define an initial screen.
+-    Touch macro (1..255)
+You start this by touching a touch panel (only in versions with 
+a touch panel or TP) or by pressing an externally connected key/
+matrix keyboard.
+Touch macro no. 0 is different: If you release any key, touch
+macro no. 0 is started.
+-    Port macro (0..255)
+This is started when voltage is applied/changed at inputs IN 1..8. 
+The 8 inputs represent an 8-bit value of 0..255, which is the port 
+macro number. (This only applies to the version with EA OPT-OPTO8I8O 
+inputs and outputs). (EA KIT120-5: only 5 inputs IN1..5 -> 5-bit value 
+0..31).
+
+
+Compiler statements
+
+You can enter statements for the compiler in the files. No distinction
+is drawn between uppercase and lowercase. Comments must be preceded
+by a semicolon (;).
+
+KITxxx-x                   The KIT used must be specified first.
+                           Currently, the following KITs are supported:
+                           KIT120-5, KIT160-6, KIT160-7, KIT240-6, KIT240-7
+                           and GE128-69
+                           If the statement is not specified, 
+                           KIT240-7 is set as the default.
+
+DESTINATION: <filename>    The name of the EEPROM upload file created
+                           is specified using this statement.
+                           Example: DESTINATION: <NAMENEU.EEP>.
+                           If the statement is not specified, the 
+                           source file name with the extension .EEP
+                           is used (e.g. DEMO.EEP).
+
+COMx: baud rate            x = 1 or 2 for COM1 or COM2. If the
+                           file contains this statement, after
+                           the compiler run, the kit is searched
+                           for at COM1 or COM2 and programmed. The
+                           baud rate set for the kit is detected
+                           automatically. A different baud rate can
+                           be set with this statement for the purpose
+                           of programming. Valid values for the baud 
+                           rate are: 1200, 2400, 4800, 9600, 19200, 
+                           38400, 57600, 115200.
+                           Example: COM2: 115200
+
+FONT: no., startch, endch  INTERNxxx  A total of up to 
+                           (no.=1..16) different fonts can be
+                           used. Each font contains 256 characters.
+                           To save space, the first (startch) and
+                           last (endch) character number of the font
+                           are specified.
+                           There are 6 internal fonts: Intern4x6, 
+                           Intern5x6, Intern6x8, Intern 8x8,
+                           Intern8x16 and Intern7x12.
+                           Example: FONT: 3, 32, 158  INTERN6x8
+
+FONT: no., startch, endch <filename> If you want to use your own,
+                           user-defined font in addition to the 
+                           internal fonts, it is required in the
+                           form of a font file (*.FNT). You can
+                           create your own fonts in FNT format
+                           using the EA DISKFONT6963 floppy disk,
+                           which is available as an accessory. This 
+                           also contains other fonts (e.g. Cyrillic).
+                           Example: FONT: 4, 32, 158 <8X8.FNT>
+
+PICTURE: no. <filename>    Up to 256 (no.=0..255) bitmap pictures
+                           can be stored in the EEPROM, which are
+                           then made available by means of the 
+                           'Load image from EEPROM' (ESC U E x1 y1 no.)
+                           kit command.
+                           Example: PICTURE: 100 <EA2.BMP>
+
+MAKRO: no.                 This statement specifies the current macro
+                           number. Up to 256 (no.=0..255) macros can
+                           be stored in the EEPROM. All the subsequent
+                           kit commands are stored under this macro
+                           number. 
+                           Example: MAKRO: 65
+
+TOUCHMAKRO: no.            This statement specifies the current
+                           touch macro number. Up to 256 (no.=0..255)
+                           touch macros can be stored in the EEPROM.
+                           All the subsequent kit commands are stored
+                           under this touch macro number.
+                           Example: TOUCHMAKRO: 77
+
+PORTMAKRO: no.             This statement specifies the current
+                           port macro number. Up to 256 (no.=0..255)
+                           macros can be stored in the EEPROM. All
+                           the subsequent kit commands are stored
+                           under this port macro number.
+                           Example: PORTMAKRO: 24
+
+INCLUDE: <filename>        This statement allows you to insert a
+                           text file. This makes it possible to
+                           divide a project up into a number of 
+                           source files. It is recommended that
+                           you use an extension that is easy to
+                           comprehend like *KMI (Kit Macro Include).
+                           Example: INCLUDE: <MACROS.KMI>
+
+name = value               A constant called name is assigned a
+                           value. Whenever a parameter contains
+                           a name, it is replaced by the assigned
+                           value (e.g. INVERS = 3). The graphics
+                           mode can then be set as follows: #V 3 or
+                           #V INVERS. No distinction is drawn between 
+                           uppercase and lowercase.
+
+#                          The character # (=ESC) precedes a kit
+                           command (e.g. #ZL 10, 22, "Test text" ). 
+                           In this case, the string "Test text" is
+                           output on the display at the pixel 
+                           coordinates 10, 22.
+
+
+Compiler statements in the command line
+
+Some statements can also be specified in the command line. For
+example, -C2 switches the interface port to COM2, and -B19200
+sets a baud rate of 19,200 (normally data is transferred at the 
+rate specified in the KMC file; when nothing is specified there, 
+the baud rate set on the screen is used). If a previously compiled
+EEPROM file is to be loaded on a display, the compiler is started
+together with this EEPROM file (*.EEP). This prevents recompilation.
+Example: KITCOMPILER DEMO.EEP -C2 -B19200
+
+Syntax and definitions for the kit commands
+
+- Comments must begin with a semicolon.
+- No distinction is drawn between uppercase and lowercase.
+- The comma is used to separate the parameters of a kit command.
+- The Esc character ($1B, 27d) is represented by the number 
+sign '#'. The escape character must always be the first
+character in a line (except for tabs and spaces). This is
+followed by command letters and any parameters.
+- The commands, command letters and parameters specified in the
+EA KITxxx-x data sheet are valid. Two exceptions facilitate the
+creation of command lines:
+1.) In commands in which a string is output, the <NUL> no longer
+has to be entered as the end identifier. The <NUL> is appended
+automatically by the compiler (e.g. #ZL 0,0,"Text").
+2.) In the Send bytes/Write I2C-Bus commands, the number of bytes
+to be sent is not specified; this number is calculated automatically
+by the compiler. The command, for example, is #S 1,2,"TEST".
+- All numbers are converted to binary values (8 bits). Decimal,
+hexadecimal and binary numbers can be written (e.g. decimal:
+163; HEX: $A3; BIN: %10100011).
+- Text (strings) must be enclosed within quotation marks
+(" or '). ASCII numbers can also be entered directly. 
+For example (output of Test text): #ZL 0,0, "Test", 45, 'Text'.
+- Words without quotation marks are interpreted as constants (as 8-bit
+values), which first have to be defined. The name of a constant
+can be up to 29 characters long and must begin with a letter followed
+by letters, digits or underscores. No distinction is drawn between uppercase
+and lowercase. Up to 1024 constants can be defined.
+Example: CORNER_X= 5; the word CORNER_X is replaced with immediate effect
+by the value 5.
+- The 4 basic mathematical operations (+, -, * and /) can be applied to
+constants and numbers. Parentheses can be used, and multiplication and
+division come before addition and subtraction.
+Example: #RL  CORNER_X , CORNER_Y , CORNER_X+WIDTH , CORNER_Y+HEIGHT-2
+
+
+Combining all fonts, pictures and macros, compilation
+
+To create the EEPROM file, the compiler is called with KITCOMPILER
+kmcdatei, where kmcdatei is the name of the source file. The program
+then executes all the statements and commands and, together with the 
+fonts and pictures, generates an EEPROM upload file (destination).
+The compiler then reprograms the kit if the kit is connected to the
+serial port. The upload file created can also be copied directly to
+the EA KITxxx-x via the serial port (e.g. copy DEMO.EEP /b COM2) and
+is thus permanently programmed in the EEPROM.
+
+Error messages
+
+Errors that occur during the compiler run are displayed on screen and
+stored in the ERROR.OUT file. If an error occurs, no new EEPROM upload
+file is created; the old EEPROM file is retained.
+
+Example
+ ; Demo file
+ KIT240-7
+ Destination <DEMO.EEP>
+ COM2: 115200
+ ;--------------------------------------------------------------
+ ----------------
+ ; Define constants
+ AUS =  0
+ EIN =  1
+ ; Font constants
+ FONT4x6  = 1
+ FONT5x6  = 2
+ FONT6x8  = 3
+ FONT8x8  = 4
+ FONT8x16 = 5
+ FONT7x12 = 6
+ ;--------------------------------------------------------------
+ ;Include fonts
+ Font: FONT4x6,  32, 95  INTERN4x6
+ Font: FONT5x6,  32,158  INTERN5x6
+ Font: FONT6x8,  32,158 INTERN6x8
+ Font: FONT8x8,  32,158 INTERN8x8
+ Font: FONT8x16, 32,158 INTERN8x16
+ Font: FONT7x12, 32,158 INTERN7x12
+ ;--------------------------------------------------------------
+ ; Include pictures
+ Picture: 1  <EA2.BMP>
+ ;--------------------------------------------------------------
+ Makro: 0         ; Macro no. 0 = Power-on/reset macro
+   #QC EIN             ; Cursor visible
+   #FT FONT8x16        ; Set terminal font
+   #UE 1,0,20
+
+Note
+
+When a large number of pictures are included, the EEPROM file can
+overflow. Each full picture with 240x128 pixels requires 3842 bytes
+in the EEPROM. There are approximately 61 KB available (KIT120: 28 KB),
+which means that a maximum of 15 full pictures can be stored. To prevent
+the EEPROM from overflowing, cut out your pictures so that they are as
+small as possible (so that no more white margin is left). Text 
+should not be stored as pictures. Wherever possible, the internal
+fonts should be used for it. The "Define character" command should be 
+used for special characters.
+
+ELECTRONIC ASSEMBLY GmbH (RS)
+

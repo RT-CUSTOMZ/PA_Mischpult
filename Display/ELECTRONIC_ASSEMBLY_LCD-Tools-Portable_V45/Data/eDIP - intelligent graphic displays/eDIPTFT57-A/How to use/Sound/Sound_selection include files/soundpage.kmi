@@ -1,0 +1,562 @@
+p++
+m=VOLUME0
+x+=XOFF
+TouchMakro: m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+TouchMakro: ++m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+TouchMakro: ++m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+TouchMakro: ++m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+TouchMakro: ++m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+TouchMakro: ++m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+TouchMakro: ++m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+TouchMakro: ++m[p]
+	#A- typ, NOCHANGE, m-VOLUME0
+	#ZF FONT
+	#ZR x,y, "V",!STR(m-VOLUME0,0)!
+
+
+
+m = SOUNDS
+x-=XOFF
+;-------------------------------------------------------------------------------
+TouchMakro: m[p]
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, "no"
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT	
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT	
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT	
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+TouchMakro: ++m[p]
+	#Y- m-100,7
+	#A- typ,m-100, NOCHANGE
+	#ZF FONT
+	#ZR x,y, !STR(m-100,-2)!
+
+

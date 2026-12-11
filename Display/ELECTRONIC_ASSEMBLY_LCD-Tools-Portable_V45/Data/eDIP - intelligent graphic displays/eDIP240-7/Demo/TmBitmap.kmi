@@ -1,0 +1,82 @@
+TouchMakro: TmBitmap  
+	#MN MnClrReturn2HauptMenu
+x1=0
+y1=0
+x2=140
+y2=YMAX
+	#RR x1,y1,x2,y2, 13
+	#ZF CHICAGO14
+	#ZV SET
+	#ZC (x2-x1)/2,y1+1,"Bitmap-Demo"
+	#GR x1,y1+15,x2,y1+15
+
+h1=12
+h2=21
+x=x1+5
+y=y1+17
+	#ZF GENEVA10
+	#ZL x,y,"- variable size"
+y=y+h1	
+	#ZL x,y,"- load Windows *.BMP"
+y=y+h1	
+	#ZL x,y,"- store 256 Icons"
+y=y+h1	
+	#ZL x,y,"- up to 4x zoom"
+y=y+h1	
+	#ZL x,y,"- orientation: 0° or 90°"
+y=y+h1	
+	#ZL x,y,"- blinkattributes:|  blinking and inverse"
+y=y+h2
+	#ZL x,y,"- graphic modes: or, delete|  exor, inverse, replace"
+
+x=x2+13
+y=66
+	#UV REPLACE
+	#UI x,y,BmpThermo
+	#UB BLINKONOFF
+	#UI x+20,y+9,BmpTel
+	#UB NOBLINK
+	#UI x+52,y,BmpStop
+
+	#UV INVREPL
+	#MN MnBitmap1
+	#MD 1,3,MnBitmap1,MnBitmap5, 2
+	
+	;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-----------------------------------------------------------------------------
+; Wurm (23x46) und Kopf (46x32) animieren
+
+x1 = 240-46-2*23
+y1 = 5
+x2 = x1+23
+y2 = y1+(46-32)
+x3 = x1+23+46 
+y3 = y1
+
+Makro: MnBitmap1
+  #UI x1,y1, BmpWurm1
+  #UI x2,y2, BmpKopf5
+  #UI x3,y3, BmpWurm5
+  
+Makro: MnBitmap2
+  #UI x1,y1, BmpWurm2
+  #UI x2,y2, BmpKopf4
+  #UI x3,y3, BmpWurm4
+  
+Makro: MnBitmap3
+  #UI x1,y1, BmpWurm3
+  #UI x2,y2, BmpKopf3
+  #UI x3,y3, BmpWurm3
+
+Makro: MnBitmap4
+  #UI x1,y1, BmpWurm4
+  #UI x2,y2, BmpKopf2
+  #UI x3,y3, BmpWurm2
+
+Makro: MnBitmap5
+  #UI x1,y1, BmpWurm5
+  #UI x2,y2, BmpKopf1
+  #UI x3,y3, BmpWurm1

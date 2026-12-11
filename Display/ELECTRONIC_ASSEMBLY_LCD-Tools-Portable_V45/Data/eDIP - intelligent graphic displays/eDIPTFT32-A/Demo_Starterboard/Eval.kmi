@@ -1,0 +1,235 @@
+Picture: 5 <..\..\Bitmaps\color\Erde.bmp>
+Path <..\..\bitmaps\color\>
+Button 3 <button\Button34x34_0.bmp>,<button\Button34x34_1.bmp>
+path <..\..\Instruments>
+Instrument: 3 <Voltmeterdown.I16>
+
+HAUPTMENUE=1
+
+ANALOG=90
+IO=91
+BEEP=92
+SEND=93
+
+PORT1_1=94
+PORT2_1=95
+PORT3_1=96
+PORT4_1=97
+PORT5_1=98
+PORT6_1=99
+PORT7_1=100
+PORT8_1=101
+PORT1_2=102
+PORT2_2=103
+PORT3_2=104
+PORT4_2=105
+PORT5_2=106
+PORT6_2=107
+PORT7_2=108
+PORT8_2=109
+
+
+BEEP_AN=110
+BEEP_OFF=111
+
+SENDSTRING=112
+
+BACK_EVAL=200
+
+TouchMacro: EVAL
+	#MN HAUPTMENUE
+
+Macro HAUPTMENUE:
+	
+	#VA 0
+	#YA 0
+	#AL 0,0
+	#YW 0,0
+	#DL
+	#TA
+	#ZF SWISS30B
+	#FZ RED,BLACK
+	#ZC XPIXEL/2, 5, "EVAL EA 9777-2USB"
+	#AF SWISS30B
+xstart=10
+xbreite=150
+ystart=50
+ybreite=40
+pitch=10
+	
+	#AT xstart,ystart+0*ybreite+0*pitch, xstart+xbreite, ystart+1*ybreite+0*pitch, 0, ANALOG, "Analog IN"
+	#AT xstart,ystart+1*ybreite+1*pitch, xstart+xbreite, ystart+2*ybreite+1*pitch, 0, IO, "I/0"	
+	#AT xstart,ystart+2*ybreite+2*pitch, xstart+xbreite, ystart+3*ybreite+2*pitch, 0, BEEP, "Beeper"
+	#AT xstart,ystart+3*ybreite+3*pitch, xstart+xbreite, ystart+4*ybreite+3*pitch, 0, SEND, "SendString"
+	#MN BACK
+
+
+
+Macro BACK_EVAL:
+	#AT XMAX-xbreite, YMAX-ybreite, XMAX, YMAX, 0, EVAL, "Back"
+ 
+
+TouchMacro ANALOG: ;Analog
+	#AL 0,0
+	#DL
+	#VA 1
+	#ZF CHICAGO14
+	#FZ RED,BLACK
+	#ZL 5,5,"Analog Input 1:"
+	#ZR XMAX-10,5, "Analog Input 2:"
+	#VF 1,SWISS30B
+	#VF 2,SWISS30B
+
+	#IP 3, 10, 80, 1,0,0,250
+	#V+ 1,3
+
+	#BM 0
+	#FB GREEN, BLACK, YELLOW
+	#BO 20, XMAX-35, 80, XMAX-5, YMAX-45, 0, 250, 1
+	#VB 2,20
+
+	#MV 0
+	#MV 10
+	#MN BACK_EVAL
+
+AnalogMacro 0:
+	#VG 1,5,40
+	#VR 1
+AnalogMacro 10:
+	#VG 2,XMAX-10,40
+	#VR 2
+	
+
+TouchMacro IO:
+	#AL 0,0
+	#DL
+	#YA 1
+	#FZ RED,BLACK
+	#ZL 5,5, "Toggle Port"
+	#ZL 5,ystart+ybreite+10, "Input Read:"
+	#FZ WHITE,BLACK
+xstart=10
+xbreite=30
+ystart=50
+ybreite=40
+pitch=5
+	#AK xstart+0*xbreite+0*pitch, ystart, xstart+1*xbreite+0*pitch, ystart+ybreite, PORT1_1, PORT1_2, "1"
+	#AK xstart+1*xbreite+1*pitch, ystart, xstart+2*xbreite+1*pitch, ystart+ybreite, PORT2_1, PORT2_2, "2"
+	#AK xstart+2*xbreite+2*pitch, ystart, xstart+3*xbreite+2*pitch, ystart+ybreite, PORT3_1, PORT3_2, "3"
+	#AK xstart+3*xbreite+3*pitch, ystart, xstart+4*xbreite+3*pitch, ystart+ybreite, PORT4_1, PORT4_2, "4"
+	#AK xstart+4*xbreite+4*pitch, ystart, xstart+5*xbreite+4*pitch, ystart+ybreite, PORT5_1, PORT5_2, "5"
+	#AK xstart+5*xbreite+5*pitch, ystart, xstart+6*xbreite+5*pitch, ystart+ybreite, PORT6_1, PORT6_2, "6"
+	#AK xstart+6*xbreite+6*pitch, ystart, xstart+7*xbreite+6*pitch, ystart+ybreite, PORT7_1, PORT7_2, "7"
+	#AK xstart+7*xbreite+7*pitch, ystart, xstart+8*xbreite+7*pitch, ystart+ybreite, PORT8_1, PORT8_2, "8"
+	
+	#MN BACK_EVAL
+
+TouchMacro PORT1_1:
+	#YW 1,1
+TouchMacro PORT2_1:
+	#YW 2,1
+TouchMacro PORT3_1:
+	#YW 3,1
+TouchMacro PORT4_1:
+	#YW 4,1
+TouchMacro PORT5_1:
+	#YW 5,1
+TouchMacro PORT6_1:
+	#YW 6,1
+TouchMacro PORT7_1:
+	#YW 7,1
+TouchMacro PORT8_1:
+	#YW 8,1
+
+TouchMacro PORT1_2:
+	#YW 1,0
+TouchMacro PORT2_2:
+	#YW 2,0
+TouchMacro PORT3_2:
+	#YW 3,0
+TouchMacro PORT4_2:
+	#YW 4,0
+TouchMacro PORT5_2:
+	#YW 5,0
+TouchMacro PORT6_2:
+	#YW 6,0
+TouchMacro PORT7_2:
+	#YW 7,0
+TouchMacro PORT8_2:
+	#YW 8,0
+
+
+
+
+TouchMacro BEEP:
+	#AL 0,0
+	#DL
+xstart=10
+xbreite=150
+ystart=50
+ybreite=40
+pitch=10
+	#AT xstart,ystart,xstart+xbreite,ystart+ybreite, BEEP_AN, BEEP_OFF, "BEEP"
+	
+	#MN BACK_EVAL
+
+TouchMacro BEEP_AN
+	#YS 1
+TouchMacro BEEP_OFF
+	#YS 0
+
+
+TouchMacro SEND:
+	#AL 0,0
+	#DL
+xstart=10
+xbreite=150
+ystart=50
+ybreite=40
+pitch=10
+	#ZL xstart,ystart+ybreite+10,"Push the button and|the string will be send:|123456"
+	#AT xstart,ystart,xstart+xbreite,ystart+ybreite, 0, SENDSTRING, "Send"
+	#MN BACK_EVAL
+
+TouchMacro SENDSTRING:
+	#SB "123456"
+
+
+xbreite=30
+xstart=10+xbreite/2-5
+ystart=130
+pitch=5
+
+BitMacro 9:
+	#ZL xstart+0*xbreite+0*pitch, ystart, "1"
+BitMacro 10:
+	#ZL xstart+1*xbreite+1*pitch, ystart, "1"
+BitMacro 11:
+	#ZL xstart+2*xbreite+2*pitch, ystart, "1"
+BitMacro 12:
+	#ZL xstart+3*xbreite+3*pitch, ystart, "1"
+BitMacro 13:
+	#ZL xstart+4*xbreite+4*pitch, ystart, "1"
+BitMacro 14:
+	#ZL xstart+5*xbreite+5*pitch, ystart, "1"
+BitMacro 15:
+	#ZL xstart+6*xbreite+6*pitch, ystart, "1"
+BitMacro 16:
+	#ZL xstart+7*xbreite+7*pitch, ystart, "1"
+
+BitMacro 1:
+	#ZL xstart+0*xbreite+0*pitch, ystart, "0"
+BitMacro 2:
+	#ZL xstart+1*xbreite+1*pitch, ystart, "0"
+BitMacro 3:
+	#ZL xstart+2*xbreite+2*pitch, ystart, "0"
+BitMacro 4:
+	#ZL xstart+3*xbreite+3*pitch, ystart, "0"
+BitMacro 5:
+	#ZL xstart+4*xbreite+4*pitch, ystart, "0"
+BitMacro 6:
+	#ZL xstart+5*xbreite+5*pitch, ystart, "0"
+BitMacro 7:
+	#ZL xstart+6*xbreite+6*pitch, ystart, "0"
+BitMacro 8:
+	#ZL xstart+7*xbreite+7*pitch, ystart, "0"

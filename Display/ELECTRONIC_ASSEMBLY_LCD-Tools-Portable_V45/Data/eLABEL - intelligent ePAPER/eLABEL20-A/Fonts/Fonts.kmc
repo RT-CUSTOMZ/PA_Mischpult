@@ -1,0 +1,46 @@
+eLABEL20-A   "Font-Demo V1.0"     ; define eLABEL, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eLABEL on COM/USB
+
+;COM7: 115200			; program eLABEL on COMx with 115200 Baud
+USB: 115200, "9780-3USB"	; use EA 9780-xUSB and program eLABEL with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults (include data)
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>     ; the two dots mean an indirect path (one folder back, like DOS-command)
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+	#ZF FONT4x6
+	#ZL 0, 0, "Font 4x6"
+	#ZF FONT6x8
+	#ZL 0, 7, "Font 6x8"
+	#ZF GENEVA10
+	#ZL 0,15, "Geneva 10"
+	#ZF FONT7x12
+	#ZL 0,24, "Font 7x12"
+	#ZF CHICAGO14
+	#ZL 0,34, "Chicago 14"
+	#ZF SWISS30B
+	#ZL 0,49, "Swiss30"
+	#ZF FONT8x8
+	#ZL 13*8,9*7,"Term 8x8"
+	#ZF BIGZIF57
+	#ZR XMAX,0, "57"

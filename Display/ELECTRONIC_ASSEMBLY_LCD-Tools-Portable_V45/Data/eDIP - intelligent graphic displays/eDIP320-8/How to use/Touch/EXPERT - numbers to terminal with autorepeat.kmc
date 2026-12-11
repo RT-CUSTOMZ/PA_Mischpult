@@ -1,0 +1,266 @@
+eDIP320-8   "Numbers to terminal"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6
+Picture: LOGO, <howtouselogo_230x50.bmp>
+
+SYMBOL = 9
+
+Winfont: SYMBOL, "Symbol",-172,1, 172 + 191, 18 ; import Symbol (Return und Backspace)
+
+;-------------------------------------------------------------------------------
+; Information about macro definition
+; Content:
+; 1. Place ELECTRONIC ASSEMBLY Logo
+; 2. Define the small blue terminal window
+; 3. Define a keypad with numbers 0..9
+; 4. Define 10 touch macros for the touch keys 0..9 (key pressed)
+; 5. Define one touch macro if any touch key 0..9 is released
+; 6. Define 10 process macros for repeat function 
+;-------------------------------------------------------------------------------
+
+; define constants for touchmacros
+Nb1 = 1
+Nb2 = Nb1+1
+Nb3 = Nb2+1
+Nb4 = Nb3+1
+Nb5 = Nb4+1
+Nb6 = Nb5+1
+Nb7 = Nb6+1
+Nb8 = Nb7+1
+Nb9 = Nb8+1
+Nb0 = Nb9+1
+CLEAR=Nb0+1
+RETURN=CLEAR+1
+
+Stop = 20
+
+; define constants for (process)macros
+Pm1 = 1
+Pm2 = Pm1+1
+Pm3 = Pm2+1
+Pm4 = Pm3+1
+Pm5 = Pm4+1
+Pm6 = Pm5+1
+Pm7 = Pm6+1
+Pm8 = Pm7+1
+Pm9 = Pm8+1
+Pm0 = Pm9+1
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;--- Define Terminal for outputs ---
+t_y = 14
+t_x = 5
+lines=20
+column=15
+	#TW t_x,t_y,column,lines, 0		; define t origin width (20 character) and height (7 lines)
+
+	#TE				; Terminal is visibl
+	#TC 1				; Terminal on with flashing cursor
+
+;--- Place Keypad ---
+	#AF SWISS30B		; define font for touchbuttons
+;define some constants to place buttons easily
+;WIDTH = 35
+;HIGHT = 35
+;PITCH = 5
+;XSTART = 320 - 4*WIDTH - PITCH - 5
+;YSTART = 80
+;define some constants to place buttons easily
+xw=35
+yh=xw
+pitch=3
+xs=XPIXEL-4*xw-3*pitch-5
+ys=(t_y-1)*8
+x=xs
+y=ys
+	#AT x,y,x+xw,y+yh, Nb1,Stop, "1"	
+x+=pitch+xw						; while release, touchmacro no. 20 will be executed
+	#AT x,y,x+xw,y+yh, Nb2,Stop, "2"	
+x+=pitch+xw
+	#AT x,y,x+xw,y+yh, Nb3,Stop, "3"
+x+=pitch+xw
+	#AF SYMBOL		; define font for return (Symbol)	
+	#AT x,y,x+xw,y+yh, CLEAR, 0, {AC} ; double click on curly brackets to see string
+														    ; be sure that you selected Font 9 for fontbox
+														    ; just rightclick on fontname and click "Select Font for FontBox" 
+	#AF SWISS30B		; define font for touchbuttons	
+x=xs
+y+=pitch+yh	
+	#AT x,y,x+xw,y+yh, Nb4,Stop, "4"	
+x+=pitch+xw
+	#AT x,y,x+xw,y+yh, Nb5,Stop, "5"	
+x+=pitch+xw
+	#AT x,y,x+xw,y+yh, Nb6,Stop, "6"
+	#AF SYMBOL
+x+=pitch+xw		; define font for return (Symbol)	
+	#AT x,y,x+xw,y+yh, RETURN, 0, {AD}
+	#AF SWISS30B		; define font for touchbuttons
+x=xs
+y+=pitch+yh
+	#AT x,y,x+xw,y+yh, Nb7,Stop, "7"	
+x+=pitch+xw
+	#AT x,y,x+xw,y+yh, Nb8,Stop, "8"	
+x+=pitch+xw
+	#AT x,y,x+xw,y+yh, Nb9,Stop, "9"	
+x+=pitch+xw
+	#AT x,y,x+xw,y+yh, Nb0,Stop, "0"
+
+
+
+
+
+
+;-------------------------------------------------------------------------------
+DelayTime  = 7			; define a constant for DelayTime (autorepeat process) 
+RepeatTime = 1			; define a constant for RepeatTime (autorepeat process) 
+Pronumber = 1
+
+TouchMacro: Nb1
+	#ZT "1"			; sends number "1" to terminal window
+	#MD Pronumber,2, Pm1,Pm1, DelayTime 	; defines a process for autorepeating touchkey "1",
+					; macro process no.1, type is "run cyclical", run from processmacro no.1 to processmacro no.1 (see line 171)
+TouchMacro: Nb2
+	#ZT "2"
+	#MD Pronumber,2, Pm2,Pm2, DelayTime 
+
+TouchMacro: Nb3
+	#ZT "3"
+	#MD Pronumber,2, Pm3,Pm3, DelayTime 
+
+TouchMacro: Nb4
+	#ZT "4"
+	#MD Pronumber,2, Pm4,Pm4, DelayTime 
+
+TouchMacro: Nb5
+	#ZT "5"
+	#MD Pronumber,2, Pm5,Pm5, DelayTime 
+
+TouchMacro: Nb6
+	#ZT "6"
+	#MD Pronumber,2, Pm6,Pm6, DelayTime 
+
+TouchMacro: Nb7
+	#ZT "7"
+	#MD Pronumber,2, Pm7,Pm7, DelayTime 
+
+TouchMacro: Nb8
+	#ZT "8"
+	#MD Pronumber,2, Pm8,Pm8, DelayTime 
+
+TouchMacro: Nb9
+	#ZT "9"
+	#MD Pronumber,2, Pm9,Pm9, DelayTime 
+
+TouchMacro: Nb0
+	#ZT "0"
+	#MD Pronumber,2, Pm0,Pm0, DelayTime 
+TouchMacro: CLEAR
+	#ZT FF
+TouchMacro: RETURN
+	#ZT CR LF
+
+;---------------------------------------------------------------------
+;---- 5. Define one touch macro if any touch key 0..9 is released ----
+;---------------------------------------------------------------------
+
+TouchMacro: Stop
+	#MZ Pronumber,0			; stop autorepeat process (= macro process no. 1) after touchkey release
+
+
+;---------------------------------------------------------
+;---- 6. Define 10 process macros for repeat function ----
+;---------------------------------------------------------
+
+Macro: Pm1
+	#ZT "1"			; sends number "1" to terminal window
+	#MZ Pronumber,RepeatTime		; for macro process no.1 change process time to RepeatTime
+					; (was originally DelayTime)
+
+Macro: Pm2
+	#ZT "2"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm3
+	#ZT "3"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm4
+	#ZT "4"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm5
+	#ZT "5"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm6
+	#ZT "6"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm7
+	#ZT "7"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm8
+	#ZT "8"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm9
+	#ZT "9"
+	#MZ Pronumber,RepeatTime 
+
+Macro: Pm0
+	#ZT "0"
+	#MZ Pronumber,RepeatTime 
+
+
+
+
+
+
+	
+
+
+	
+	
+	
+
+	

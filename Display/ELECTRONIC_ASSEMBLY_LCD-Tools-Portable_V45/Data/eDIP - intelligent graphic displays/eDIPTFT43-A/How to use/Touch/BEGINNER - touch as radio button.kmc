@@ -1,0 +1,65 @@
+eDIPTFT43-A "Touch as Radio Button" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea logo making things easy black.bmp>	; double click to open
+Button 1 <button\RadioButton75x16_0.bmp>,<button\RadioButton75x16_1.bmp>
+
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 122,20,1			; place Picture no. 1
+	#GD 30,120,449,120		; draw a Line
+
+
+;---- Place some buttons as a radio group ----
+
+OriginX = 200				; using a constant makes it more easy to move the group later
+OriginY = 160
+PitchY = 25
+
+	#AF 4								; set font no. 4 for Touch area
+	#FA 8,1							; define color for font
+	#AR 1								; put the following defined touch switches into the group no. 1
+	#AC 1,0,1,1							; use Button 1, no Zoom
+
+	#AJ OriginX,OriginY+0*PitchY,'1',0 "L   Number 1"	; draw Touch switch - this will put a "1" ($31, 49 dec.) into send buffer
+									; the first "L" means "left aligned text"
+	#AJ OriginX,OriginY+1*PitchY,'2',0 "L   Number 2"	; draw Touch switch - this will put a "2" ($32, 50 dec.) into send buffer
+	#AJ OriginX,OriginY+2*PitchY,'3',0 "L   Number 3"	; draw Touch switch - this will put a "3" ($33, 51 dec.) into send buffer
+	#AJ OriginX,OriginY+3*PitchY,'4',0 "L   Number 4"	; draw Touch switch - this will put a "4" ($34, 52 dec.) into send buffer
+
+	#AP '1',1							; preset switch no. 1 to ON

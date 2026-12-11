@@ -1,0 +1,570 @@
+TOUCHMAKRO: TmTouch
+  #LB $38,$0C,$06, $80+$00	; Init + Cursor auf 1. Zeile setzen
+  #LD "  touch-demo    "
+
+  #MN MnClrReturn2HauptMenu
+x=190 
+  #FG WEISS,TRANSPARENT
+  #RI x,40,319,50
+  #GR x,40,319,182
+  #GD 0,182,x,182
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT
+  #ZC x+65,42,"Touch-Demo"
+
+  #ZF Font6x8
+  #FZ WEISS,TRANSPARENT
+  #ZY 1
+  #ZL x+6, 58,"- comfortable / easy|  touch-functions"
+  #ZL x+6, 80,"- free position"
+  #ZL x+6, 92,"- switch-, push- and|  radio-buttons"
+  #ZL x+6,114,"- use Bitmaps as|  buttons"
+  #ZL x+6,136,"- bargraph as input"
+  #ZL x+6,148,"- automatic buzzer"
+  #ZL x+6,160,"- automatic invert"
+
+  #AQ 0
+  #FB MAGENTA,SCHWARZ,GELB
+  #BO 1, x-32,40,x-11,172, 0,200, 1,4
+  #BA 1,100
+  #AB 1
+
+  #MN MnMakeColMenu
+  #MN MnMakeTastForm
+
+  #AF CHICAGO16
+  #FA GELB+SOLID, TRANSPARENT
+  #AJ 245,185, ButCheckSW75, TmSumEin, TmSumAus, "  Summer"
+  #AJ 245,202, ButCheckSW75, TmInvEin, TmInvAus, "Invers"
+  #AP TmSumEin,1
+  #AP TmInvEin,1
+  #AS EIN
+  #AI EIN
+  
+  #AP TmColSol1Ein,1
+  #AP TmColSol3Ein,1
+  #FE SCHWARZ+SOLID, MAGENTA, SCHWARZ+SOLID, GELB
+  #FA BLAU, TRANSPARENT
+  #AE 17
+  #MN MnMakeZifBlock
+  #ZF BIGZIF57
+  #FZ CYAN,SCHWARZ
+
+;----------------------------------------------------------------------------
+
+TouchMakro: TmColSol1Ein
+	#FE CHANGEATTRIBUT+SOLID, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+TouchMakro: TmColSol1Aus
+	#FE CHANGEATTRIBUT+0, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+TouchMakro: TmColSol2Ein
+	#FE NOCHANGE, CHANGEATTRIBUT+SOLID, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+TouchMakro: TmColSol2Aus
+	#FE NOCHANGE, CHANGEATTRIBUT+0, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+TouchMakro: TmColSol3Ein
+	#FE NOCHANGE, NOCHANGE, CHANGEATTRIBUT+SOLID, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+TouchMakro: TmColSol3Aus
+	#FE NOCHANGE, NOCHANGE, CHANGEATTRIBUT+0, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+	
+TouchMakro: TmColSol4Ein
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGEATTRIBUT+SOLID
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+TouchMakro: TmColSol4Aus
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGEATTRIBUT+0
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+TouchMakro: TmColSolTEin
+	#FA CHANGEATTRIBUT+SOLID, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+TouchMakro: TmColSolTAus
+	#FA CHANGEATTRIBUT+0, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+;----------------------------------------------------------------------------
+
+TouchMakro: TmSumEin
+	#AS EIN
+TouchMakro: TmSumAus
+	#AS AUS
+
+TouchMakro: TmInvEin
+	#AI EIN
+TouchMakro: TmInvAus
+	#AI AUS
+
+;----------------------------------------------------------------------------
+
+ZIFX = 0
+ZIFY = 76
+
+TouchMakro: TmTouchZif0
+  #ZL ZIFX,ZIFY,'0'
+
+TouchMakro: TmTouchZif1
+  #ZL ZIFX,ZIFY,'1'
+
+TouchMakro: TmTouchZif2
+  #ZL ZIFX,ZIFY,'2'
+
+TouchMakro: TmTouchZif3
+  #ZL ZIFX,ZIFY,'3'
+
+TouchMakro: TmTouchZif4
+  #ZL ZIFX,ZIFY,'4'
+
+TouchMakro: TmTouchZif5
+  #ZL ZIFX,ZIFY,'5'
+
+TouchMakro: TmTouchZif6
+  #ZL ZIFX,ZIFY,'6'
+
+TouchMakro: TmTouchZif7
+  #ZL ZIFX,ZIFY,'7'
+
+TouchMakro: TmTouchZif8
+  #ZL ZIFX,ZIFY,'8'
+
+TouchMakro: TmTouchZif9
+  #ZL ZIFX,ZIFY,'9'
+
+;----------------------------------------------------------------------------
+
+TouchMakro: TmTastForm01
+	#MN MnClrZifBlock
+	#AE 1
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm02
+	#MN MnClrZifBlock
+	#AE 2
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm03
+	#MN MnClrZifBlock
+	#AE 3 
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm04
+	#MN MnClrZifBlock
+	#AE 4
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm05
+	#MN MnClrZifBlock
+	#AE 5
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm06
+	#MN MnClrZifBlock
+	#AE 6
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm07
+	#MN MnClrZifBlock
+	#AE 7
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm08
+	#MN MnClrZifBlock
+	#AE 8
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm09
+	#MN MnClrZifBlock
+	#AE 9
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm10
+	#MN MnClrZifBlock
+	#AE 10
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm11
+	#MN MnClrZifBlock
+	#AE 11
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm12
+	#MN MnClrZifBlock
+	#AE 12
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm13
+	#MN MnClrZifBlock
+	#AE 13 
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm14
+	#MN MnClrZifBlock
+	#AE 14
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm15
+	#MN MnClrZifBlock
+	#AE 15
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm16
+	#MN MnClrZifBlock
+	#AE 16
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm17
+	#MN MnClrZifBlock
+	#AE 17
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm18
+	#MN MnClrZifBlock
+	#AE 18
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm19
+	#MN MnClrZifBlock
+	#AE 19
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm20
+	#MN MnClrZifBlock
+	#AE 20
+	#MN MnMakeZifBlock
+
+;-------------------------------------------------------------------------------
+
+MenuMakro: MmCol1Farbe0
+	#FE CHANGECOLOR+0, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol1Farbe1
+	#FE CHANGECOLOR+1, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol1Farbe2
+	#FE CHANGECOLOR+2, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol1Farbe3
+	#FE CHANGECOLOR+3, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol1Farbe4
+	#FE CHANGECOLOR+4, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol1Farbe5
+	#FE CHANGECOLOR+5, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol1Farbe6
+	#FE CHANGECOLOR+6, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol1Farbe7
+	#FE CHANGECOLOR+7, NOCHANGE, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+MenuMakro: MmCol2Farbe0
+	#FE NOCHANGE, CHANGECOLOR+0, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol2Farbe1
+	#FE NOCHANGE, CHANGECOLOR+1, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol2Farbe2
+	#FE NOCHANGE, CHANGECOLOR+2, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol2Farbe3
+	#FE NOCHANGE, CHANGECOLOR+3, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol2Farbe4
+	#FE NOCHANGE, CHANGECOLOR+4, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol2Farbe5
+	#FE NOCHANGE, CHANGECOLOR+5, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol2Farbe6
+	#FE NOCHANGE, CHANGECOLOR+6, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol2Farbe7
+	#FE NOCHANGE, CHANGECOLOR+7, NOCHANGE, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+MenuMakro: MmCol3Farbe0
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+0, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol3Farbe1
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+1, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol3Farbe2
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+2, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol3Farbe3
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+3, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol3Farbe4
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+4, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol3Farbe5
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+5, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol3Farbe6
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+6, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol3Farbe7
+	#FE NOCHANGE, NOCHANGE, CHANGECOLOR+7, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+MenuMakro: MmCol4Farbe0
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+0
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol4Farbe1
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+1
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol4Farbe2
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+2
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol4Farbe3
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+3
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol4Farbe4
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+4
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol4Farbe5
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+5
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol4Farbe6
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+6
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmCol4Farbe7
+	#FE NOCHANGE, NOCHANGE, NOCHANGE, CHANGECOLOR+7
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+MenuMakro: MmColTFarbe0
+	#FA CHANGECOLOR+0, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmColTFarbe1
+	#FA CHANGECOLOR+1, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmColTFarbe2
+	#FA CHANGECOLOR+2, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmColTFarbe3
+	#FA CHANGECOLOR+3, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmColTFarbe4
+	#FA CHANGECOLOR+4, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmColTFarbe5
+	#FA CHANGECOLOR+5, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmColTFarbe6
+	#FA CHANGECOLOR+6, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+MenuMakro: MmColTFarbe7
+	#FA CHANGECOLOR+7, NOCHANGE
+	#MN MnClrZifBlock
+	#MN MnMakeZifBlock
+
+;-------------------------------------------------------------------------------
+
+Makro: MnMakeZifBlock
+	#AF FONT8x16
+	#AZ 2,1
+ZBX = 44
+ZBY = 38
+ZBB = 36
+ZBH = ZBB
+ZBA = 3
+	#AT ZBX+0*ZBB, ZBY+0*ZBH, ZBX+1*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif1, 0, "1"	
+	#AT ZBX+1*ZBB, ZBY+0*ZBH, ZBX+2*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif2, 0, "2"	
+	#AT ZBX+2*ZBB, ZBY+0*ZBH, ZBX+3*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif3, 0, "3"	
+	
+	#AT ZBX+0*ZBB, ZBY+1*ZBH, ZBX+1*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif4, 0, "4"	
+	#AT ZBX+1*ZBB, ZBY+1*ZBH, ZBX+2*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif5, 0, "5"	
+	#AT ZBX+2*ZBB, ZBY+1*ZBH, ZBX+3*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif6, 0, "6"	
+
+	#AT ZBX+0*ZBB, ZBY+2*ZBH, ZBX+1*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif7, 0, "7"	
+	#AT ZBX+1*ZBB, ZBY+2*ZBH, ZBX+2*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif8, 0, "8"	
+	#AT ZBX+2*ZBB, ZBY+2*ZBH, ZBX+3*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif9, 0, "9"	
+
+	#AT ZBX+1*ZBB, ZBY+3*ZBH, ZBX+2*ZBB-ZBA, ZBY+4*ZBH-ZBA, TmTouchZif0, 0, "0"	
+	#AZ 1,1
+
+Makro: MnClrZifBlock
+	#AL TmTouchZif0, 0	
+	#AL TmTouchZif1, 0	
+	#AL TmTouchZif2, 0	
+	#AL TmTouchZif3, 0	
+	#AL TmTouchZif4, 0	
+	#AL TmTouchZif5, 0	
+	#AL TmTouchZif6, 0	
+	#AL TmTouchZif7, 0	
+	#AL TmTouchZif8, 0	
+	#AL TmTouchZif9, 0	
+
+
+Makro: MnMakeTastForm
+	#ZF GENEVA12
+	#FZ GELB,TRANSPARENT
+	#ZC 90,181, "choose an frametype"
+	#FE SCHWARZ,WEISS,SCHWARZ,WEISS
+B=21
+H=B
+A=3
+X=0
+Y=194
+	#AE 1
+	#AT X,Y,X+B,Y+H, TmTastForm01,0, ""
+X=X+B+A
+	#AE 2
+	#AT X,Y,X+B,Y+H, TmTastForm02,0, ""
+X=X+B+A
+	#AE 3
+	#AT X,Y,X+B,Y+H, TmTastForm03,0, ""
+X=X+B+A
+	#AE 4
+	#AT X,Y,X+B,Y+H, TmTastForm04,0, ""
+X=X+B+A
+	#AE 5
+	#AT X,Y,X+B,Y+H, TmTastForm05,0, ""
+X=X+B+A
+	#AE 6
+	#AT X,Y,X+B,Y+H, TmTastForm06,0, ""
+X=X+B+A
+	#AE 7
+	#AT X,Y,X+B,Y+H, TmTastForm07,0, ""
+X=X+B+A
+	#AE 8
+	#AT X,Y,X+B,Y+H, TmTastForm08,0, ""
+X=X+B+A
+	#AE 9
+	#AT X,Y,X+B,Y+H, TmTastForm09,0, ""
+X=X+B+A
+	#AE 10
+	#AT X,Y,X+B,Y+H, TmTastForm10,0, ""
+X=0
+Y=Y+H+A
+	#AE 11
+	#AT X,Y,X+B,Y+H, TmTastForm11,0, ""
+X=X+B+A
+	#AE 12
+	#AT X,Y,X+B,Y+H, TmTastForm12,0, ""
+X=X+B+A
+	#AE 13
+	#AT X,Y,X+B,Y+H, TmTastForm13,0, ""
+X=X+B+A
+	#AE 14
+	#AT X,Y,X+B,Y+H, TmTastForm14,0, ""
+X=X+B+A
+	#AE 15
+	#AT X,Y,X+B,Y+H, TmTastForm15,0, ""
+X=X+B+A
+	#AE 16
+	#AT X,Y,X+B,Y+H, TmTastForm16,0, ""
+X=X+B+A
+	#AE 17
+	#AT X,Y,X+B,Y+H, TmTastForm17,0, ""
+X=X+B+A
+	#AE 18
+	#AT X,Y,X+B,Y+H, TmTastForm18,0, ""
+X=X+B+A
+	#AE 19
+	#AT X,Y,X+B,Y+H, TmTastForm19,0, ""
+X=X+B+A
+	#AE 20
+	#AT X,Y,X+B,Y+H, TmTastForm20,0, ""
+
+Makro: MnMakeColMenu
+	#AF CHICAGO16
+	#AZ 1,1
+	#AE 1
+	#FE SCHWARZ,GELB,BLAU,BLAU
+	#FA GELB,TRANSPARENT
+	#FN SCHWARZ,BLAU,GELB
+	#FG GELB+SOLID,TRANSPARENT
+	#NF CHICAGO16
+X=0
+Y=0
+B=60
+H=16
+XA=5
+YA=1
+SA=3
+SH=15+YA
+	#AM X,Y,X+B,Y+H, 0,0,MmCol1Farbe0, "Edge|\SBlack|\L\7Blue|\S\2Red|\3Green|\4Magenta|\5Cyan|\L\6Yellow|\7White"
+	#AJ X+SA,Y+H+YA, ButCheckSW60, TmColSol1Ein, TmColSol1Aus, "\S SOLID"
+	#GD X,Y+H,X,Y+H+SH
+	#GW X+B,Y+H+SH
+	#GW X+B,Y+H
+X=X+B+XA
+	#AM X,Y,X+B,Y+H, 0,0,MmCol2Farbe0, "Border1|\SBlack|\L\7Blue|\S\2Red|\3Green|\4Magenta|\5Cyan|\L\6Yellow|\7White"
+	#AJ X+SA,Y+H+YA, ButCheckSW60, TmColSol2Ein, TmColSol2Aus, "\S SOLID"
+	#GD X,Y+H,X,Y+H+SH
+	#GW X+B,Y+H+SH
+	#GW X+B,Y+H
+X=X+B+XA
+	#AM X,Y,X+B,Y+H, 0,0,MmCol3Farbe0, "Border2|\SBlack|\L\7Blue|\S\2Red|\3Green|\4Magenta|\5Cyan|\L\6Yellow|\7White"
+	#AJ X+SA,Y+H+YA, ButCheckSW60, TmColSol3Ein, TmColSol3Aus, "\S SOLID"
+	#GD X,Y+H,X,Y+H+SH
+	#GW X+B,Y+H+SH
+	#GW X+B,Y+H
+X=X+B+XA
+	#AM X,Y,X+B,Y+H, 0,0,MmCol4Farbe0, "Fill|\SBlack|\L\7Blue|\S\2Red|\3Green|\4Magenta|\5Cyan|\L\6Yellow|\7White"
+	#AJ X+SA,Y+H+YA, ButCheckSW60, TmColSol4Ein, TmColSol4Aus, "\S SOLID"
+	#GD X,Y+H,X,Y+H+SH
+	#GW X+B,Y+H+SH
+	#GW X+B,Y+H
+X=X+B+XA
+	#AM X,Y,X+B,Y+H, 0,0,MmColTFarbe0, "Text|\SBlack|\L\7Blue|\S\2Red|\3Green|\4Magenta|\5Cyan|\L\6Yellow|\7White"
+	#AJ X+SA,Y+H+YA, ButCheckSW60, TmColSolTEin, TmColSolTAus, "\S SOLID"
+	#GD X,Y+H,X,Y+H+SH
+	#GW X+B,Y+H+SH
+	#GW X+B,Y+H

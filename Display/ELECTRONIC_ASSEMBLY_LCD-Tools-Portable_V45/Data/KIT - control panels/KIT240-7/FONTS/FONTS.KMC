@@ -1,0 +1,70 @@
+KIT240-7   "Font-Demo V1.0"     ; define KIT, "Projectname" max. 30 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $9E
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+;------------------------------------------------------------------------------
+; Fonts einbinden
+
+FONT4x6 = 1
+FONT5x6 = 2
+FONT6x8 = 3
+FONT8x8 = 4
+FONT8x16= 5
+FONT7x12= 6
+KYR6x8  = 7
+KYR8x16 = 8
+
+Font: FONT4x6,  32, 95  INTERN4x6
+Font: FONT5x6,  32,158  INTERN5x6
+Font: FONT6x8,  32,158  INTERN6x8
+Font: FONT8x8,  32,158  INTERN8x8
+Font: FONT8x16, 32,158  INTERN8x16
+;Font: FONT7x12, 32,158  INTERN7x12
+
+PATH: <..\..\FONTS\>
+
+;Font: KYR6x8   <6X8KYR.FXT>
+;Font: KYR8x16  <8X16KYR.FXT>
+
+;------------------------------------------------------------------------------
+
+Makro: 0				; Makro Nr. 0 = Power-On/Reset Makro
+	#QC AUS				; Cursor unsichtbar
+	#MN 1				; Makro Nr.1 starten
+
+Makro: 1
+	#F FONT4x6,1,1			; Font 4x6, normale Breite und Höhe
+	#ZL 0,0,'KLEIN'			; Achtung: 4x6 Font hat nur GROSSBUCHSTABEN
+
+	#F FONT5x6,1,1			; Font 5x6, normale Breite und Höhe
+	#ZL 0,10,'Mini'
+
+	#F FONT6x8,1,1			; Font 6x8, normale Breite und Höhe
+	#ZL 0,20,'Normal'			; Font 5x6, normale Breite und Höhe
+
+
+	#F FONT8x8,1,1			; Font 8x8, normale Breite und Höhe
+	#ZL 0,32,'Fett'
+
+	#F FONT8x16,1,1			; Font 8x16, normale Breite und Höhe
+	#ZL 0,43,'Gross'
+
+	#F FONT8x16,8,8			; Font 8x16, 8-fache Breite und 8-fache Höhe
+	#ZR 239,0,'BIG'

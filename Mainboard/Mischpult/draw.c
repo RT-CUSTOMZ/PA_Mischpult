@@ -267,7 +267,7 @@ _Bool draw_dmx_menu(void)
 		eDIP_AJ(60,185,25,211,0,"",0);		//External DMX Button Graphic
 		eDIP_AJ(225,185,27,214,0,"",0);		//Work Light Button Graphic
 		eDIP_AR(0);								//End Button Group 2
-		eDIP_AJ(115,185,26,212,213,"",0);		//Output select (former Sound 2 Light): inverted = colors to Strobe output
+		eDIP_AJ(115,185,26,212,213,"",0);		//Scope Group / Global: inverted = Global, Link colors and effects on the whole DMX universe
 		eDIP_AJ(170,185,39,232,233,"",0);		//Link Button Graphic
 
 		eDIP_AP(pushed_dmx,1);					//Invert active DMX source
@@ -275,8 +275,8 @@ _Bool draw_dmx_menu(void)
 		if(selected_linked){
 			 eDIP_AP(232,1);		//Invert linked function if selected
 		}
-		if(dmx_compose_get_target() == DMX_OUT_STROBE){
-			 eDIP_AP(212,1);		//Invert output select if colors go to the Strobe output
+		if(dmx_compose_get_scope() == DMX_SCOPE_GLOBAL){
+			 eDIP_AP(212,1);		//Invert scope button for Global
 		}
 			
 		eDIP_UI(5,20,28);						//Draw Brightness Bar Graphic

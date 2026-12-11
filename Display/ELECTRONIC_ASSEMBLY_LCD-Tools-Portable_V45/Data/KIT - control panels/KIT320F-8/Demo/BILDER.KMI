@@ -1,0 +1,61 @@
+;------------------------------------------------------------------------------
+;Bilder einbinden
+
+PATH: <..\..\BITMAPS\color\>
+
+Escher9_15 = 1
+Picture:  Escher9_15 <ESCHER_9_15.BMP>
+
+
+PATH: <..\..\BITMAPS\monochrome\>
+
+BStift = 2
+Picture:  BStift   <Stift.BMP>
+
+BStop =  3
+Picture:  BStop    <STOP.BMP>
+
+BTel = 4
+Picture:  BTel     <TEL.BMP>
+
+BThermo = 5
+Picture:  BThermo  <THERMO.BMP>
+
+BFingerK = 6
+Picture:  BFingerK <FINGERLO.BMP>
+
+BFingerG = 7
+Picture:  BFingerG <FINGER.BMP>
+
+BEA2 = 8
+Picture:  BEA2     <EA2.BMP>
+
+BIOPort = 9
+Picture:  BIOPort  <IOPORT.BMP>
+
+PFEIL = 10
+PICTURE:  PFEIL    <pfeil.bmp>
+
+;------------------------------------------------------------------------------
+; zus„tzliche Rahmen einbinden max. 20 (BorderNr. 21..40)
+
+PATH: <..\..\BITMAPS\color\border\>
+
+BORDER: 21  <border21.BMP> 
+BORDER: 22  <border22.BMP> 
+BORDER: 23  <border23.BMP> 
+BORDER: 24  <border24.BMP> 
+BORDER: 25  <border25.BMP> 
+
+;------------------------------------------------------------------------------
+; Buttons einbinden
+
+PATH: <..\..\BITMAPS\color\button\>
+
+ButRadioSW75 = 1
+BUTTON:  ButRadioSW75  <RadioBlack75x15_1.bmp>,<RadioBlack75x15_0.bmp>
+
+ButCheckSW75 = 2
+BUTTON:  ButCheckSW75  <CheckBlack75x15_1.bmp>,<CheckBlack75x15_0.bmp>
+ButCheckSW60 = 3
+BUTTON:  ButCheckSW60  <CheckBlack60x15_1.bmp>,<CheckBlack60x15_0.bmp>

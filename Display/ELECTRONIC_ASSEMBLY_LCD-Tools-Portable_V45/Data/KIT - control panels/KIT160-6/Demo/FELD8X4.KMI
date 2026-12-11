@@ -1,0 +1,38 @@
+; Feldnummern Konstanten für das Touchpanel 8x4
+; Aufbau: 'F' + Spaltennummmer (1..8) + Zeilennummer (1..4)
+
+F11 =  1
+F21 =  2
+F31 =  3
+F41 =  4 
+F51 =  5
+F61 =  6
+F71 =  7
+F81 =  8
+
+F12 =  9
+F22 = 10
+F32 = 11
+F42 = 12 
+F52 = 13
+F62 = 14
+F72 = 15
+F82 = 16
+
+F13 = 17
+F23 = 18
+F33 = 19
+F43 = 20 
+F53 = 21
+F63 = 22
+F73 = 23
+F83 = 24
+
+F14 = 25
+F24 = 26
+F34 = 27
+F44 = 28 
+F54 = 29
+F64 = 30
+F74 = 31
+F84 = 32

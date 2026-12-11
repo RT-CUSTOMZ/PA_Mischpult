@@ -1,0 +1,135 @@
+TouchMakro: TmFont
+	#MN MnClrReturn2HauptMenu
+
+x1=0
+y1=0
+x2=122
+y2=YMAX
+	#RR x1,y1,x2,y2, 13
+	#ZF CHICAGO14
+	#ZV SET
+	#ZC (x2-x1)/2,y1+1,"Font-Demo"
+	#GR x1,y1+15,x2,y1+15
+
+h1=12
+h2=21
+x=x1+5
+y=y1+17
+	#ZF GENEVA10
+      	#ZV REPLACE
+	#ZL x,y,"- 4 monospaced and|  4 proportional fonts"
+y=y+h2	
+	#ZL x,y,"- 16 user defined fonts"
+y=y+h1	
+	#ZL x,y,"- up to 4x zoom"
+y=y+h1	
+	#ZL x,y,"- 90° turn, vertical"
+	#ZW 1
+	#ZL x+102,y+7,"Text"
+	#ZW 0
+y=y+h1	
+	#ZL x,y,"- blinkattributes:|  ~blinking~ and @inverse@"
+y=y+h2
+	#ZL x,y,"- graphic modes:|  or, delete, exor,|  inverse, replace"
+	
+	#MD 1,2,MnZoom1,MnZoom13,1
+
+	;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-----------------------------------------------------------------------------
+; Animiertes A Zoom 1 bis Zoom 8
+
+PauseKurz = 1
+PauseLang = 10
+x=185
+y=60
+
+MAKRO: MnZoom1
+  #ZF FONT4x6
+  #ZZ 1,1
+  #ZV REPLACE
+  #ZW 0
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseLang
+
+MAKRO: MnZoom2
+  #ZF GENEVA10
+y=y-2
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom3
+  #ZF CHICAGO14
+y=y-3
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom4
+   #ZZ 2,2
+y=y-6
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom5
+  #ZZ 3,3
+y=y-6
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom6
+  #ZZ 4,4
+y=y-6
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseLang
+
+MAKRO: MnZoom7
+  #ZV INVERS
+  #ZC x,y,'EDIP'
+  #ZZ 4,4
+  #ZW 1
+x=130
+y=60 
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseLang
+
+MAKRO: MnZoom8
+  #ZC x,y,'EDIP'
+  #ZZ 3,3
+x=x+6
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom9
+  #ZC x,y,'EDIP'
+  #ZZ 2,2
+x=x+6
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom10
+  #ZC x,y,'EDIP'
+  #ZZ 1,1
+x=x+6
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom11
+  #ZC x,y,'EDIP'
+  #ZF GENEVA10
+x=x+2
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseKurz
+
+MAKRO: MnZoom12
+  #ZC x,y,'EDIP'
+  #ZF FONT4x6
+x=x+2
+  #ZC x,y,'EDIP'
+  #MZ 1,PauseLang
+
+MAKRO: MnZoom13
+  #ZC x,y,'EDIP'
+  #MZ 1,1

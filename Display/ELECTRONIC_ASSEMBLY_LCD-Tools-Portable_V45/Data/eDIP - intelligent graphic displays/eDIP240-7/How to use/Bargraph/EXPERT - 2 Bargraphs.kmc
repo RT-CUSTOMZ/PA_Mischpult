@@ -1,0 +1,71 @@
+eDIP240-7 "2 Bargraphs" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+Simulation			; simulate eDIP240-7 on PC
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier to use
+Picture: 6 <howtouselogo1.bmp>
+
+;-------------------------------------------------------------------------------
+;define stringconstant
+!BAR_TOUCH! = "2 Bargraphs adjusted by touch"
+
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO  ;place picture in the middle of the screen
+
+	#ZF CHICAGO14				; set Textfont to Chicago14 (same as #ZF 5)
+ys = 35 ; set start of y value (used as start for bargraph also)
+	#ZL 0,ys,!BAR_TOUCH!	; Place text
+
+
+;---- Place a bargraph no. 1 ----
+Bar_hor = 1
+Bar_ver = 2
+ye = 120
+	#BR Bar_hor,10,100,200,ye,0,100,1,5	; define bargraph no. 1 with size, value and type
+	#BA Bar_hor,57				; actualize bargraph no. 1 value
+	#AB Bar_hor					; define bargraph no. 1 to be adjusted by the touch
+
+;---- Place another bargraph no. 2 ----
+par=STRING_P(1,1,0,0) ; string parameter
+x=STRING_W(!BAR_TOUCH!, par, CHICAGO14)+10
+	#BO Bar_ver,x,ys,XMAX,ye,0,100,1,3	; define bargraph no. 2 with size, value and type
+	#BA Bar_ver,38				; actualize bargraph no. 2 value
+	#AB Bar_ver					; define bargraph no. 2 to be adjusted by the touch

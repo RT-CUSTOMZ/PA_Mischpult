@@ -1,0 +1,149 @@
+eDIP240-7   "Keypad"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+Simulation			; simulate eDIP240-7 on PC
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier
+Picture: LOGO <howtouselogo1.bmp>
+
+;-------------------------------------------------------------------------------
+;define constants for touchmacros
+Mn1 = 1
+Mn2 = Mn1+1
+Mn3 = Mn2+1
+Mn4 = Mn3+1
+Mn5 = Mn4+1
+Mn6 = Mn5+1
+Mn7 = Mn6+1
+Mn8 = Mn7+1
+Mn9 = Mn8+1
+Mn10= Mn9+1
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+pic_x = 30
+pic_y = 0
+	#UI pic_x, pic_y, LOGO
+;	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;--- Place Keypad ---
+	#AF CHICAGO14		; define font for touchbuttons
+;define some constants to place buttons easily
+pitch = 5 ; distance beween buttons
+xw = 25  ; x-width of buttons
+xe = XMAX ; end of keypad
+xs = xe-3*xw-2*pitch ; calculated x-width
+yh = xw 
+ye=YMAX
+ys=ye-4*yh-3*pitch
+x=xs
+y=ys
+
+	#AT x, y, x+xw,y+yh, Mn1, 0, "1"	
+x+=xw+pitch
+	#AT x, y, x+xw,y+yh, Mn2, 0, "2"	
+x+=xw+pitch
+	#AT x, y, x+xw,y+yh, Mn3, 0, "3"	
+x=xs
+y+=yh+pitch
+	#AT x, y, x+xw,y+yh, Mn4, 0, "4"	
+x+=xw+pitch
+	#AT x, y, x+xw,y+yh, Mn5, 0, "5"	
+x+=xw+pitch
+	#AT x, y, x+xw,y+yh, Mn6, 0, "6"
+x=xs
+y+=yh+pitch
+	#AT x, y, x+xw,y+yh, Mn7, 0, "7"	
+x+=xw+pitch
+	#AT x, y, x+xw,y+yh, Mn8, 0, "8"	
+x+=xw+pitch
+	#AT x, y, x+xw,y+yh, Mn9, 0, "9"
+x=xs
+y+=yh+pitch
+;	#AT x, y, x+xw,y+yh, 0, 0, ""	
+x+=xw+pitch
+	#AT x, y, x+xw,y+yh, Mn10, 0, "0"	
+x+=xw+pitch
+;	#AT x, y, x+xw,y+yh, 0, 0, ""
+	
+	;define Fonts for Touchmacros (because using the same in all touchmacros
+	#ZF BIGZIF57		; define Font
+
+
+;-------------------------------------------------------------------------------
+;Show the numbers which are pressed
+x=pic_x+PICTURE_W(LOGO)/2 ; calculate middle of logo and write number center alligned beneath it
+y=45
+TouchMacro: Mn1
+	#ZC x,y, "1"	; write number
+TouchMacro: Mn2
+	#ZC x,y, "2"	; write number
+TouchMacro: Mn3
+	#ZC x,y, "3"	; write number
+TouchMacro: Mn4
+	#ZC x,y, "4"	; write number
+TouchMacro: Mn5
+	#ZC x,y, "5"	; write number
+TouchMacro: Mn6
+	#ZC x,y, "6"	; write number
+TouchMacro: Mn7
+	#ZC x,y, "7"	; write number
+TouchMacro: Mn8
+	#ZC x,y, "8"	; write number
+TouchMacro: Mn9
+	#ZC x,y, "9"	; write number
+TouchMacro: Mn10
+	#ZC x,y, "0"	; write number
+
+	
+
+
+
+
+
+
+	
+
+
+	
+	
+	
+
+	

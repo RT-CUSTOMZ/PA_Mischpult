@@ -1,0 +1,92 @@
+eDIP320-8   "Fonts"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo_230x50.bmp>
+
+
+PATH: <..\..\..\FONTS\>
+
+GENEVA10  = 4
+CHICAGO14 = 5
+SWISS30B  = 6
+
+Font: GENEVA10,  <GENEVA10.FXT>
+Font: CHICAGO14, <CHICAG14.FXT>
+Font: SWISS30B,  <SWISS30B.FXT>
+
+; define Winfonts and create overview-file
+ExportWinFont: 1	; export all following WinFonts as *.fxt and save to the project folder
+ExportOverview: 1	; export all following WinFonts as BMP-File and save to the project folder
+WinFont: 8, "Arial",0,0, 32,255, 14	; doubleclick 'fontname' to edit
+WinFont: 9, "Arial",204,0, 32,255, 18
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+
+	#UI 40,0,6			; place logo
+
+;--- Place font examples---
+	#ZF CHICAGO14			; use font 5 (Chicago 14)
+					; same as #ZF 4 (see default_font line 10)
+	#ZZ 1,1			; set font zoom factor to 1(x-axses), 1(y-axes) (default)
+	#ZB 1				; text flashes
+	#ZL 100,210, "Blink on!"		; place text left justified
+	#ZB 2				; text flashes inversly
+	#ZR 270,210, "Invers!"	; place text right aligned
+	#ZB 0				; blink off
+	#ZF SWISS30B			; use font 6 (SWISS 30 B)
+	#ZW 1				; change textangle to 90°
+	#ZL 10,150, "Angle"		; place text
+	#ZW 0				; change textangle back to 0°
+	#ZF 8				; use Windowsfont arial (see line 48)
+	#ZC 190,60, "Hello world"	; place text center aligned
+	#ZF 9				; switch to cyrillic font
+	#ZC 160,120, {CFD0C8C2C5D282},'|',{20CAC0CA20C4C5CBC03F} ; character table: see file "Font9_Arial_RUSSIAN_N_32-255_48.bmp"
+								  ; double click between the curly brackets to open EditBox for fonts
+								  ; use mouse to select characters
+								  ; You have to select Font no.9 for EditBox to see the characters correctly
+								  ; by clicking right on the Fontname and "Select Font for EditBox"
+
+	
+
+
+	
+	
+	
+
+	

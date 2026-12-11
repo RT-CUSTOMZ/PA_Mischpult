@@ -1,0 +1,109 @@
+eDIPTFT57-A   "Using Clipboard"     ; define eDIP240-7, "Projectname" max. 30 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+;Include Pictures
+Path <..\..\..\bitmaps\color\>
+LOGO = 1 ; using constants makes it easier
+Picture: LOGO <ea logo making things easy black.bmp>	; double click to open
+
+;-------------------------------------------------------------------------------
+;define constants for bargraph numbers
+ST1 = 1
+ST2 = ST1+1
+ST3 = ST2+1
+
+RES = 100
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+yoff = 20
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+	
+	; define touchbuttons
+	#AF CHICAGO14
+xs = 490
+xb = 150
+ys = 150
+pitch = 5
+yh = (YPIXEL-pitch*3-2*ys-30)/4
+y=ys
+	#AT xs,y,xs+xb,y+yh,ST1,0,"Step 1"
+y+=yh+pitch
+	#AT xs,y,xs+xb,y+yh,ST2,0,"Step 2"
+y+=yh+pitch
+	#AT xs,y,xs+xb,y+yh,ST3,0,"Step 3"
+y+=yh+pitch
+	#AT xs,y,xs+xb,y+yh,RES,0,"CReset" ;C0center alligned, neccessayry, because R is used as right justified
+
+
+TouchMacro: ST1 ; Step one, draw something
+	#GD 0,50,10,67 
+	#GW 40,90
+	#GW 60,120
+	#GW 190, 310
+	#GW xs-5, YMAX-5
+	;drawing lines finished
+	#CB ; save display contents
+
+	
+
+TouchMacro: ST2 ; step two, write a string on the screen
+		  ; the string is not seen by user, because #DC of step 1.
+		  ; Useful to show big pictures
+	#ZL 5,300,"This text is written|within Step 2"
+	
+
+TouchMacro: ST3 ; step three, restore display content
+	#CR ; restore clipboard content
+
+TouchMacro: RES
+	#AL 0,0 	  ; delete touchbuttons
+	#DL 		  ; clear display
+	#MN MnAutoStart ; call start up macro
+
+
+
+
+
+
+
+
+
+

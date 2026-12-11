@@ -1,0 +1,151 @@
+KIT320F-8   "Analog Fadenkreuz V1.0"     ; define KIT, "Projectname" max. 40 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Ger‰temanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes f¸r Zeichenketten definieren
+
+'Ä' = 128
+'‰ˆ¸ƒ÷‹ﬂ' = $84,$94,$81, $8E,$99,$9A, $E1
+
+'∞' = $F8
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+UPDATE = 2
+
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+;------------------------------------------------------------------------------
+; Konstanten f¸r Farben definieren
+
+SCHWARZ     = 0
+BLAU        = 1
+ROT         = 2
+GRUEN       = 3
+MAGENTA     = 4
+CYAN        = 5
+GELB        = 6
+WEISS       = 7
+DUNKELGRAU  = 8
+ORANGE      = 9
+VIOLETT     = 10
+WEINROT     = 11
+GRUENCYAN   = 12
+GRUENGELB   = 13
+HELLBLAU    = 14
+HELLGRAU    = 15
+TRANSPARENT = 64	; Dummy-Farbe: keine Farbe Zeichnen Urspr¸nglicher Hintergrund bleibt erhalten
+
+NOATTRIBUT  = 0	; kein Attribut: kein Blinken, Farbe ist invertiernbar
+SOLID       = 16	; Attribut: Farbe ist nicht invertierbar z.B f¸r Touchtasten
+BLINKINVERS = 32	; Attribut: Farbe blinkt invers (Neuzuordung der inversen Blinkfarbe mit #QE mˆglich)
+BLINKONOFF  = 48	; Attribut: Farbe blinkt AN/AUS (AUS Farbe mit #QF einstellbar)
+
+CHANGECOLOR    = 128	; 128 + Farbnummer 0..15 oder 64 Transparent -> Attribut bleibt unver‰ndert
+CHANGEATTRIBUT = 200	; 200 + Attribut (SOLID, BLINKONOFF, BLINKINVERS) -> Farbe bleibt unver‰ndert
+
+NOCHANGE       = 255	; Alte Farbnummer und Attribut beibehalten
+
+;------------------------------------------------------------------------------
+; Konstanten f¸r interne Fonts
+
+FONT4x6   = 1
+FONT5x6   = 2
+FONT6x8   = 3
+FONT8x8   = 4
+FONT7x12  = 5
+FONT8x16  = 6
+
+GENEVA12  = 17
+CHICAGO16 = 18
+TIMES20   = 19
+TIMES26   = 20
+SWISS28   = 21
+SWISS38   = 22
+BIGZIF57  = 23
+
+;------------------------------------------------------------------------------
+; zus‰tzliche externe Fonts einbinden max. 10 (FontNr. 7..16)
+
+
+;-------------------------------------------------------------------------------
+; Analog Makro Nummern Konstanten 
+
+AIN1_CHANGE     = 0
+AIN1_DEC        = 1
+AIN1_INC        = 2
+AIN1_LOWER1     = 3
+AIN1_HIGHER1    = 4
+AIN1_LOWER2     = 5
+AIN1_HIGHER2    = 6
+AIN1_OUTWINDOW  = 7
+AIN1_INWINDOW   = 8
+AIN1_LOWER_AIN2 = 9
+
+AIN2_CHANGE     = 10
+AIN2_DEC        = 11
+AIN2_INC        = 12
+AIN2_LOWER1     = 13
+AIN2_HIGHER1    = 14
+AIN2_LOWER2     = 15
+AIN2_HIGHER2    = 16
+AIN2_OUTWINDOW  = 17
+AIN2_INWINDOW   = 18
+AIN2_LOWER_AIN1 = 19
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgef¸hrt
+	#MN 0
+
+ResetMakro:		; wird nach einem externen Reset ausgef¸hrt
+	#MN 0
+
+WatchdogMakro:		; wird nach einem Fehlerfall ausgef¸hrt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Makro: 0
+	#TN
+
+	#FB GELB, SCHWARZ, TRANSPARENT
+	#VR 1,1, 0,0,319,239, 0,250, 2,1
+
+	#FB GRUEN, TRANSPARENT, TRANSPARENT
+	#VO 2,2, 0,0,319,239, 0,250, 2,1
+
+	#VA EIN			; AnalogeingÑnge scannnen
+
+;-----------------------------------------------------------------------------
+; Analogwert fÅr Kanal 1 ausgeben
+
+AnalogMakro: AIN1_CHANGE
+	#VB 1
+	#BZ 2
+
+;-----------------------------------------------------------------------------
+; Analogwert fÅr Kanal 2 ausgeben
+
+AnalogMakro: AIN2_CHANGE
+	#BZ 1
+	#VB 2
+

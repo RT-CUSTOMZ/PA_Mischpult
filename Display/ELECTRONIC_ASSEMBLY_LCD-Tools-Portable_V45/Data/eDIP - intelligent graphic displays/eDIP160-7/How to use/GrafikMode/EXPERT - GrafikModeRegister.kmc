@@ -1,0 +1,235 @@
+eDIP160-7   "Grafik-Blinkmode"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+;Include pictures
+
+BMP3 = 10
+ButRegRight_Small 	= 11
+ButRegBottom_Small 	= 12
+ButRegTop_Small 	= 14
+
+Picture: BMP3 <.\3.bmp>
+
+Path: <..\..\..\BITMAPS\monochrome\button\>
+Picture: ButRegRight_Small  <RegisterRight35x15_0.bmp>,<RegisterRight35x15_1.bmp>
+Picture: ButRegBottom_Small <RegisterBottom30x13_0.bmp>,<RegisterBottom30x13_1.bmp>
+Picture: ButRegTop_Small    <RegisterTop30x13_0.bmp>,<RegisterTop30x13_1.bmp>
+
+
+;Include fonts
+BIG3 = 8
+FONT: BIG3 <.\3.fxt>
+
+;-------------------------------------------------------------------------------
+;define constants for normal-macros
+MnDraw = 1
+
+;define constants for touch-macros
+TmNoblink1 = 1
+TmNoblink2 = 2
+TmBlinkonoff1 = 3
+TmBlinkonoff2 = 4
+TmBlinkinvers1 = 5
+TmBlinkinvers2 = 6
+TmBlinkoffon1 = 7
+TmBlinkoffon2 = 8
+
+TmOr = 10
+TmDelete = TmOr+1
+TmExor = TmDelete+1
+TmReplace = TmExor+1
+TmInvRepl = TmReplace+1
+
+;-------------------------------------------------------------------------------
+Makro: MnAutoStart
+	#TA 		;terminal off
+	#DL 		;clear screen
+	#AL 0,0 	;delete all touchareas
+	
+; draw the big box in the middle of the screen
+xr=XPIXEL-PICTURE_W(ButRegRight_Small);calculate the size
+yu=YPIXEL-PICTURE_H(ButRegBottom_Small)
+	#RT 0,PICTURE_H(ButRegTop_Small)-1,xr,yu, 7 ; draw rounded box
+
+; draw registers on the top
+x=3 ; offset because rounded box in the middle
+y=0 ; start at the top
+b=PICTURE_W(ButRegTop_Small) ; width of button
+	#AF FONT4x6 	  ; select touch label font
+	#AR 1		  ; start radio group 1 (top)
+	#AJ x,y,ButRegTop_Small, TmNoblink1,0,     "STATIC"
+	#AP TmNoblink1,1 ; preset button of radiogroup 1
+x=x+b
+	#AJ x,y,ButRegTop_Small, TmBlinkonoff1,0,  "ON/OFF"
+x=x+b
+	#AJ x,y,ButRegTop_Small, TmBlinkinvers1,0, "INVERS"
+x=x+b
+	#AJ x,y,ButRegTop_Small, TmBlinkoffon1,0,  "OFF/ON"
+	#AR 0 ; end of radio group 1
+; draw registers on the right
+x=xr
+y=PICTURE_H(ButRegTop_Small)+1 ; +1 because of round edges of bounding box
+h=PICTURE_H(ButRegRight_Small)
+	#AR 2
+	#AJ x,y,ButRegRight_Small, TmOr,0,      "L SET"
+y=y+h
+	#AJ x,y,ButRegRight_Small, TmDelete,0,  "L DELETE"
+y=y+h
+	#AJ x,y,ButRegRight_Small, TmExor,0,    "L INVERS"
+y=y+h
+	#AJ x,y,ButRegRight_Small, TmReplace,0, "L REPLACE"
+	#AP TmReplace,1 ; preset button of radiogroup 2
+y=y+h
+	#AJ x,y,ButRegRight_Small, TmInvRepl,0, "L INVREPL"
+	#AR 0 ; end of radio group 2
+; draw registers on the bottom
+x=3
+y=yu
+b=PICTURE_W(ButRegBottom_Small)
+	#AR 3
+	#AJ x,y,ButRegBottom_Small, TmNoblink2,0,     "STATIC"
+	#AP TmNoblink2,1
+x=x+b
+	#AJ x,y,ButRegBottom_Small, TmBlinkonoff2,0,  "ON/OFF"
+x=x+b
+	#AJ x,y,ButRegBottom_Small, TmBlinkinvers2,0, "INVERS"
+x=x+b
+	#AJ x,y,ButRegBottom_Small, TmBlinkoffon2,0,  "OFF/ON"
+	#AR 0 ; end of radio group 3
+
+	#ZV REPLACE ; set the text modes like the preset values
+	#ZB NOBLINK
+	#UV REPLACE
+	#UB NOBLINK
+
+; draw the inner two boxes and the 3
+x1=8    ; start of first graphic box
+w=32    ; witdh of graphic box
+x2=x1+w ; end of first graphic box
+y1=PICTURE_H(ButRegTop_Small)+2 ; start of first graphic box, +2 because of distance to register-buttons
+h=35 ; height of graphic box
+y2=y1+h ; end of first graphic box
+x3=84	 ; start of second picture
+y3=y1+38; start of fourth picture
+xm=x1+w/2 + 1 ; calculate middle of graphic box,
+ym=y1+h/2 + 1 ; for drawing of patterns
+	#RM x1,ym,xm,y2,8
+	#RM xm,y1,x2,ym,1
+	#GR x1,y1,x2,y2
+
+	#CS x1,y1,x2,y2
+	#CK x1,y3
+; place two pictures
+	#UI x2+9,y1+2, BMP3 
+	#UI x2+9,y3+2, BMP3 
+; place the mathematical operators
+	#ZF CHICAGO14
+	#ZL x2+3,y1+11,"+"
+	#ZL x2+3,y3+11,"+"
+	#ZR x3-4,y1+11,"="
+	#ZR x3-4,y3+11,"="
+; place the 3 as font
+	#ZF BIG3
+	#MT TmReplace
+
+;-------------------------------------------------------------------------------------------
+
+Makro: MnDraw ; drawing of the both "3" (as picture and font)
+	#CK x3,y1 ; place the clipboard back to overwrite old content 
+	#ZL x3+5,y1+2, "3" ; place picture with flahing-attributes of picture
+	#CK x3,y3 ; place the clipboard back to overwrite old content 
+	#UI x3+5,y3+2, BMP3 ; place picture with flahing-attributes of font
+
+;-------------------------------------------------------------------------------------------
+;Touchmacros of set-modes for pictures and fonts
+TouchMakro: TmOr    
+  #ZV SET
+  #UV SET
+  #MN MnDraw
+  
+TouchMakro: TmDelete 
+  #ZV DELETE
+  #UV DELETE
+  #MN MnDraw
+
+TouchMakro: TmExor   
+  #ZV INVERS
+  #UV INVERS
+  #MN MnDraw
+
+TouchMakro: TmReplace
+  #ZV REPLACE
+  #UV REPLACE
+  #MN MnDraw
+
+TouchMakro: TmInvRepl
+  #ZV INVREPL
+  #UV INVREPL
+  #MN MnDraw
+
+;-------------------------------------------------------------------------------------------
+;Touchmacros of blinc-modes for fonts
+TouchMakro: TmNoblink1
+  #ZB NOBLINK
+  #MN MnDraw
+
+TouchMakro: TmBlinkonoff1
+  #ZB BLINKONOFF
+  #MN MnDraw
+
+TouchMakro: TmBlinkinvers1 
+  #ZB BLINKINVERS
+  #MN MnDraw
+
+TouchMakro: TmBlinkoffon1
+  #ZB BLINKOFFON
+  #MN MnDraw
+
+;-------------------------------------------------------------------------------------------
+;Touchmacros of blinc-modes for pictures
+TouchMakro: TmNoblink2
+  #UB NOBLINK
+  #MN MnDraw
+
+TouchMakro: TmBlinkonoff2
+  #UB BLINKONOFF
+  #MN MnDraw
+
+TouchMakro: TmBlinkinvers2
+  #UB BLINKINVERS
+  #MN MnDraw
+
+TouchMakro: TmBlinkoffon2
+  #UB BLINKOFFON
+  #MN MnDraw
+

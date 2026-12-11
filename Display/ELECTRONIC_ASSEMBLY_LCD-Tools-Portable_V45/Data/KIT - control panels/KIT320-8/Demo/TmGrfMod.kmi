@@ -1,0 +1,120 @@
+TOUCHMAKRO: TmGrfMode
+  #MN MnClrReturn2HauptMenu
+x=0
+y=145
+  #ZF Font8x8
+  #ZC x+50,y+2,"Graphic-Mode"
+  #RI x,y,x+100,y+10
+  #GR x,y,x+100,239
+
+  #ZF Font6x8
+  #ZY 4
+  #ZL x+5,y+18,"use graphic|modes: or,|delete, exor,|replace and|inverse replace"
+  
+  #AE 4
+x=109
+b=102
+y=145
+h=17
+a=2
+  #AK x,y,x+b,y+h,TmOr,TmOrAus,"or"
+y=y+h+a
+  #AK x,y,x+b,y+h,TmDelete,TmDeleteAus,"delete"
+y=y+h+a
+  #AK x,y,x+b,y+h,TmExor,TmExorAus,"exor"
+y=y+h+a
+  #AK x,y,x+b,y+h,TmReplace,TmReplaceAus,"replace"
+y=y+h+a
+  #AK x,y,x+b,y+h,TmInvRepl,TmInvReplAus,"invers replace"
+  
+
+x1=0
+y1=0
+x2=x1+99
+y2=y1+130
+xm=x1+(x2-x1)/2 + 2
+ym=y1+(y2-y1)/2 + 7
+  #RM x1,ym,xm,y2,1
+  #RS xm,y1,x2,ym
+  #GR x1,y1,x2,y2
+
+  #ZF Font8x16
+  #ZL x2+10,y1+60,"+"
+  #ZL x2+100,y1+60,"="
+  #ZZ 8,6
+  #ZC x2+60,y1+18,"A"
+
+  #AP TmExor,1
+  #MT TmExor
+    
+;-------------------------------------------------------------------------------------------
+
+Makro: MnGrfModeV
+  #ZC 270,y1+18,"A"
+
+Makro: MnGrfModeH
+  #CS x1,y1,x2,y2
+  #CK 319-x2,y1
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmOr    
+  #AP TmDelete,0
+  #AP TmExor,0
+  #AP TmReplace,0
+  #AP TmInvRepl,0
+  #ZV ODER
+  #MN MnGrfModeH
+  #MN MnGrfModeV
+  
+TouchMakro: TmOrAus    
+  #AP TmOR,1
+
+TouchMakro: TmDelete 
+  #AP TmOr,0
+  #AP TmExor,0
+  #AP TmReplace,0
+  #AP TmInvRepl,0
+  #ZV DELETE
+  #MN MnGrfModeH
+  #MN MnGrfModeV
+
+TouchMakro: TmDeleteAus    
+  #AP TmDelete,1
+
+TouchMakro: TmExor   
+  #AP TmOr,0
+  #AP TmDelete,0
+  #AP TmReplace,0
+  #AP TmInvRepl,0
+  #ZV EXOR
+  #MN MnGrfModeH
+  #MN MnGrfModeV
+
+TouchMakro: TmExorAus    
+  #AP TmExor,1
+
+TouchMakro: TmReplace
+  #AP TmOr,0
+  #AP TmDelete,0
+  #AP TmExor,0
+  #AP TmInvRepl,0
+  #ZV REPLACE
+  #MN MnGrfModeH
+  #MN MnGrfModeV
+
+TouchMakro: TmReplaceAus    
+  #AP TmReplace,1
+
+TouchMakro: TmInvRepl
+  #AP TmOr,0
+  #AP TmDelete,0
+  #AP TmExor,0
+  #AP TmReplace,0
+  #ZV INVREPL
+  #MN MnGrfModeH
+  #MN MnGrfModeV
+
+TouchMakro: TmInvReplAus    
+  #AP TmInvRepl,1
+

@@ -1,0 +1,102 @@
+eDIP128-6   "Automatic Macro"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier
+Picture: LOGO <howtouselogo2.bmp>	; include logo
+
+BIGZIF50 = 8
+Path:  <..\..\..\FONTS>		; default search path
+Font: BIGZIF50, <BIGZIF50.fxt>		; include font
+
+;-------------------------------------------------------------------------------
+;Define Macros
+MACRO1 = 1
+MACRO2 = MACRO1+1
+MACRO3 = MACRO2+1
+MACRO4 = MACRO3+1
+MACRO5 = MACRO4+1
+MACRO6 = MACRO5+1
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;---- Count up and down ----
+	#ZF BIGZIF50				; set font to no. 6 (SWISS30B)
+time=5
+	#MJ MACRO1,MACRO6,time			; run macros 1..6 automatically
+					; MJ = Ping Pong Mode
+
+;---- Place characters in different Macros -----
+x=64
+y=13
+Macro: MACRO1
+	#ZC x,y, "1"
+
+Macro: MACRO2
+	#ZC x,y, "2"
+
+Macro: MACRO3
+	#ZC x,y, "3"
+
+Macro: MACRO4
+	#ZC x,y, "4"
+
+Macro: MACRO5
+	#ZC x,y, "5"
+
+Macro: MACRO6
+	#ZC x,y, "6"
+
+
+	
+
+
+	
+	
+	
+
+	

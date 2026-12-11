@@ -1,0 +1,25 @@
+;------------------------------------------------------------------------------
+; default fonts  (max. 15 fonts number 1..15)
+
+FONT8x8  = 0		; internal terminal font
+
+FONT4x6  = 1
+FONT6x8  = 2
+FONT7x12 = 3
+
+GENEVA10  = 4
+CHICAGO14 = 5
+SWISS30B  = 6
+BIGZIF57  = 7
+
+PATH: <..\FONTS\>
+
+Font: FONT4x6,   <4x6.FXT>
+Font: FONT6x8,   <6x8.FXT>
+Font: FONT7x12,  <7x12.FXT>
+
+Font: GENEVA10,  <GENEVA10.FXT>
+Font: CHICAGO14, <CHICAG14.FXT>
+Font: SWISS30B,  <SWISS30B.FXT>
+Font: BIGZIF57,  <BIGZIF57.FXT>
+

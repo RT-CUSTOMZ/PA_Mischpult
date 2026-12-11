@@ -1,0 +1,116 @@
+TOUCHMAKRO: TmTerminal
+	#MN MnClrReturn2HauptMenu
+x=202
+y=192
+	#RR 0,0,x-10,y, 13
+	#RR x,0,XMAX,y, 13
+	#GD x,15,XMAX,15 
+	#ZF CHICAGO14
+	#ZC x+(XMAX-x)/2,1,"Terminal-Demo"
+	#RR 0,y+10,x-10,239, 13
+	#GD 0,y+10+15,x-10,y+10+15
+	#ZC (x-10)/2,y+10+1,"Terminal-Angle"
+
+a = 6
+	#ZF GENEVA10
+	#ZL x+a, 20,"- ASCII-terminal"
+	#ZL x+a, 35,"- internal 8x8 font" 
+	#ZL x+a, 50,"- separate layer|  for terminal" 
+	#ZL x+a, 75,"- free window in|  position and size" 
+	#ZL x+a,100,"- orientation: 0°,|  90°, 180° or 270°"
+	#ZL x+a,125,"- cursor on/off, blink" 
+	#ZL x+a,140,"- cursor position" 
+	#ZL x+a,155,"- autoscrolling" 
+	#ZL x+a,170,"- terminal screen|  enable/disable" 
+
+	#AE 13
+x=6
+y=223
+	#AR 1
+	#AJ x,y,ButRadio,TmTermW0,0, "L   0°"
+x=x+38
+	#AJ x,y,ButRadio,TmTermW90,0, "L   90°"
+x=x+46
+	#AJ x,y,ButRadio,TmTermW180,0,"L   180°"
+x=x+53
+	#AJ x,y,ButRadio,TmTermW270,0,"L   270°"
+	#AP TmTermW0,1
+	#AR 0
+
+	#TC AUS
+	#TE
+	#MT TmTermW0
+
+;-----------------------------------------------------------------------------------
+
+b=192/8 - 2
+h=b
+
+TouchMakro: TmTermW0
+	#TW 2,2, b,h, W0
+	#MN MnTerm1
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW90
+	#TW 8,2, b,h, W90
+	#MN MnTerm1
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW180
+	#TW 18,8, b,h, W180
+	#MN MnTerm1
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW270
+	#TW 2,18, b,h, W270
+	#MN MnTerm1
+
+;----------------------------------------------------------------------------------
+
+p=12
+
+Makro: MnTerm1
+	#ZT              " --------------------"
+	#ZT       CR,LF, "     Terminal Demo"
+	#ZT       CR,LF, " --------------------"
+	#MG MnTerm2,p
+
+Makro: MnTerm2
+	#ZT CR,LF,CR,LF, "- separate layer for"
+	#ZT       CR,LF, "  terminal output"
+	#MG MnTerm3,p
+ 
+Makro: MnTerm3
+	#ZT CR,LF,CR,LF, "- free terminal window"
+	#ZT              "  in position and size"
+	#MG MnTerm4,p
+
+Makro: MnTerm4
+	#ZT       CR,LF, "- orientation:"
+	#ZT       CR,LF, "  0°,90°,180° or 270°"
+	#MG MnTerm5,p
+
+Makro: MnTerm5
+	#ZT CR,LF,CR,LF, "- CR,LF, autoscrolling"
+	#MG MnTerm6,p
+
+Makro: MnTerm6
+	#ZT       CR,LF, "- cursor on/off, blink"
+	#MG MnTerm7,p
+
+Makro: MnTerm7
+	#ZT       CR,LF, "- cursor position"
+	#MG MnTerm8,p
+
+Makro: MnTerm8
+	#ZT CR,LF,CR,LF, "- terminal screen"
+	#ZT       CR,LF, "  enable/disable"
+	#MG MnTerm9,p
+
+Makro: MnTerm9
+	#ZT CR,LF,CR,LF
+	#MG MnTerm1,0
+

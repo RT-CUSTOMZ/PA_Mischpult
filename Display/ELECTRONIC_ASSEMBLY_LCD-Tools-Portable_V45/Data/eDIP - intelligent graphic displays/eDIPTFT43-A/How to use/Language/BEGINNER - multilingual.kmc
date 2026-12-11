@@ -1,0 +1,126 @@
+eDIPTFT43-A   "Multilingual Support"     ; define eDIP320-8, "Projectname" max. 30 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+; constants for language support
+GERMAN		= 0
+ENGLISH 	= 1
+FRENCH 	= 2
+ITALIAN	= 3
+
+;------------------------------------------------------------------------------
+; Bilder einbinden  max. 256 Bilder (0..255)
+Path <..\..\..\bitmaps\color\>			; specify path
+Picture 1 <ea logo making things easy black.bmp>	; double click to open
+
+PATH: <.\Bitmap\>
+Picture: 100[GERMAN] <SausageBeer.jpg>
+Picture: 100[ENGLISH]<FishandChips.jpg>
+Picture: 100[FRENCH] <Baguette.jpg>
+Picture: 100[ITALIAN]<Pizza.jpg>
+
+;------------------------------------------------------------------------------
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 122,0,1			; place Picture no. 1
+	#GD 50,100,429,100		; draw a Line
+	#GD 240,100,240,270
+
+;---- Place some text ----
+	#FZ WHITE, BLACK	;string color
+	#ZF CHICAGO14		;string font
+	#ZL 5,120, "Select Language:"
+
+;--- 3 Touchbuttons (Language selection) ---
+	#AE 14,0					; set Frame style no. 14 and rotation for Touch (1..20)
+	#AF 5						; set font no. 5 for Touch area
+	#AT 5,150,85,180,1,0 "Deutsch" 		; place button "German" and call TouchMacro 1 
+	#AT 5,190,85,220,2,0 "English"		; place button "English" and call TouchMacro 2 
+	#AT 95,150,175,180,3,0 "Fran"135"ais"	; place button "French" and call TouchMacro 3 
+							; the 135 is the decimal value for cdille
+	#AT 95,190,175,220,4,0 "Italiano"		; place button "Italian" and call TouchMacro 4 
+
+;--- Call standard language ---
+	#MN 1	; Call macro 1 with standard language (Page=0) i.e. German
+
+;-------------------------------------------------------------------------------
+TouchMacro 1:
+	#MK GERMAN	; select page
+	#MN 1		; call macro 1
+
+TouchMacro 2:
+	#MK ENGLISH	; select page
+	#MN 1		; call macro 1
+
+TouchMacro 3:
+	#MK FRENCH	; select page
+	#MN 1		; call macro 1
+
+TouchMacro 4:
+	#MK ITALIAN	; select page
+	#MN 1		; call macro 1
+
+	
+;-------------------------------------------------------------------------------
+Macro 1[GERMAN]:
+	#FZ WHITE, BLACK		; string color
+	#ZF CHICAGO14			; string font
+	#RL 250,110,360,140		; delete area behind text
+	#ZL 250,120, "Deutsch"	; write actual language
+	#UI 250,140,100 		; place picture
+
+Macro 1[ENGLISH]:
+	#FZ WHITE, BLACK		; string color
+	#ZF CHICAGO14			; string font
+	#RL 250,110,360,140		; delete area behind text
+	#ZL 250,120, "English"	; write actual language
+	#UI 250,140,100		; place picture
+
+Macro 1[FRENCH]:
+	#FZ WHITE, BLACK		; string color
+	#ZF CHICAGO14			; string font
+	#RL 250,110,360,140		; delete area behind text
+	#ZL 250,120,"Fran"135"ais"	; write actual language
+	#UI 250,140,100		; place picture
+	
+Macro 1[ITALIAN]:
+	#FZ WHITE, BLACK		; string color
+	#ZF CHICAGO14			; string font
+	#RL 250,110,360,140		; delete area behind text
+	#ZL 250,120, "Italiano"	; write actual language
+	#UI 250,140,100		; place picture
+		
+	
+
+

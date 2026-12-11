@@ -1,0 +1,89 @@
+;------------------------------------------------------------------------------
+;to generate a new project, there are only few steps neccessary:
+; 1.) define a projectname (e.g. First prject)
+; 2.) select the correct interface for programming the eDIP
+; 3.) add include-files with all definitions
+; 4.) add includes like pictures
+; 5.) write your programm, this example includes the following:
+;     - 3 Touchbuttons
+;     - show a bmp
+;     - write a string
+;     - show a bargraph, adjusted by touch
+;
+; If you need detailed description and examples, 
+; please have a look into the folder ...\eDIP240-7\How to use
+
+;------------------------------------------------------------------------------
+eDIP240-7   "First project"     ; definition of projectname (max. 32 character)
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;SIMULATION
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program (only neccessary to make sure that eDIP is flashed correctly)
+
+
+;------------------------------------------------------------------------------
+; load defaults (include data)
+; the files are stored under ...\eDIP - intelligent graphic displays\eDIP240-7\
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>     ; the two dots mean an relative path (one folder back, like DOS-command)
+include <..\default_pictures.kmi>
+;-------------------------------------------------------------------------------
+;set which macro is called after special macros
+PowerOnMacro:		; runs after power-on
+	#MN 0
+ResetMacro:		; runs after external reset
+	#MN 0
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN 0
+
+BrownOutMacro:	; runs when supply voltage drops <5V
+	#MN 0
+
+;-------------------------------------------------------------------------------
+;Include picture
+Picture: 6 , <..\..\BITMAPS\monochrome\TOTKOPF.bmp> ;store as picture 6 (1-5 are used in "default_pictures.kmi"
+
+;-------------------------------------------------------------------------------
+;start of macro programming
+;Normal Macros:
+
+Macro: 0 ;define macro 0, called after power on, reset, watchdog reset
+	#TA  			; terminal off
+	#AF CHICAGO14	 	; set touch label font, the font is defined in include file "default_font.kmi"
+	#AT 10, 5,80,25,1,0, "Picture"	; place 3 touchbuttons at x1,y1 to x2,y2, Touchmacro 1 is called
+	#AT 10,30,80,50,2,0, "String"	; touchmacro 2 is called
+	#AT 10,55,80,75,3,0, "Bargraph"	; touchmacro 3 is called
+
+
+;Touch Macros:
+TouchMacro: 1 ;Picture
+	#BD 1, 0	   	; delete bargraph 1, because of touchmacro 3 ("Bargraph"), it can stay visible,
+				; because pixels are deleted with next command
+	#RL 81,0,239,127	; delete area on the right (to delete pixels of other touchmacros)
+	#UI 120,15, 6 		;load internal picture 6
+
+TouchMacro: 2 ;String
+	#BD 1, 0	   	; delete bargraph 1, because of touchmacro 3 ("Bargraph"), it can stay visible,
+				; because pixels are deleted with next command
+	#RL 81,0,239,127	; delete area on the right (to delete pixels of other touchmacros)
+	#ZF CHICAGO14		;set font for strings (font is defined in "default_font.kmi")
+	#ZC 160,40, "Hello|World" ;write string centered, '|' means next line
+
+TouchMacro: 3 ;Bargraph
+	#BD 1, 0	   	; delete bargraph 1, because of touchmacro 3 ("Bargraph"), it can stay visible,
+				; because pixels are deleted with next command
+	#RL 81,0,239,127	; delete area on the right (to delete pixels of other touchmacros)
+	#AQ 0			; deactivate sending barvalues into sendbuffer
+	#BO 1,130,100,150,5,0,100,1,3 ; define bar 1 upwards, with statval 0 and endval 100, pattern 3
+	#BA 1,75		; set bar 1 to new val of 75
+	#AB 1			; set bar 1 with touch
+
+
+
+	
+

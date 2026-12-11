@@ -1,0 +1,50 @@
+eLABEL20-A   "eLABEL Demo V1.0"     ; define eLABEL, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eLABEL on COM/USB
+
+;COM1: 115200			; program eLABEL on COMx with 115200 Baud
+USB: 115200, "9780-3USB"	; use EA 9780-xUSB and program eLABEL with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults (include data)
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>     ; the two dots mean an indirect path (one folder back, like DOS-command)
+
+;------------------------------------------------------------------------------
+; load pictures
+path <..\..\BITMAPS>
+
+picture: 1 <eLABEL20.bmp>
+picture: 2 <Preis.bmp>
+picture: 3 <Temperature.bmp>
+picture: 4 <Astronaut.BMP>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+	#PZ 0,0,30
+	#PM 1, 1,4
+
+Macro: 1
+	#UI 0,0,1
+Macro: 2
+	#UI 0,0,2
+Macro: 3
+	#UI 0,0,3
+Macro: 4
+	#UI 0,0,4

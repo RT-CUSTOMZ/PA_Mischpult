@@ -1,0 +1,179 @@
+;-------------------------------------------------------------------------------
+TouchMacro: mcode_b
+	#AL 0,0	; delete all touch areas
+	#DL		; clear display
+	;#MN BACK	; Back
+	#AE 1
+	#AF GENEVA10
+	#AU 0,YMAX-14,BACKBUTTON,0,MENU2,""
+
+	
+;---- Place X-Y cordinates ----
+xy=10
+yx=40
+	#GD 8,yx-3,XPIXEL/2,yx-3
+	#GD XPIXEL/2-3,yx-3-3,XPIXEL/2,yx-3
+	#GW XPIXEL/2-3,yx-3+3
+	#GD xy,2,xy,yx
+	#GD xy-3,2+3,xy,2
+	#GW xy+3,2+3
+delta=7
+	#GD xy+1*delta,yx-5,xy+1*delta,yx-1
+	#GD xy+2*delta,yx-5,xy+2*delta,yx-1
+	#GD xy+3*delta,yx-5,xy+3*delta,yx-1
+	#GD xy+4*delta,yx-5,xy+4*delta,yx-1
+	#GD xy+5*delta,yx-5,xy+5*delta,yx-1
+	#GD xy+6*delta,yx-5,xy+6*delta,yx-1
+	#GD xy+7*delta,yx-5,xy+7*delta,yx-1
+
+
+
+	#GD xy-2,yx-3-1*delta,xy+2, yx-3-1*delta
+	#GD xy-2,yx-3-2*delta,xy+2, yx-3-2*delta
+	#GD xy-2,yx-3-3*delta,xy+2, yx-3-3*delta
+	#GD xy-2,yx-3-4*delta,xy+2, yx-3-4*delta
+
+	#ZF FONT4x6
+	#ZC xy+1*delta,yx+2, "1"
+	#ZC xy+2*delta,yx+2, "2"
+	#ZC xy+3*delta,yx+2, "3"
+	#ZC xy+4*delta,yx+2, "4"
+	#ZC xy+5*delta,yx+2, "5"
+	#ZC xy+6*delta,yx+2, "6"
+	#ZC xy+7*delta,yx+2, "7"
+
+
+	#ZR xy-3,yx-5-1*delta, "10"
+	#ZR xy-3,yx-5-2*delta, "20"
+	#ZR xy-3,yx-5-3*delta, "30"
+	#ZR xy-3,yx-5-4*delta, "40"
+
+	#GB 1
+	#GZ 2,2
+	#GD xy,yx-10,xy+2*delta+3,yx-25
+	#GW xy+3*delta+2,yx-2
+	#GW xy+6*delta+2,10
+	#GW XPIXEL/2-5,15
+	#GB 3
+	#GD xy+2,15, xy+2*delta-5, yx-23
+	#GW xy+3*delta-2,yx-2
+	#GW xy+5*delta-2, 9
+	#GW xy+6*delta+3, yx-13
+	#GW XPIXEL/2-5, yx-18
+	#GZ 1,1
+	#GB 0
+
+;---- Place some boxes and rectangles ----
+	x1=XPIXEL/2+1
+	y1=0
+	#RT  x1+25, y1+4, XPIXEL-4, y1+50,17
+	#RO  x1+ 2, y1+ 2, x1+28, y1+52, 15
+ 	
+	#RO  x1+8, y1+40, x1+41 y1+58, 13
+	
+	#RT  x1+35, y1+15, XPIXEL-2, y1+35, 6
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: mcode_b+1 ; Patterns
+	#AL 0,0	; delete all touch areas
+	#DL		; clear display
+	;#MN BACK	; Back
+	#AE 1
+	#AF GENEVA10
+	#AU XMAX-42,YMAX-14,BACKBUTTON,0,MENU2,""
+
+
+xs=0
+ys=0
+a=2
+b=19
+h=20
+p=1
+
+x=xs
+y=ys
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=xs
+y=y+h+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=xs
+y=y+h+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: mcode_b+2 ; Draw
+	#AL 0,0	; delete all touch areas
+	#DL		; clear display
+	;#MN BACK	; Back
+	#AE 1
+	#AF GENEVA10
+	#AU XMAX-42,YMAX-14,BACKBUTTON,0,MENU2,""
+
+	#CS 1,16,62,62	; drawing area is copied to the clipboard (clear clipboard)
+
+;--- Place information ---
+	#ZF GENEVA10			; set font no.4
+	#ZL 0, 0,"Drawing area:"
+;---- Place buttons ----
+	#AF GENEVA10  				; set font no. 4 for Touch area
+	#AT 70,10,XPIXEL,20,DRAW_SAVE,0, "Save\&clear" 	; place touchbutton 1
+	#AT 70,25,XPIXEL,35,DRAW_RECALL,0, "CRecall"		; place touchbutton 2
+	
+;---- Place drawing area ----
+	#GR 0,15,63,62	; place rectangle around drawing area
+	#AD 1,16,62,61,1	; place drawing area, linewith 1
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: DRAW_SAVE
+	#CS 1,16,62,62	; drawing area is copied to the clipboard
+	#RL 1,16,62,61	; clear drawing area
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: DRAW_RECALL
+	#CR			; copy clipboard back to the display
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+	
+	

@@ -1,0 +1,52 @@
+eDIP160-7   "init/delivery state"     ; define eDIP, "Projectname" max. 32 character
+;brings the display back to ex-works condition with it's standard-fonts 1..7, standard-pictures
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+progadr = 0		; Constant for program address
+RS485ADR: progadr	; program only eDIP with address xx (possible addresses: 0..255)
+
+;newadr = 10		; Constant for new software address, see Makro 0 (#KA newadr)
+			; (software addres only possible for hardware address 0)
+newadr = progadr	; do not change the address
+
+
+;------------------------------------------------------------------------------
+; load defaults (include data)
+
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>     ; the two dots mean an relative path (one folder back, like DOS-command)
+include <..\default_pictures.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+	#KA newadr

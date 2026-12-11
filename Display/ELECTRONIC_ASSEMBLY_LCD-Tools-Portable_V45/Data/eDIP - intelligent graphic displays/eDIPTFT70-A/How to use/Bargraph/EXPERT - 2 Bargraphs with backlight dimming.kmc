@@ -1,0 +1,107 @@
+eDIPTFT70-A "2 Bargraphs with backlight dimming" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+;Include Pictures
+Path <..\..\..\bitmaps\color\>
+LOGO = 1 ; using constants makes it easier
+Picture: LOGO <ea logo making things easy black.bmp>	; double click to open
+
+;-------------------------------------------------------------------------------
+;define constants for bargraph numbers
+BR1 = 1
+BR2 = 2
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+yoff = 20
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+
+;---- Place bargraph no. 1 ----
+br1x = 40
+br1w = 560
+br1y = 350
+br1h = 45
+	#BM 0					; set fill pattern for bargraph (none)
+	#FB GREEN,BLACK,WHITE		; set colour for bargraph pattern, background and frame
+						; same as "#FB 4,1,8
+	#BE 114				; set the bargraph frame type
+	#BR BR1,br1x,br1y,br1x+br1w,br1y+br1h,0,100,5	; define bargraph no. 1 with size, value and type
+	#AB BR1				; define bargraph no. 1 to be adjusted by the touch
+
+;---- show the value of the bargraph 1 on the display ----
+	#FX GREEN,BLACK			; set the colour of the value text and the background
+	#BF BIGZIF50				; set the textfont no.7
+	#BZ 1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#BX BR1,br1x+br1w/2,br1y-50-5,"0=0;100=100"	; place the value of bargraph 1 right above the bar
+						; set the bottom value to 0 and the top to 100
+
+;---- writing "%" as Text to the display ----
+	#ZF SWISS30B				; set the textfont no.6;
+	#FZ GREEN,BLACK			; set the colour of the value text and the background
+	#ZZ 1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#ZL br1x+br1w/2+5,br1y-30-5,"%"	; place the text "%" next to the value of the bar
+
+;---- Brightness adjustment by bargraph 1 ----
+	#YB BR1				; brightness is adjusted by bargraph no. 1
+						; the actual brightness value has higher priority than the bargraph value
+						; in this example 100% brightness is adjusted after the YB command
+	#BA BR1,79				; actualize bargraph no. 1 value; now brightness is set to 79%
+
+;---- Place another bargraph no. 2 ----
+br2x = 730
+br2w = 20  ;same thickness as bar1
+br2y = 400
+br2h = 300
+	#FB YELLOW,BLACK,YELLOW		; set colour for bargraph pattern, background and frame
+	#BE 123				; set the bargraph frame type
+	#BO BR2,br2x,br2y,br2x+br2w,br2y-br2h,0,100,5	; define bargraph no. 2 with size, value and type
+	#BA BR2,38				; actualize bargraph no. 2 value
+	#AB BR2				; define bargraph no. 2 to be adjusted by the touch
+
+;---- show the value of the bargraph 2 on the display ----
+	#FX RED,BLACK				; set the colour of the value text and the background
+	#BF SWISS30B					; set the textfont no.6;
+	#BZ 1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#BX BR2,br2x-5,br2y-br2h/2,"0=-12,00;100=12,00"	; place the value of bargraph 2 to row 210 and line 190
+						; set the bottom value to -12,00 and the top to 12,00
+
+;---- Deactivate transmission of bar ----
+
+	#AQ 0					; deactivate transmision of bar-value to display's sendbuffer	

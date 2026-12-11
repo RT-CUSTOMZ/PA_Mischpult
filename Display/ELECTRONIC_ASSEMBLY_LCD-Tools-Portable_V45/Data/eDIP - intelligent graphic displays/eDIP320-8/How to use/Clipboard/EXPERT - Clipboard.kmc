@@ -1,0 +1,97 @@
+eDIP320-8   "Clipboard"     ; define eDIP320-8, "Projectname" max. 30 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program 
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ; using constants makes it easier to use
+Picture: 6 <howtouselogo1.bmp>
+;-------------------------------------------------------------------------------
+;define constants for touchmacros
+ST1 = 1
+ST2 = ST1+1
+ST3 = ST2+1
+RES = 100
+
+;-------------------------------------------------------------------------------
+
+Macro: 0
+	#TA ;Terminal off
+	
+	; define touchbuttons
+	#AF CHICAGO14
+xs = 240
+xb = XPIXEL-xs-5 
+ys = 60
+pitch = 7
+yh = (YPIXEL-pitch*3-2*ys)/4
+y=ys
+	#AT xs,y,xs+xb,y+yh,ST1,0,"Step 1"
+y+=yh+pitch
+	#AT xs,y,xs+xb,y+yh,ST2,0,"Step 2"
+y+=yh+pitch
+	#AT xs,y,xs+xb,y+yh,ST3,0,"Step 3"
+y+=yh+pitch
+	#AT xs,y,xs+xb,y+yh,RES,0,"CReset" ;C0center alligned, neccessayry, because R is used as right justified
+
+
+TouchMacro: ST1 ; Step one, draw something
+	#GD 0,60,20,80 
+	#GW 80,190
+	#GW 200,90
+	;drawing lines finished
+	#CB ; save display contents
+	
+
+TouchMacro: ST2 ; step two, write a string on the screen
+		  ; the string is not seen by user, because #DC of step 1.
+		  ; Useful to show big pictures
+	#ZL 5,5,"This text is written|within Step 2"
+
+TouchMacro: ST3 ; step three, show normal display content
+	#CR ;restore are
+
+TouchMacro: RES
+	#DL	; clear display
+	#MN 0	; call start Macro
+
+
+
+
+
+
+
+
+
+

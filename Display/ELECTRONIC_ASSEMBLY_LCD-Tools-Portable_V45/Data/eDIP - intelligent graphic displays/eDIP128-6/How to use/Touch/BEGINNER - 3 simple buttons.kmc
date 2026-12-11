@@ -1,0 +1,95 @@
+eDIP128-6   "3 simple buttons"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo2.bmp>
+Picture: 7 <Button\Lamp34x34_1.bmp>,<Button\Lamp34x34_0.bmp>
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 41,0,6			; place logo
+
+;---- Place the left touch ----
+	#AE 14				; set Frame style no. 14
+	#AF 5				; set font no. 5 for Touch area
+	#AT 2,18,34,40,65,0 "CA" 	;draw Touch area - this will put a $41 (65 dec.) into send buffer
+					; the first "C" means left center aligned
+
+;---- Place the middle touch as a bitmap ----
+	#AF 5				; set font no. 5 for Touch area
+	#AJ 47,18,7,1,2 "" 		; draw Touch area - as bitmap in this example without text
+					; touch area is a switch
+
+;---- Place the right touch as a bitmap ----
+	#AF 5					; set font no. 5 for Touch area
+	#AT 88,18,128,40,67,68 "RC " 	; draw Touch area - this will run TouchMacro 67 (button down) and
+						; afterwards TouchMacro 68 (button up)
+						; the first "R" means rigth justify text
+
+;---- Touch Macro for the middle touch (set) ----	
+TouchMacro: 1
+	#YL 0		;Backlight off
+	
+;---- Reset the middle touch ----
+TouchMacro: 2
+	#YL 1		; Backlight on
+
+;---- Touch Macro for the right touch ----	
+TouchMacro: 67
+	#ZF GENEVA10
+	#ZC 64,52, "#Macro 67, 'C' pressed"
+	
+;---- Release the right touch ----
+TouchMacro: 68
+	#RL 0,52,128,64	; delete area
+
+
+	
+
+
+	
+	
+	
+
+	

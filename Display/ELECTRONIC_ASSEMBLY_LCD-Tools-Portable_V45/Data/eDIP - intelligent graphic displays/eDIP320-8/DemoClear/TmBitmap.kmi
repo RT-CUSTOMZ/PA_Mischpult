@@ -1,0 +1,96 @@
+TOUCHMAKRO: TmBitmap
+	#MN MnClrReturn2HauptMenu
+	#ZF CHICAGO14
+x=190 
+	#RR 0,0,120,147, 13
+	#GD 0,15,120,15 
+	#ZC 60,1, "Animation"
+	#RR 130,0,180,147, 13
+	#GD 130,15,180,15 
+	#ZC 155,1, "Icons"
+	#RR 0,157,180,239, 13
+	#RR x,0,319,210, 13
+	#GD x,15,319,15 
+	#ZC x+(XMAX-x)/2,1, "Bitmap-Demo"
+
+a = 6
+	#ZF GENEVA10
+	#ZL x+a, 20,"- variable size"
+	#ZL x+a, 35,"- load Windows *.BMP"
+	#ZL x+a, 50,"- store 256 Icons"
+	#ZL x+a, 65,"- up to 8x zoom"
+	#ZL x+a, 80,"- orientation: 0°,|  90°, 180° and 270°"
+	#ZL x+a,105,"- blinkattributes:|  blinking and inverse"
+	#ZL x+a,130,"- use graphic modes: or|  delete, exor, replace|  and inverse replace"
+	#ZL x+a,165,"- combine with pattern"
+
+	#UI x-52, 25,BStop
+	#UI x-47, 68,BStift
+	#UI x-41,103,BThermo
+
+a=12
+y=160
+	#ZL 10,y,"master"
+	#UI 10,y+a,BTel
+	#UW W90
+	#ZL 50,y,"90°"
+	#UI 50,y+a-1,BTel
+	#UW W180
+	#ZL 80,y,"180°"
+	#UI 80,y+a,BTel
+	#UW W270
+	#ZL 115,y,"270°"
+	#UI 115,y+a-1,BTel
+	#UW W0
+	#ZL 150,y,"blink"
+	#QZ 0
+	#UB 1
+	#UI 150,y+a,BTel
+	#UB 0
+	#QZ 7
+
+y=195
+	#UZ 2,2
+	#ZL 20,y,"2x zoom"
+	#UI 18,y+a,BTel
+	#UM 4
+	#ZL 85,y,"2x zoom+pattern"
+	#UI 100,y+a,BTel
+	#UM 1
+	#UZ 1,1
+
+	#MA MnClown1,MnClown9,2
+
+;-----------------------------------------------------------------------------
+; Jonglierender Clown
+
+cx=4       ; Position des Clown-Bildes
+cy=17
+
+MAKRO: MnClown1
+	#UI cx,cy,BClown1         ; Bild Clown 1 aus EEPROM anzeigen
+
+MAKRO: MnClown2
+	#UI cx,cy,BClown2         ; Bild Clown 2 aus EEPROM anzeigen
+
+MAKRO: MnClown3
+	#UI cx,cy,BClown3         ; Bild Clown 3 aus EEPROM anzeigen
+
+MAKRO: MnClown4
+	#UI cx,cy,BClown4         ; Bild Clown 4 aus EEPROM anzeigen
+
+MAKRO: MnClown5
+	#UI cx,cy,BClown5         ; Bild Clown 5 aus EEPROM anzeigen
+
+MAKRO: MnClown6
+	#UI cx,cy,BClown6         ; Bild Clown 6 aus EEPROM anzeigen
+
+MAKRO: MnClown7
+	#UI cx,cy,BClown7         ; Bild Clown 7 aus EEPROM anzeigen
+
+MAKRO: MnClown8
+	#UI cx,cy,BClown8         ; Bild Clown 8 aus EEPROM anzeigen
+
+MAKRO: MnClown9
+	#UI cx,cy,BClown9         ; Bild Clown 9 aus EEPROM anzeigen
+

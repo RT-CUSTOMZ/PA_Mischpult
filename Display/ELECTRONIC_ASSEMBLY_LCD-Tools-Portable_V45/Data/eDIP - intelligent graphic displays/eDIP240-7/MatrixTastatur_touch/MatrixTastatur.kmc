@@ -1,0 +1,52 @@
+eDIP240-7   "Tasten Demo"     ; nur ohne Touch !
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+Simulation			; simulate eDIP240-7 on PC
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>
+include <..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo1.bmp>
+
+;-------------------------------------------------------------------------------
+MnTastenInit=10
+
+;-------------------------------------------------------------------------------
+;include matrix keyboard
+Path: <>
+include <Matrix4x3.kmi> ; double klick to open
+;-------------------------------------------------------------------------------
+
+Macro: 0
+	#MN MnTastenInit

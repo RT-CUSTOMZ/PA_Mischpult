@@ -1,0 +1,118 @@
+;------------------------------------------------------------------------------
+;Bilder einbinden
+
+PATH: <..\..\BITMAPS\monochrome\>
+
+BStift = 1
+Picture:  BStift   <Stift.BMP>
+
+BStop = 2
+Picture:  BStop    <STOP.BMP>
+
+BEA2 = 3
+Picture:  BEA2     <EA2.BMP>
+
+BTel = 4
+Picture:  BTel     <TEL.BMP>
+
+BThermo = 5
+Picture:  BThermo  <THERMO2.BMP>
+
+BFinger = 6
+Picture:  BFinger  <FINGER2.BMP>
+
+
+BTerra1 = 11
+BTerra2 = BTerra1 + 1
+BTerra3 = BTerra1 + 2
+BTerra4 = BTerra1 + 3
+BTerra5 = BTerra1 + 4
+BTerra6 = BTerra1 + 5
+BTerra7 = BTerra1 + 6
+BTerra8 = BTerra1 + 7
+BTerra9 = BTerra1 + 8
+BTerra10= BTerra1 + 9
+BTerra11= BTerra1 +10
+BTerra12= BTerra1 +11
+BTerra13= BTerra1 +12
+BTerra14= BTerra1 +13
+BTerra15= BTerra1 +14
+BTerra16= BTerra1 +15
+BTerra17= BTerra1 +16
+BTerra18= BTerra1 +17
+BTerra19= BTerra1 +18
+BTerra20= BTerra1 +19
+BTerra21= BTerra1 +20
+BTerra22= BTerra1 +21
+BTerra23= BTerra1 +22
+BTerra24= BTerra1 +23
+BTerra25= BTerra1 +24
+BTerra26= BTerra1 +25
+BTerra27= BTerra1 +26
+BTerra28= BTerra1 +27
+BTerra29= BTerra1 +28
+BTerra30= BTerra1 +29
+BTerra31= BTerra1 +30
+BTerra32= BTerra1 +31
+BTerra33= BTerra1 +32
+BTerra34= BTerra1 +33
+BTerra35= BTerra1 +34
+BTerra36= BTerra1 +35
+BTerra37= BTerra1 +36
+BTerra38= BTerra1 +37
+BTerra39= BTerra1 +38
+BTerra40= BTerra1 +39
+BTerra41= BTerra1 +40
+BTerra42= BTerra1 +41
+BTerra43= BTerra1 +42
+BTerra44= BTerra1 +43
+BTerra45= BTerra1 +44
+
+PATH: <..\..\BITMAPS\monochrome\Terra\>
+
+Picture:  BTerra1      <TERRA_01.BMP>
+Picture:  BTerra2      <TERRA_02.BMP>
+Picture:  BTerra3      <TERRA_03.BMP>
+Picture:  BTerra4      <TERRA_04.BMP>
+Picture:  BTerra5      <TERRA_05.BMP>
+Picture:  BTerra6      <TERRA_06.BMP>
+Picture:  BTerra7      <TERRA_07.BMP>
+Picture:  BTerra8      <TERRA_08.BMP>
+Picture:  BTerra9      <TERRA_09.BMP>
+Picture:  BTerra10     <TERRA_10.BMP>
+Picture:  BTerra11     <TERRA_11.BMP>
+Picture:  BTerra12     <TERRA_12.BMP>
+Picture:  BTerra13     <TERRA_13.BMP>
+Picture:  BTerra14     <TERRA_14.BMP>
+Picture:  BTerra15     <TERRA_15.BMP>
+Picture:  BTerra16     <TERRA_16.BMP>
+Picture:  BTerra17     <TERRA_17.BMP>
+Picture:  BTerra18     <TERRA_18.BMP>
+Picture:  BTerra19     <TERRA_19.BMP>
+Picture:  BTerra20     <TERRA_20.BMP>
+Picture:  BTerra21     <TERRA_21.BMP>
+Picture:  BTerra22     <TERRA_22.BMP>
+Picture:  BTerra23     <TERRA_23.BMP>
+Picture:  BTerra24     <TERRA_24.BMP>
+Picture:  BTerra25     <TERRA_25.BMP>
+Picture:  BTerra26     <TERRA_26.BMP>
+Picture:  BTerra27     <TERRA_27.BMP>
+Picture:  BTerra28     <TERRA_28.BMP>
+Picture:  BTerra29     <TERRA_29.BMP>
+Picture:  BTerra30     <TERRA_30.BMP>
+Picture:  BTerra31     <TERRA_31.BMP>
+Picture:  BTerra32     <TERRA_32.BMP>
+Picture:  BTerra33     <TERRA_33.BMP>
+Picture:  BTerra34     <TERRA_34.BMP>
+Picture:  BTerra35     <TERRA_35.BMP>
+Picture:  BTerra36     <TERRA_36.BMP>
+Picture:  BTerra37     <TERRA_37.BMP>
+Picture:  BTerra38     <TERRA_38.BMP>
+Picture:  BTerra39     <TERRA_39.BMP>
+Picture:  BTerra40     <TERRA_40.BMP>
+Picture:  BTerra41     <TERRA_41.BMP>
+Picture:  BTerra42     <TERRA_42.BMP>
+Picture:  BTerra43     <TERRA_43.BMP>
+Picture:  BTerra44     <TERRA_44.BMP>
+Picture:  BTerra45     <TERRA_45.BMP>
+

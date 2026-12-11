@@ -1,0 +1,39 @@
+eLABEL20-A   "init / delivery state"     ; define eLABEL, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eLABEL on COM/USB
+
+COM1: 115200			; program eLABEL on COMx with 115200 Baud
+;USB: 115200, "9780-3USB"	; use EA 9780-xUSB and program eLABEL with 115200 baud
+
+;VERIFY			; verify after program
+
+progadr = 0		; Constant for program address
+RS485ADR: progadr	; program only eDIP with address xx (possible addresses: 0..255)
+
+;newadr = 10		; Constant for new software address, see Makro 0 (#KA newadr)
+			; (software addres only possible for hardware address 0)
+newadr = progadr	; do not change the address
+
+
+;------------------------------------------------------------------------------
+; load defaults (include data)
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>     ; the two dots mean an indirect path (one folder back, like DOS-command)
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+	#KA newadr

@@ -1,0 +1,228 @@
+KIT320-8   "Muster/Rahmen-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+;------------------------------------------------------------------------------
+; interne Fontkonstanten
+
+FONT4x6  = 1
+FONT5x6  = 2
+FONT6x8  = 3
+FONT8x8  = 4
+FONT7x12 = 5
+FONT8x16 = 6
+
+;------------------------------------------------------------------------------
+;Font einbinden
+
+PATH: <..\..\FONTS\>
+
+CHICAGO = 7
+Font: CHICAGO, <CHICAG16.FXT>
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+	
+WatchdogMakro:		; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Macro: 0
+	#DL
+	#ZF CHICAGO
+	#ZC 160,0, "interne Muster"
+B=35
+H=B
+XA=5
+YA=17
+X=0
+Y=16
+N=1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=0
+Y=Y+H+YA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+
+
+	#ZC 160,122, "interne Rahmen/Tasten"
+B=35
+H=B
+XA=5
+YA=17
+X=0
+Y=140
+N=1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=0
+Y=Y+H+YA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, N+48
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, 0,0, ""
+	#ZC X+B/2,Y+H+1, '1',N+48-10

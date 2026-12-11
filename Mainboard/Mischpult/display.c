@@ -441,7 +441,7 @@ _Bool react_A(const unsigned char * data)
 				/*
 				* DMX page buttons (graphics in draw_dmx_menu, DMX frames built in dmx_compose.c)
 				* 210 / 211      input USB / XLR (radio group with work light)
-				* 212 / 213      output select on / off: generated colors to Strobe / PA output
+				* 212 / 213      scope Global / Group: Link colors and effects on the whole universe / only the defined addresses
 				* 214            work light
 				* 215 / 216 / 217  Flash / Puke / Strobe pressed, 220 / 221 / 222 released
 				* 223 - 226      R / G / B / Solid on, 227 - 230 off
@@ -463,11 +463,11 @@ _Bool react_A(const unsigned char * data)
 				break;
 
 				case 212:
-				dmx_compose_target(DMX_OUT_STROBE);
+				dmx_compose_scope(DMX_SCOPE_GLOBAL);
 				break;
 
 				case 213:
-				dmx_compose_target(DMX_OUT_PA);
+				dmx_compose_scope(DMX_SCOPE_GROUP);
 				break;
 
 				case 214:

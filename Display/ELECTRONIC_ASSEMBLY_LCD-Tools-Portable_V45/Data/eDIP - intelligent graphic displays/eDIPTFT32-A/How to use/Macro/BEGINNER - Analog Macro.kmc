@@ -1,0 +1,107 @@
+eDIPTFT32-A "Analog Macro" ; Projectname" max. 32 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea2_making_things_easy_178x63.bmp>	; double click to open Bitmap Editor
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 70,10,1			; place Picture no. 1
+	#GD 60,75,260,75		; draw a Line
+	#GR 220,85,310,190		; draw a rectangle
+
+;---- Write some information ----
+	#FZ WHITE, BLACK	;string color
+	#ZF CHICAGO14		;string font
+	#ZC 100,90, "Analog input (AIN1 Pin 23):"
+	#ZR 300,90, "Calibration:"
+
+;---- Place a bargraph no. 1 ----	
+	#BM 0					; set fill pattern for bargraph (none)
+	#FB GREEN,BLACK,WHITE		; set colour for bargraph pattern, background and frame
+						; same as "#FB 4,1,8
+	#BE 114				; set the bargraph frame type
+	#BR 1,10,200,310,230,0,250,5	; define bargraph no. 1 with size, value and type (250 = Vdd)
+
+;--- Analog input ---
+	#VB 1, 1			; assign analog input 1 to bargraph 1
+	#VR 1				; redraw bargraph analog input 1
+
+;---- show the value of the analog input 1 on the display ----
+	#FV 1,GREEN,BLACK			; set the colour of the value text and the background
+	#VF 1,7				; set the textfont no.7
+	#VZ 1,1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#VE 1,"0=0.000;5000=5.000"		; set new user format for AIN1
+	#VG 1,190,130				; place the value of AIN 1 to row 190 and line 130
+
+;---- writing "V" as Text to the display ----
+	#ZF 6					; set the textfont no.6;
+	#FZ GREEN,BLACK			; set the colour of the value text and the background
+	#ZZ 1,1				; set the zoom for the text size 1 in horizontal and vertical
+	#ZR 210,155,"V"			; place the text "%" to row 200 and line 145
+
+;--- 2 Touchbuttons (Calibration) ---
+	#AE 14,0				; set Frame style no. 14 and rotation for Touch (1..20)
+	#AF 5					; set font no. 5 for Touch area
+	#AT 235,110,295,140,1,0 "5V" 	; 
+	#AT 235,150,295,180,2,0 "3.3V"	
+
+
+
+;-------------------------------------------------------------------------------
+AnalogMacro 0:		; this macro is called by evry change of input voltage AIN1
+	#VR 1			; redraw bargraph analog input 1
+	#VG 1,190,130		; refresh value
+	;#VD 1			; send analog value
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro 1:
+	#V@ 1,5000			; calibration procedure to set 5.0V
+	#VE 1,"0=0.000;5000=5.000"	; set new user format for AIN1
+	
+
+;-------------------------------------------------------------------------------
+TouchMacro 2:
+	#V@ 1,3300			; calibration procedure to set 3.3V
+	#VE 1,"0=0.000;3300=3.300"	; set new user format for AIN1
+
+
+
+

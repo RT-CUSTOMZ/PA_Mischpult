@@ -1,0 +1,77 @@
+eDIPTFT57-A "Simple keyboard" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;Include Pictures
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea logo making things easy black.bmp>	; double click to open
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+	#UI 202,20,1			; place Picture no. 1
+	#GD 200,120,438,120		; draw a Line
+
+;---- Place Editbox ----
+	#EF SWISS30B				; select font
+	#FQ BLUE, WHITE, BLUE		; set frame colors
+	#FH WHITE, BLUE, BLUE, YELLOW	; set text colors
+	#EE 20					; define frame
+	#EO 10,10,10,10			; define offset between frame and text
+	#EL 1, 0, 30,140,610,210,"" 	; define left justified editbox
+	#EA 1					; activate editbox
+
+;---- Place Keyboard ----
+	#FK BLUE,WHITE,BLUE,YELLOW,BLUE,YELLOW	; keyboard frame colors
+	#FS RED,WHITE,RED,YELLOW,BLUE,YELLOW	; special keys for keyboard frame colors
+	#FF WHITE, BLUE				; keyboard text color
+	#FY BLACK, BLUE				; special key text color
+	#KF SWISS30B, CHICAGO14, SWISS30B, CHICAGO14	; select fonts for keyboard
+	#KE 6,6					; frame
+	#KL 6, "CAPS"					; define labels for special keys
+	#KL 8, "<--"
+	#KL 12, "CLR"
+	#KL 13, "Return"
+	#KL 5, "Shift"
+	#KL ' ',"Space"
+
+	; define two keyboards, for capital and small letters '\' means special command
+	; '|' means next line of keyboard
+	#KB 1, "^1234567890ß\8\C|\6qwertzuiopü+\D\D|\5asdfghjklöä#\N|<yxcvbnm,.-|    "
+	#KB 2, "°!"'"§$%&/()=?\8\C|\6QWERTZUIOPÜ*\D\D|\5ASDFGHJKLÖÄ\N'"'|<YXCVBNM;:_|    "
+
+
+	#KP 0,240,639,479,3	 ; set keyboard position
+	#KS 1,1		 ; show keyboard

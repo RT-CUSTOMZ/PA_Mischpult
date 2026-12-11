@@ -1,0 +1,356 @@
+Macro: REGISTER
+	;Draw Register Box
+	#RE REGISTERUSE-1, 0
+	#FR COL_REG_OUT_NORMAL,NOCHANGE,COL_REG_FIL_SELECTION
+	#RR X_REG_S-8, Y_REG_S+REG_H-1, XMAX, YMAX
+	;Draw Register
+	#FE COL_REG_OUT_NORMAL,NOCHANGE,COL_REG_FIL_NORMAL, COL_REG_OUT_SELECTION,NOCHANGE,COL_REG_FIL_SELECTION
+	#FA COL_REG_FONT_NORMAL,COL_REG_FONT_SELECTION
+	#AE REGISTERUSE,0
+	#AF CHICAGO14
+	#AR REGISTERGROUP
+x=X_REG_S
+y=Y_REG_S
+w=REG_W
+h=REG_H
+p=REG_P
+tm=REG_SW
+	#AK x,y,x+w,y+h, tm++, 0, "Switch"
+x += w + p
+	#AK x,y,x+w,y+h, tm++, 0, "Bar"
+x += w + p
+	#AK x,y,x+w,y+h, tm++, 0, "Instrument"
+x += w + p
+	#AK x,y,x+w,y+h, tm++, 0, "Draw"
+x += w + p
+	#AK x,y,x+w,y+h, tm++, 0, "Menue"
+x += w + p
+	#AK x,y,x+w,y+h, tm++, 0, "MenueBox"
+x += w + p
+	#AK x,y,x+w,y+h, tm++, 0, "Keyboard"
+x += w + p
+	#AK x,y,x+w,y+h, tm++, 0, "Editfield"
+	#AP REG_SW, 1
+	#MK 1
+	#AR 0
+	
+	;Draw volume-buttons
+	#AE 1,0
+	#FE COL_VOL,COL_REG_OUT_NORMAL,COL_VOL, COL_REG_FIL_SELECTION,COL_REG_OUT_SELECTION,COL_REG_FIL_SELECTION
+	#FA COL_REG_FONT_NORMAL,COL_REG_FONT_SELECTION
+	#AR VOLUMEGROUP
+tm=VOLUME0 
+p=SONGBT_P
+w=(XPIXEL-2*8 - (96/4)*p) / (96/4) ;only to calculate of start x
+x=XPIXEL-8*VOL_WIDTH-8*p-((XPIXEL-(w*24+SONGBT_P*24))/2)
+h=(YPIXEL-Y_REG_S-REG_H - p  * 5) / (4+1)-p
+y=Y_REG_S+REG_H+p
+w=VOL_WIDTH
+
+	#AT x,y,x+w,y+h, tm++, 0, "V0"
+x+=VOL_WIDTH+p
+	#AT x,y,x+w,y+h, tm++, 0, "V1"
+x+=VOL_WIDTH+p
+	#AT x,y,x+w,y+h, tm++, 0, "V2"
+x+=VOL_WIDTH+p
+	#AT x,y,x+w,y+h, tm++, 0, "V3"
+x+=VOL_WIDTH+p
+	#AT x,y,x+w,y+h, tm++, 0, "V4"
+x+=VOL_WIDTH+p
+	#AT x,y,x+w,y+h, tm++, 0, "V5"
+x+=VOL_WIDTH+p
+	#AT x,y,x+w,y+h, tm++, 0, "V6"
+x+=VOL_WIDTH+p
+	#AT x,y,x+w,y+h, tm++, 0, "V7"
+	#AP VOLUME7, 1
+	#AR 0
+
+
+
+	;Draw Songnumberbuttons´
+tm=SOUNDS
+p=SONGBT_P
+h=(YPIXEL-Y_REG_S-REG_H - p  * 5) / (4+1)
+w=(XPIXEL-2*8 - (80/4)*p) / (80/4)
+x=(XPIXEL-(w*80/4+p*80/4))/2
+y=Y_REG_S+REG_H+h+p
+ys=y
+
+	#FE COL_REG_FIL_NORMAL,COL_REG_OUT_NORMAL,COL_REG_FIL_NORMAL, COL_REG_FIL_SELECTION,COL_REG_OUT_SELECTION,COL_REG_FIL_SELECTION
+	#FA COL_REG_FONT_NORMAL,COL_REG_FONT_SELECTION
+	#AE SONGBT_FR,0
+	
+	#FE COL_NOSND, WHITE, COL_NOSND, NOCHANGE, NOCHANGE, NOCHANGE
+	#AT x, Y_REG_S+REG_H+SONGBT_P, x+2*w+p, Y_REG_S+REG_H+SONGBT_P+(YPIXEL-Y_REG_S-REG_H - SONGBT_P  * 5) / (4+1)-SONGBT_P, tm , 0, "no"
+tm++
+	#FE COL_TONELESS, WHITE, COL_TONELESS, NOCHANGE, NOCHANGE, NOCHANGE
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#FE COL_TONE, WHITE, COL_TONE, NOCHANGE, NOCHANGE, NOCHANGE
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#FE COL_DOUBLE, WHITE, COL_DOUBLE, NOCHANGE, NOCHANGE, NOCHANGE
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#FE COL_MELODY, WHITE, COL_MELODY, NOCHANGE, NOCHANGE, NOCHANGE
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+x+=w+p
+y=ys
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+y+=h+p
+tm++
+	#AT x, y, x+w, y+h, tm , 0, !STR(tm-SOUNDS,0)!
+
+#FE COL_REG_FIL_NORMAL,COL_REG_OUT_NORMAL,COL_REG_FIL_NORMAL, COL_REG_FIL_SELECTION,COL_REG_OUT_SELECTION,COL_REG_FIL_SELECTION
+
+
+
+
+
+
+	

@@ -1,0 +1,90 @@
+eDIPTFT57-A   "Menu"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Picture 1 <..\..\..\bitmaps\color\ea logo making things easy black.bmp>	; double click to open Bitmap Editor
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+	#UI 202,0,1			; place Picture no. 1
+	#GD 200,90,438,90		; draw a Line
+
+;--- Place Menue ---
+	#NF SWISS30B		; set Menue font to Geneva10 
+				; same as #NF 4
+	#NY 2,2		; adding 2 additional dots between two menue items
+	#NW 0			; menu angle
+	#NT 1			; touch menu opens automatically
+
+	#AM 50,190,200,220,0,0,10, "UCMenu1|Item1|Item2|Item3"		; place Menu1, opening down (U), text centered (C)
+										; MenuMacro 10+Itemnumber is called
+										; Item1 has no. 0, Item2 has 1...
+	#AM 203,190,353,220,0,0,20, "UCMenu2|Item1|Item2"			; place Menu2, opening down (U), text centered (C)
+										; MenuMacro 20+Itemnumber is called
+	#AM 356,190,506,220,0,0,30, "UCMenu3|Item1|Item2|Item3|Item4"	; place Menu3, opening down (U), text centered (C)
+										;MenueMacro 30+Itemnumber is called
+
+	#ZF SWISS30B
+	#FZ WHITE, BLACK
+
+;-------------------------------------------------------------------------------
+MenueMacro: 10	;Menu 1 Item 1
+	#ZL 60,300,"Selected: Menue 1, Item 1" ; place text
+
+MenueMacro: 11	;Menu 1 Item 2
+	#ZL 60,300,"Selected: Menue 1, Item 2"
+
+MenueMacro: 12	;Menu 1 Item 3
+	#ZL 60,300,"Selected: Menue 1, Item 3"
+
+;-------------------------------------------------------------------------------
+MenueMacro: 20	;Menu 2 Item 1
+	#ZL 60,300,"Selected: Menue 2, Item 1" ; place text
+
+MenueMacro: 21	;Menu 2 Item 2
+	#ZL 60,300,"Selected: Menue 2, Item 2"
+
+;-------------------------------------------------------------------------------
+MenueMacro: 30	;Menu 3 Item 1
+	#ZL 60,300,"Selected: Menue 3, Item 1" ; place text
+
+MenueMacro: 31	;Menu 3 Item 2
+	#ZL 60,300,"Selected: Menue 3, Item 2"
+
+MenueMacro: 32	;Menu 3 Item 3
+	#ZL 60,300,"Selected: Menue 3, Item 3"
+
+MenueMacro: 33	;Menu 3 Item 3
+	#ZL 60,300, "Selected: Menue 3, Item 4"

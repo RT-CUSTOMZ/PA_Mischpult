@@ -1,0 +1,85 @@
+eDIP160-7   "Blink-modes with gray-scale"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo1.bmp>
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+
+	#UI 35,0,6			; place logo
+
+;--- Place 2 buttons ---
+	#AR 1					; define radiogrup
+	#AE 13					; define frame
+	#AF CHICAGO14				; define touchlabelfont
+ 	#AK  20,30, 70,50, 1,0, "FLASH"	; place button "blink"
+ 	#AK 100,30,150,50, 2,0, "GRAY"	; place button "gray"
+	#AP 1,1				; activate button 1 in group 1
+
+;--- Place text ---
+	#ZF CHICAGO14		; select textfont
+	#ZC 80,60, "~OnOff dark~|&OffOn light&"	; place text, the special characters 
+							; '~', '&' are described in line 68 and follwings
+							; '|' means next line
+							
+;-------------------------------------------------------------------------------
+Touchmakro: 1 ; Flashing
+	#DG 0	; grayscalemode off -> flashing possible		
+		; text between '~' flashes on/off (see l. 62)
+		; text between '&' flashes off/on	(see l. 62)
+Touchmakro: 2 ; Grayscale modus
+	#DG 1	; grayscalemode on -> flashing impossible		
+		; text between '~' dark gray (see l. 62)
+		; text between '&' light gray (see l. 62)
+
+
+	
+
+
+	
+	
+	
+
+	

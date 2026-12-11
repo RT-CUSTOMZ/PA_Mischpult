@@ -1,0 +1,117 @@
+KIT320-8   "Font-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+;SIMULATION		; start simulation
+
+COM2: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+;------------------------------------------------------------------------------
+; interne Fontkonstanten
+
+FONT4x6  = 1
+FONT5x6  = 2
+FONT6x8  = 3
+FONT8x8  = 4
+FONT7x12 = 5
+FONT8x16 = 6
+
+;------------------------------------------------------------------------------
+;Fonts einbinden max. 10 (FontNr. 7..16)
+
+GENEVA12  = 7
+GENEVA13  = 8
+GENEVA15  = 9
+GENEVA18  = 10
+CHICAGO16 = 11
+SWISS28   = 12
+SWISS40   = 13
+BIGZIF    = 14
+
+PATH: <..\..\FONTS\>
+
+Font: GENEVA12,  <GENEVA12.FXT>
+Font: GENEVA13,  <GENEVA13.FXT>
+Font: GENEVA15,  <GENEVA15.FXT>
+Font: GENEVA18,  <GENEVA18.FXT>
+Font: CHICAGO16, <CHICAG16.FXT>
+Font: SWISS28,   <SWISS28.FXT>
+Font: SWISS40,   <SWISS40.FXT>
+Font: BIGZIF,    <BIGZIF57.FXT>
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+	
+WatchdogMakro:		; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Macro: 0
+	#DL
+
+	#ZF FONT4x6
+	#ZL 0,  0, "Schriftprobe mit Font4x6"
+
+	#ZF FONT5x6
+	#ZL 0, 8, "Schriftprobe mit Font5x6"
+	#ZF FONT6x8
+	#ZL 0, 16, "Schriftprobe mit Font6x8"
+	#ZF FONT7x12
+	#ZL 0, 25, "Schriftprobe mit Font7x12"
+	#ZF FONT8x8
+	#ZL 0, 40, "Schriftprobe mit Font8x8"
+	#ZF FONT8x16
+	#ZL 0, 50, "Schriftprobe mit Font8x16"
+
+	#ZF GENEVA12
+	#ZL 0, 75, "Schriftprobe mit Geneva 12"
+	#ZF GENEVA13
+	#ZL 0, 88, "Schriftprobe mit Geneva 13"
+	#ZF GENEVA15
+	#ZL 0,101, "Schriftprobe mit Geneva 15"
+	#ZF GENEVA18
+	#ZL 0,115, "Schriftprobe mit Geneva 18"
+
+	#ZF CHICAGO16
+	#ZL 0,140, "Schriftprobe mit Chicago"
+
+	#ZF SWISS28
+	#ZL 0,170, "Schriftprobe mit Swiss 28"
+	#ZF SWISS40
+	#ZL 0,200 "Schriftprobe Swiss 40"
+
+	#ZF BIGZIF
+	#ZR 319,0, "123|456|789"
+

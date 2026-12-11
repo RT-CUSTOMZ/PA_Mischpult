@@ -1,0 +1,120 @@
+eDIP160-7   "Radiogroup w. Memoryfunction"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>
+Picture: 6 <howtouselogo1.bmp>
+Picture: 7 <button\Radio60x12_0.bmp>,<button\Radio60x12_1.bmp>
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 35,0,6			; place logo
+	#YM 1				; set pin 25 (IN8/OUT1) as an outpust
+
+	#AT 90,30,159,60,100,0,"Delete|Buttons"
+	#AT 90,66,159,94,101,0,"CRestore|Buttons"
+
+	#MB 1				; display Radiobuttons once
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: 1
+	#ZF GENEVA10			; use textfont no. 4
+	#YD 1,0,1			; "Redefine" BitMacor #1 into #1
+TouchMacro: 2
+	#ZF GENEVA10			; use textfont no. 4
+	#YD 1,0,2			; Redefine BitMacor #1 into #2
+TouchMacro: 3
+	#ZF GENEVA10			; use textfont no. 4
+	#YD 1,0,3			; Redefine BitMacor #1 into #3
+
+
+	
+TouchMacro: 100
+	#AL 1,1			; Delete Radiobuttons
+	#AL 2,1
+	#AL 3,1
+
+TouchMacro: 101
+	#YW 1,0				; reset the port to start bitmacro 1
+
+Macro: 100
+	#AP 1,1				; activate radiobutton 1
+	#AR 1
+	#AF GENEVA10				; define next buttons as radiogroup 1
+	#AJ 5, 30, 7, 1,0,"RButton 1"	; place radiobutton 1 with picture radiobutton and downcode 1, 'R'= right aligned
+	#AJ 5, 55, 7, 2,0,"RButton 2"	; place radiobutton 1 with picture radiobutton and downcode 2, 'R'= right aligned
+	#AJ 5, 80, 7, 3,0,"RButton 3"	; place radiobutton 1 with picture radiobutton and downcode 3, 'R'= right aligned
+	#AR 0					; next buttons do not belong to any radiogroup
+
+
+
+Bitmacro: 1
+;---- Place radiobuttons ----
+	#MT 100				; delete Radiobuttons to prevent double-definition
+	#MN 100				; define Radiobuttons 1,2,3
+	#MT 1					; call Touchmacro from radiobutton 1
+	#AP 1,1				; activate radiobutton 2
+	#YW 1,1				; Set Port
+
+	
+Bitmacro: 2
+;---- Place radiobuttons ----
+	#MT 100				; delete Radiobuttons to prevent double-definition
+	#MN 100				; define Radiobuttons 1,2,3
+	#MT 2					; call Touchmacro from radiobutton 1
+	#AP 2,1				; activate radiobutton 2
+	#YW 1,1				; Set Port
+
+	
+Bitmacro: 3
+;---- Place radiobuttons ----
+	#MT 100				; delete Radiobuttons to prevent double-definition
+	#MN 100				; define Radiobuttons 1,2,3
+	#AP 3,1				; activate radiobutton 1
+	#MT 3					; call Touchmacro from radiobutton 1
+	#YW 1,1				; Set Port
+
+	
+Bitmacro: 9					; empty macro to prevent putting data into send buffer
+	#ZT

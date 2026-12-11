@@ -2,7 +2,7 @@ eDIP320-8   "BMP-File"     ; define eDIP, "Projectname" max. 32 character
 
 AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
 
-COM8: 115200					; program eDIP on COMx with 115200 Baud
+COM10: 115200					; program eDIP on COMx with 115200 Baud
 ;USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
 
 ;VERIFY					; verify after program
@@ -10,9 +10,9 @@ COM8: 115200					; program eDIP on COMx with 115200 Baud
 ;------------------------------------------------------------------------------
 ; load defaults
 
-include <..\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\default_constant.kmi>	; double click to open
-include <..\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\default_font.kmi>
-include <..\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\default_pictures.kmi>
+include <../ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45/Data/eDIP - intelligent graphic displays\eDIP320-8/default_constant.kmi>	; double click to open
+include <../ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45/Data/eDIP - intelligent graphic displays\eDIP320-8/default_font.kmi>
+include <../ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45/Data/eDIP - intelligent graphic displays\eDIP320-8/default_pictures.kmi>
 
 
 ;-------------------------------------------------------------------------------
@@ -54,7 +54,7 @@ Picture: 22 <Volume_Up.bmp>,<Volume_Up_Selected.bmp>
 Picture: 23 <Volume_Down.bmp>,<Volume_Down_Selected.bmp>
 Picture: 24 <DMX_Intern.bmp>,<DMX_Intern_Selected.bmp>
 Picture: 25 <DMX_Input.bmp>,<DMX_Input_Selected.bmp>
-Picture: 26 <DMX_S2L.bmp>,<DMX_S2L_Selected.bmp>
+Picture: 26 <DMX_Group.bmp>,<DMX_Global_Selected.bmp>
 Picture: 27 <Work_Light.bmp>,<Work_Light_Selected.bmp>
 Picture: 28 <Brightness.bmp>
 Picture: 29 <Frequency.bmp>

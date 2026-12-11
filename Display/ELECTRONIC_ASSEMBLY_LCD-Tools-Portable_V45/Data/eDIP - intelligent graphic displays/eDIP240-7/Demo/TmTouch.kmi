@@ -1,0 +1,412 @@
+TouchMakro: TmTouch
+	#MN MnClrReturn2HauptMenu
+
+x1=0
+y1=0
+x2=90
+y2=YMAX-22
+	#RR x1,y1,x2,y2, 13
+	#ZF CHICAGO14
+	#ZV SET
+	#ZC (x2-x1)/2,y1+1,"Touch Demo"
+	#GR x1,y1+15,x2,y1+15
+
+h2=21
+x=x1+5
+y=y1+17
+	#ZF GENEVA10
+      	#ZV REPLACE
+	#ZL x,y,"- touchcontroller|  onboard"
+y=y+h2	
+	#ZL x,y,"- switch and|  push buttons"
+y=y+h2	
+	#ZL x,y,"- free position|  and size"
+y=y+h2	
+	#ZL x,y,"- bargraph as|  input"
+	
+	#BR 1, 0,YMAX-15,x2+22,YMAX, 0,200, 3,10
+	#BA 1,100
+	#AB 1
+	#BO 2, x2+7,0,x2+22,y2, 0,200, 1,4
+	#BA 2,100
+	#AB 2
+
+	#AE 13
+	#AF GENEVA10
+	#AK 120,112,175,127, TmMakeTastForm,TmClrTastForm, "border"
+
+	#AI EIN
+	#AE 17
+	#MN MnMakeZifBlock
+	#ZF BIGZIF57
+
+	;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;----------------------------------------------------------------------------
+
+ZIFX = x2+24
+ZIFY = 27
+
+TouchMakro: TmTouchZif0
+  #ZL ZIFX,ZIFY,'0'
+
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif1
+  #ZL ZIFX,ZIFY,'1'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif2
+  #ZL ZIFX,ZIFY,'2'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif3
+  #ZL ZIFX,ZIFY,'3'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif4
+  #ZL ZIFX,ZIFY,'4'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif5
+  #ZL ZIFX,ZIFY,'5'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif6
+  #ZL ZIFX,ZIFY,'6'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif7
+  #ZL ZIFX,ZIFY,'7'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif8
+  #ZL ZIFX,ZIFY,'8'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+TouchMakro: TmTouchZif9
+  #ZL ZIFX,ZIFY,'9'
+ ;---- Back to main menu ----
+ #MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					; if no Button is pressed
+
+;----------------------------------------------------------------------------
+
+Makro: MnMakeZifBlock
+	#AF CHICAGO14
+ZBB = 30
+ZBH = 28
+ZBA = 3
+ZBX = XMAX - 3*ZBB + ZBA
+ZBY = 0
+	#AT ZBX+0*ZBB, ZBY+0*ZBH, ZBX+1*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif1, 0, "1"	
+	#AT ZBX+1*ZBB, ZBY+0*ZBH, ZBX+2*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif2, 0, "2"	
+	#AT ZBX+2*ZBB, ZBY+0*ZBH, ZBX+3*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif3, 0, "3"	
+	
+	#AT ZBX+0*ZBB, ZBY+1*ZBH, ZBX+1*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif4, 0, "4"	
+	#AT ZBX+1*ZBB, ZBY+1*ZBH, ZBX+2*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif5, 0, "5"	
+	#AT ZBX+2*ZBB, ZBY+1*ZBH, ZBX+3*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif6, 0, "6"	
+
+	#AT ZBX+0*ZBB, ZBY+2*ZBH, ZBX+1*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif7, 0, "7"	
+	#AT ZBX+1*ZBB, ZBY+2*ZBH, ZBX+2*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif8, 0, "8"	
+	#AT ZBX+2*ZBB, ZBY+2*ZBH, ZBX+3*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif9, 0, "9"	
+
+	#AT ZBX+1*ZBB, ZBY+3*ZBH, ZBX+2*ZBB-ZBA, ZBY+4*ZBH-ZBA, TmTouchZif0, 0, "0"	
+
+ 	;---- Back to main menu ----
+ 	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+						; if no Button is pressed
+
+Makro: MnClrZifBlock
+	#AL TmTouchZif0, 0	
+	#AL TmTouchZif1, 0	
+	#AL TmTouchZif2, 0	
+	#AL TmTouchZif3, 0	
+	#AL TmTouchZif4, 0	
+	#AL TmTouchZif5, 0	
+	#AL TmTouchZif6, 0	
+	#AL TmTouchZif7, 0	
+	#AL TmTouchZif8, 0	
+	#AL TmTouchZif9, 0	
+
+;----------------------------------------------------------------------------
+
+TouchMakro: TmMakeTastForm
+x1=128
+y1=0
+x2=XMAX
+y2=110
+	#CS x1,y1,x2,y2
+	#AI AUS
+	#AE 5
+	#AT x1,y1,x2,y2, TmTastFormDummy,0, ""
+	#AF GENEVA10
+	#AZ 1,1
+XS=x1+4
+YS=y1+4
+B=23
+H=18
+A=3
+X=XS
+Y=YS
+N=1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=XS
+Y=Y+H+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=XS
+Y=Y+H+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=XS
+Y=Y+H+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=XS
+Y=Y+H+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+
+ 	;---- Back to main menu ----
+ 	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+						; if no Button is pressed
+
+
+TouchMakro: TmClrTastForm
+	#AL TmTastForm1,0
+	#AL TmTastForm2,0
+	#AL TmTastForm3,0
+	#AL TmTastForm4,0
+	#AL TmTastForm5,0
+	#AL TmTastForm6,0
+	#AL TmTastForm7,0
+	#AL TmTastForm8,0
+	#AL TmTastForm9,0
+	#AL TmTastForm10,0
+	#AL TmTastForm11,0
+	#AL TmTastForm12,0
+	#AL TmTastForm13,0
+	#AL TmTastForm14,0
+	#AL TmTastForm15,0
+	#AL TmTastForm16,0
+	#AL TmTastForm17,0
+	#AL TmTastForm18,0
+	#AL TmTastFormDummy,0
+	#CR
+	#AI EIN
+
+ 	;---- Back to main menu ----
+ 	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+						; if no Button is pressed
+
+;----------------------------------------------------------------------------
+
+TouchMakro: TmTastForm1
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 1
+	#MN MnMakeZifBlock
+ 	;---- Back to main menu ----
+ 	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+						; if no Button is pressed
+
+TouchMakro: TmTastForm2
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 2
+	#MN MnMakeZifBlock
+
+
+TouchMakro: TmTastForm3
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 3
+	#MN MnMakeZifBlock
+
+
+TouchMakro: TmTastForm4
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 4
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm5
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 5
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm6
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 6
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm7
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 7
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm8
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 8
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm9
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 9
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm10
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 10
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm11
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 11
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm12
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 12
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm13
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 13
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm14
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 14
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm15
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 15
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm16
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 16
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm17
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 17
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm18
+	#AP TmMakeTastForm,0
+	#MT TmClrTastForm	
+	#MN MnClrZifBlock
+	#AE 18
+	#MN MnMakeZifBlock
+

@@ -1,0 +1,70 @@
+Picture 11, <inoutput3.bmp>
+TouchMacro: INOUT
+	#AL 0,1
+	#DL
+	#MN BACK
+	#ZF ARIAL2
+	#FZ WHITE,TRANSPARENT
+	#ZL XSTART, 10,"Inputs and Outputs"
+	#ZL XSTART,110 ,"Example schematic:"
+      ;--- Place Info-Box ---
+	YSTART=20
+	OFFSET=20+55
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR XPIXEL/2+OFFSET,YSTART,XMAX,YSTART+35
+	#ZF SWISS30B
+	#FZ YELLOW,TRANSPARENT
+	x=XPIXEL/2+OFFSET
+	#ZC x+(XMAX-x)/2,YSTART+5,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR XPIXEL/2+OFFSET,YSTART+35,XMAX,YMAX-BTNY-BTNPITCH-25
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=25
+	x=25+OFFSET
+	#ZL XPIXEL/2+x,YSTART+42+0*ystep,"8 digital inputs"
+	#ZL XPIXEL/2+x,YSTART+42+1*ystep,"8 digital outputs"
+	#ZL XPIXEL/2+x,YSTART+42+2*ystep,"2 analog inputs"
+	#ZL XPIXEL/2+x,YSTART+42+3*ystep,"Port Macros"
+	#ZL XPIXEL/2+x,YSTART+42+4*ystep,"Bit Macros"
+	#ZL XPIXEL/2+x,YSTART+42+5*ystep,"Buzzer out"
+	#ZL XPIXEL/2+x,YSTART+42+6*ystep,"External 8x8 matrix "
+	#ZL XPIXEL/2+x,YSTART+42+7*ystep,"keyboard connectable"
+	#ZL XPIXEL/2+x,YSTART+42+8*ystep,"Portexpansion; up to"
+	#ZL XPIXEL/2+x,YSTART+42+9*ystep,"256 outputs possible"
+	#ZL XPIXEL/2+x,YSTART+42+10*ystep,"Automatic port scan"
+	#ZL XPIXEL/2+x,YSTART+42+11*ystep,"Calibrtable analog inputs"
+
+	x=12+OFFSET
+	#FZ BLUE,TRANSPARENT
+	#ZL XPIXEL/2+x,YSTART+41+0*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+1*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+2*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+3*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+4*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+5*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+6*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+38+7*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+8*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+38+9*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+10*ystep,187
+	#ZL XPIXEL/2+x,YSTART+41+11*ystep,187
+	YSTART=80
+
+	#CI XSTART,173,11
+	#CR
+	#ZF ARIAL
+	#FZ WHITE, TRANSPARENT
+	#ZC 190,345, "eDIPTFT7.0"
+	#FZ BLACK, TRANSPARENT
+	#ZC 70,185, "Out 1..8|Pin25..32"
+	#ZC 190,185, "In 1..8|Pin33..40"
+	#ZC 300,185, "Analog in 1..2|Pin23..24"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+

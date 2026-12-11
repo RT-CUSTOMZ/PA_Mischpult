@@ -1,0 +1,94 @@
+eDIP240-7   "Free drawing area with clipboard"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+Simulation			; simulate eDIP240-7 on PC
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6 ;using constants makes it easier
+Picture: LOGO <howtouselogo1.bmp>
+
+;-------------------------------------------------------------------------------
+;define constants for toucmacros
+SAVE   = 1
+RECALL = 2
+
+;-------------------------------------------------------------------------------
+
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+d_xs=10 ;drawing box x_start
+d_xb=120
+d_ys=50
+d_yh=70
+;--- Place information ---
+	#ZF GENEVA10			; set font no.4
+	#ZL d_xs, d_ys-15,"Drawing area:"
+;---- Place buttons ----
+	#AF GENEVA10  				; set font no. 4 for Touch area
+	#AE 5
+x=d_xs+d_xb+20
+xb=XPIXEL-x-5
+yh=20
+pitch=5
+y=(d_yh-2*yh-pitch)/2+d_ys ;calculate the start of buttons, to be in between the drawing area
+	#AT x,y,x+xb,y+yh,SAVE,0, "Save and clear" 	; place touchbutton 1
+y+=yh+pitch
+	#AT x,y,x+xb,y+yh,RECALL,0, "CRecall"		; place touchbutton 2
+	
+;---- Place drawing area ----
+	#GR d_xs,d_ys,d_xs+d_xb,d_ys+d_yh	; place rectangle around drawing area
+	#AD d_xs+1,d_ys+1,d_xs+d_xb-1,d_ys+d_yh-1,1	; place drawing area, linewith 1
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: SAVE
+	#CS d_xs+1,d_ys+1,d_xs+d_xb-1,d_ys+d_yh-1	; drawing area is copied to the clipboard
+	#RL d_xs+1,d_ys+1,d_xs+d_xb-1,d_ys+d_yh-1	; clear drawing area
+
+TouchMacro: RECALL
+	#CR			; copy clipboard back to the display
+	
+
+
+	
+	
+	
+
+	

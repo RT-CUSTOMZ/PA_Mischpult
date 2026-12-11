@@ -1,0 +1,51 @@
+Makro-Compiler V3.1 (12.06.2012) for
+EA eDIP320-8
+
+Open File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\eDIP320-8\How to use\Picture\BEGINNER - Image Flashing.kmc>
+Open File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\eDIP320-8\default_constant.kmi>
+Open File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\eDIP320-8\default_font.kmi>
+Import Font-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\FONTS\4x6.FXT>
+            size: 4x6 dots, used codes: 32..158, 1021 bytes
+Import Font-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\FONTS\6x8.FXT>
+            size: 6x8 dots, used codes: 32..255, 2096 bytes
+Import Font-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\FONTS\7x12.FXT>
+            size: 7x12 dots, used codes: 32..255, 2800 bytes
+Import Font-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\FONTS\GENEVA10.FXT>
+            height: 10 dots, used codes: 32..248, 2017 bytes
+Import Font-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\FONTS\CHICAG14.FXT>
+            height: 14 dots, used codes: 32..248, 2739 bytes
+Import Font-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\FONTS\SWISS30B.FXT>
+            height: 30 dots, used codes: 32..248, 9457 bytes
+Import Font-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\FONTS\BIGZIF57.FXT>
+            height: 57 dots, used codes: 43..58, 3598 bytes
+Open File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\eDIP320-8\default_pictures.kmi>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Radio60x12_0.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Radio60x12_1.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Check60x12_0.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Check60x12_1.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Arrow60x13_0.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Arrow60x13_1.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterRight42x15_0.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterRight42x15_1.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterBottom36x15_0.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterBottom36x15_1.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\Bitmaps\monochrome\howtouselogo_230x50.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\Bitmaps\monochrome\cycling.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\Bitmaps\monochrome\cycling_empty.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\Bitmaps\monochrome\cycling_empty.bmp>
+Import Picture-File <H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\Bitmaps\monochrome\cycling.bmp>
+
+Write DATA-FLASH Upload File H:\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable\Data\eDIP - intelligent graphic displays\eDIP320-8\How to use\Picture\BEGINNER - Image Flashing.DF
+
+Data-Flash Memory overview:
+     System:         624 bytes
+   7 Fonts:        23728 bytes
+   8 Pictures:      4700 bytes
+   1 Macros:          31 bytes
+   0 Touchmacros:      0 bytes
+   0 Menumacros:       0 bytes
+ ----------------------------
+         sumary:   29083 bytes
+
+start eDIP-Simulation
+ERROR: cannot open C:\Programme_Sonstige\ELECTRONIC ASSEMBLY LCD-Tools Portable\bin\eDIP320-8.EXE

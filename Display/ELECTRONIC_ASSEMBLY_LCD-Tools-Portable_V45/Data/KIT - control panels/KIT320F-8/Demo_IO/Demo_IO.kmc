@@ -1,0 +1,438 @@
+KIT320F-8   "I/O-Port-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+'°' = $F8
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+UPDATE = 2
+
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+;------------------------------------------------------------------------------
+; Konstanten für Farben definieren
+
+SCHWARZ     = 0
+BLAU        = 1
+ROT         = 2
+GRUEN       = 3
+MAGENTA     = 4
+CYAN        = 5
+GELB        = 6
+WEISS       = 7
+DUNKELGRAU  = 8
+ORANGE      = 9
+VIOLETT     = 10
+WEINROT     = 11
+GRUENCYAN   = 12
+GRUENGELB   = 13
+HELLBLAU    = 14
+HELLGRAU    = 15
+TRANSPARENT = 64	; Dummy-Farbe: keine Farbe Zeichnen Ursprünglicher Hintergrund bleibt erhalten
+
+NOATTRIBUT  = 0	; kein Attribut: kein Blinken, Farbe ist invertiernbar
+SOLID       = 16	; Attribut: Farbe ist nicht invertierbar z.B für Touchtasten
+BLINKINVERS = 32	; Attribut: Farbe blinkt invers (Neuzuordung der inversen Blinkfarbe mit #QE möglich)
+BLINKONOFF  = 48	; Attribut: Farbe blinkt AN/AUS (AUS Farbe mit #QF einstellbar)
+
+CHANGECOLOR    = 128	; 128 + Farbnummer 0..15 oder 64 Transparent -> Attribut bleibt unverändert
+CHANGEATTRIBUT = 200	; 200 + Attribut (SOLID, BLINKONOFF, BLINKINVERS) -> Farbe bleibt unverändert
+
+NOCHANGE       = 255	; Alte Farbnummer und Attribut beibehalten
+
+;------------------------------------------------------------------------------
+; Konstanten für interne Fonts
+
+FONT4x6   = 1
+FONT5x6   = 2
+FONT6x8   = 3
+FONT8x8   = 4
+FONT7x12  = 5
+FONT8x16  = 6
+
+GENEVA12  = 17
+CHICAGO16 = 18
+TIMES20   = 19
+TIMES26   = 20
+SWISS28   = 21
+SWISS38   = 22
+BIGZIF57  = 23
+
+;------------------------------------------------------------------------------
+; zusätzliche externe Fonts einbinden max. 10 (FontNr. 7..16)
+
+
+;-------------------------------------------------------------------------------
+; Analog Makro Nummern Konstanten 
+
+AIN1_CHANGE     = 0
+AIN1_DEC        = 1
+AIN1_INC        = 2
+AIN1_LOWER1     = 3
+AIN1_HIGHER1    = 4
+AIN1_LOWER2     = 5
+AIN1_HIGHER2    = 6
+AIN1_OUTWINDOW  = 7
+AIN1_INWINDOW   = 8
+AIN1_LOWER_AIN2 = 9
+
+AIN2_CHANGE     = 10
+AIN2_DEC        = 11
+AIN2_INC        = 12
+AIN2_LOWER1     = 13
+AIN2_HIGHER1    = 14
+AIN2_LOWER2     = 15
+AIN2_HIGHER2    = 16
+AIN2_OUTWINDOW  = 17
+AIN2_INWINDOW   = 18
+AIN2_LOWER_AIN1 = 19
+
+TmPort1Ein  = 1
+TmPort1Aus  = TmPort1Ein+1
+TmPort2Ein  = TmPort1Ein+2
+TmPort2Aus  = TmPort1Ein+3
+TmPort3Ein  = TmPort1Ein+4
+TmPort3Aus  = TmPort1Ein+5
+TmPort4Ein  = TmPort1Ein+6
+TmPort4Aus  = TmPort1Ein+7
+TmPort5Ein  = TmPort1Ein+8
+TmPort5Aus  = TmPort1Ein+9
+TmPort6Ein  = TmPort1Ein+10
+TmPort6Aus  = TmPort1Ein+11
+TmPort7Ein  = TmPort1Ein+12
+TmPort7Aus  = TmPort1Ein+13
+TmPort8Ein  = TmPort1Ein+14
+TmPort8Aus  = TmPort1Ein+15
+
+;------------------------------------------------------------------------------
+;Bilder einbinden
+
+PATH: <..\..\BITMAPS\monochrome\>
+
+PFEIL = 1
+PICTURE:  PFEIL  <pfeil.bmp>
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+
+WatchdogMakro:		; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+
+Makro: 0
+  #TN
+  #YW 0,0
+x=176 
+  #FG WEISS,TRANSPARENT
+  #RI x,0,319,10
+  #RI x,70,319,80
+  #RI x,159,319,169
+  #GR x,0,319,215
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT
+  #ZC 250,2,"digtal I/O-Ports"
+  #ZC 250,72,"analog Inputs"
+  #ZC 250,161,"extern Dotmatrix"
+
+  #ZF Font6x8
+  #FZ WEISS,TRANSPARENT
+  #ZY 1
+  #ZL x+3, 15,"- 8x input / 8x output"
+  #ZL x+3, 27,"- input changes can|  call port- bit-macros"
+  #ZL x+3, 49,"- alternativ function|  matrix keypad <= 8x8"
+
+  #ZL x+3, 85,"- 2x 10-Bit ADC 250mV"
+  #ZL x+3, 97,"- user defined scaling"
+  #ZL x+3,109,"- 2 user defined limits"
+  #ZL x+3,121,"- 10 macros per channel|  change,rising,falling|  limits in- outside"
+
+  #ZL x+3,174,"- extern dotmatrix port|  HD44780 or compatibel"             
+  #ZL x+3,195,"- easy to use with|  terminal functions"             
+
+yi=0	; y-Koordinate fr Inputs
+yo=45	; y-Koordinate fr Outputs
+ya1=92	; y-Koordinate fr ADC 1
+ya2=167	; y-Koordinate fr ADC 2
+
+  #FZ MAGENTA,SCHWARZ
+  #ZF CHICAGO16
+  #ZC x/2,yi,"inputs"
+  #ZC x/2,yo,"ouputs"
+  #ZC x/2,ya1,"ADC channel 1"
+  #ZC x/2,ya2,"ADC channel 2"
+  #FZ GELB,SCHWARZ
+  #ZF TIMES20
+  #ZL 130,ya1+25,"mV"
+  #ZL 130,ya2+25,"mV"
+  
+x=0
+ta=17
+b=20
+h=b
+a=2
+  #AF FONT5x6
+  #FA BLAU+SOLID,TRANSPARENT
+  #FE SCHWARZ+SOLID,GRUEN+SOLID,BLAU+SOLID,BLAU
+  #AE 8
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort1Ein,TmPort1Aus, "ON|\6OFF"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort2Ein,TmPort2Aus, "ON|\6OFF"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort3Ein,TmPort3Aus, "ON|\6OFF"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort4Ein,TmPort4Aus, "ON|\6OFF"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort5Ein,TmPort5Aus, "ON|\6OFF"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort6Ein,TmPort6Aus, "ON|\6OFF"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort7Ein,TmPort7Aus, "ON|\6OFF"
+x=x+b+a
+  #AK x,yo+ta,x+b,yo+ta+h, TmPort8Ein,TmPort8Aus, "ON|\6OFF"
+
+x=0
+ba=55
+b=173
+h=10
+mVmin=0
+mVmax=255
+mV1gr1=100
+mV1gr2=200
+x1g1= b * mV1gr1 / (mVmax-mVmin)
+x1g2= b * mV1gr2 / (mVmax-mVmin)
+mV2gr1= 50
+mV2gr2=150
+x2g1= b * mV2gr1 / (mVmax-mVmin)
+x2g2= b * mV2gr2 / (mVmax-mVmin)
+
+        #FG GELB, TRANSPARENT
+        #GR x,ya1+ba,x+b-1,ya1+ba+h-1
+        #GR x,ya2+ba,x+b-1,ya2+ba+h-1
+
+        #FB BLAU,SCHWARZ,TRANSPARENT
+        #VR 1, 1, x+1,ya1+ba+1,x+x1g1-1,ya1+ba+h-2, mVmin,mV1gr1, 0,0
+        #VR 2,11, x+1,ya2+ba+1,x+x2g1-1,ya2+ba+h-2, mVmin,mV2gr1, 0,0
+
+        #FB GRUEN,SCHWARZ,TRANSPARENT
+        #VR 1, 2, x+x1g1,ya1+ba+1,x+x1g2-1,ya1+ba+h-2, mV1gr1,mV1gr2, 0,0
+        #VR 2,12, x+x2g1,ya2+ba+1,x+x2g2-1,ya2+ba+h-2, mV2gr1,mV2gr2, 0,0
+
+	#FB ROT,SCHWARZ,TRANSPARENT
+        #VR 1, 3, x+x1g2,ya1+ba+1,x+b-2,ya1+ba+h-2, mV1gr2,mVmax, 0,0
+        #VR 2,13, x+x2g2,ya2+ba+1,x+b-2,ya2+ba+h-2, mV2gr2,mVmax, 0,0
+
+ 	#VF 1,SWISS38       
+ 	#FV 1,BLAU,SCHWARZ
+	#VK 1,100,200,1
+        #MV AIN1_CHANGE
+ 	#VF 2,SWISS38       
+ 	#FV 2,BLAU,SCHWARZ
+	#VK 2, 50,150,1
+        #MV AIN2_CHANGE
+
+	#QZ 5
+        #FU GELB,SCHWARZ
+	#VA EIN			; Analogeing„nge scannnen
+	#YA EIN			; Porteing„nge scannnen
+
+;-----------------------------------------------------------------------------
+
+TouchMakro: TmPort1Ein
+	#YW 1,1
+TouchMakro: TmPort1Aus
+	#YW 1,0
+	
+TouchMakro: TmPort2Ein
+	#YW 2,1
+TouchMakro: TmPort2Aus
+	#YW 2,0
+	
+TouchMakro: TmPort3Ein
+	#YW 3,1
+TouchMakro: TmPort3Aus
+	#YW 3,0
+	
+TouchMakro: TmPort4Ein
+	#YW 4,1
+TouchMakro: TmPort4Aus
+	#YW 4,0
+	
+TouchMakro: TmPort5Ein
+	#YW 5,1
+TouchMakro: TmPort5Aus
+	#YW 5,0
+	
+TouchMakro: TmPort6Ein
+	#YW 6,1
+TouchMakro: TmPort6Aus
+	#YW 6,0
+	
+TouchMakro: TmPort7Ein
+	#YW 7,1
+TouchMakro: TmPort7Aus
+	#YW 7,0
+	
+TouchMakro: TmPort8Ein
+	#YW 8,1
+TouchMakro: TmPort8Aus
+	#YW 8,0
+
+;-----------------------------------------------------------------------------
+; Analogwert fr Kanal 1 ausgeben
+
+AnalogMakro: AIN1_CHANGE
+	#VG 1, x+120,ya1+ba-38
+	#VB 1
+
+AnalogMakro: AIN1_DEC
+	#UW W180
+	#UI x+15,ya1+ba-38, PFEIL
+
+AnalogMakro: AIN1_INC
+	#UW W0
+	#UI x+15,ya1+ba-38, PFEIL
+	
+AnalogMakro: AIN1_LOWER1
+ 	#FV 1,BLAU,SCHWARZ
+
+AnalogMakro: AIN1_HIGHER1
+ 	#FV 1,GRUEN,SCHWARZ
+
+AnalogMakro: AIN1_LOWER2
+ 	#FV 1,GRUEN,SCHWARZ
+
+AnalogMakro: AIN1_HIGHER2
+ 	#FV 1,ROT+BLINKONOFF,SCHWARZ
+
+;-----------------------------------------------------------------------------
+; Analogwert fr Kanal 2 ausgeben
+
+AnalogMakro: AIN2_CHANGE
+	#VG 2, x+120,ya2+ba-38
+	#VB 2
+
+AnalogMakro: AIN2_DEC
+	#UW W180
+	#UI x+15,ya2+ba-38, PFEIL
+
+AnalogMakro: AIN2_INC
+	#UW W0
+	#UI x+15,ya2+ba-38, PFEIL
+	
+AnalogMakro: AIN2_LOWER1
+ 	#FV 2,BLAU,SCHWARZ
+
+AnalogMakro: AIN2_HIGHER1
+ 	#FV 2,GRUEN,SCHWARZ
+
+AnalogMakro: AIN2_LOWER2
+ 	#FV 2,GRUEN,SCHWARZ
+
+AnalogMakro: AIN2_HIGHER2
+ 	#FV 2,ROT+BLINKONOFF,SCHWARZ
+
+;-----------------------------------------------------------------------------
+; Eingangsmakros
+
+LO=0	; Offset fr fallende Flanke
+HI=8	; Offset fr steigene Flanke
+
+x=0
+b=18
+h=b
+a=4
+r=19
+
+BitMakro: 1+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 1+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+
+x=x+b+a
+BitMakro: 2+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 2+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+
+x=x+b+a
+BitMakro: 3+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 3+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+
+x=x+b+a
+BitMakro: 4+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 4+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+
+x=x+b+a
+BitMakro: 5+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 5+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+
+x=x+b+a
+BitMakro: 6+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 6+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+
+x=x+b+a
+BitMakro: 7+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 7+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+
+x=x+b+a
+BitMakro: 8+LO
+	#FR SCHWARZ,CYAN,SCHWARZ,SCHWARZ
+	#RT x,yi+ta,x+b,yi+ta+h,r
+BitMakro: 8+HI
+	#FR SCHWARZ,CYAN,SCHWARZ,GRUEN
+	#RT x,yi+ta,x+b,yi+ta+h,r
+

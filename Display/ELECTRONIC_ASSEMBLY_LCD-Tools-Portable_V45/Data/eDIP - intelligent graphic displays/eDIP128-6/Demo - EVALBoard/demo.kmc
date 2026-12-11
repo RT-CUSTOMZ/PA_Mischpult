@@ -1,0 +1,412 @@
+eDIP128-6   "Demo + 9777-USB"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>
+include <..\default_pictures.kmi>
+
+MainMenueTime = 250  ; time to switch back to main menu (-> trade demo)
+
+ARIAL = 8
+CYRILLIC = 9
+ARIAL14 = 10
+BIGZIF50 = 11
+BAHAMAS = 12
+
+
+TITEL = 6
+BIKE  = 7
+BALL = 8
+BILD3 = 9
+RADIOBUTTON=10
+HEAD_1 = 11
+HEAD_2 = HEAD_1+1
+HEAD_3 = HEAD_1+2
+HEAD_4 = HEAD_1+3
+HEAD_5 = HEAD_1+4
+BACKBUTTON = HEAD_5+1
+BOX3=BACKBUTTON+1
+BOX=BOX3+1
+THREE=BOX+1
+RADIOSMALL=THREE+1
+
+
+XPIXEL=128
+YPIXEL=64
+XMAX=XPIXEL-1
+YMAX=YPIXEL-1
+YSTARTM = 14
+XMENUE = 45
+XSTARTM = 0
+YMENUE = 15
+XBUTTON = 53
+YBUTTON = 11
+YSTARTT = 0
+
+MCODE_a = 10
+MCODE_b = MCODE_a + 10
+MCODE_c = MCODE_b + 10
+MCODE_d = MCODE_c + 10
+MCODE_e = MCODE_d + 10
+
+
+FLASH = 100
+GRAY = FLASH+1
+
+ANGLE_a=110
+ANGLE_b=ANGLE_a+1
+
+MnDraw= 120
+TmOr         = MnDraw+1
+TmDelete     = TmOr+1
+TmExor       = TmOr+2
+TmReplace    = TmOr+3
+TmInvRepl    = TmOr+4
+TmNoblink     = TmInvRepl+1
+TmBlinkonoff  = TmNoblink+1
+TmBlinkinvers = TmNoblink+2
+
+DRAW_SAVE=130
+DRAW_RECALL=DRAW_SAVE+1
+
+Animation_1=135
+Animation_2=Animation_1+1
+Animation_3=Animation_2+1
+Animation_4=Animation_3+1
+Animation_5=Animation_4+1
+
+Radiobutton1=140
+Radiobutton2=Radiobutton1+1
+Radiobutton3=Radiobutton2+1
+KEY_a=Radiobutton3+1
+KEY_b=KEY_a+1
+SWITCH_a=KEY_b+1
+SWITCH_b=SWITCH_a+1
+
+TASTATUR1=150
+TASTATUR2=TASTATUR1+1
+TASTATUR3=TASTATUR2+1
+TASTATUR4=TASTATUR3+1
+TASTATUR5=TASTATUR4+1
+TASTATUR6=TASTATUR5+1
+TASTATUR7=TASTATUR6+1
+TASTATUR8=TASTATUR7+1
+TASTATUR9=TASTATUR8+1
+TASTATUR0=TASTATUR9+1
+
+MnBar1  = 170
+MnBar2  = MnBar1+1
+MnBar3  = MnBar1+2
+MnBar4  = MnBar1+3
+MnBar5  = MnBar1+4
+MnBar6  = MnBar1+5
+MnBar7  = MnBar1+6
+MnBar8  = MnBar1+7
+MnBar9  = MnBar1+8
+MnBar10 = MnBar1+9
+MnBar11 = MnBar1+10
+MnBar12 = MnBar1+11
+MnBar13 = MnBar1+12
+MnBar14 = MnBar1+13
+MnBar15 = MnBar1+14
+
+Features=200
+
+MENU1=201
+MENU2=MENU1+1
+MENU3=MENU2+1
+MENU4=MENU3+1
+MENU5=MENU4+1
+MENU6=MENU5+1
+
+EVAL=209
+
+RETURNMACRO=254
+BACK=255
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\Bitmaps\monochrome>
+Picture: TITEL <eDip128_demo3.bmp>
+Picture: BALL <ball.bmp>
+Picture: BILD3 <3.bmp>
+Picture: HEAD_1 <Kopf\kopf1.bmp>
+Picture: HEAD_2 <Kopf\kopf2.bmp>
+Picture: HEAD_3 <Kopf\kopf3.bmp>
+Picture: HEAD_4 <Kopf\kopf4.bmp>
+Picture: HEAD_5 <Kopf\kopf5.bmp>
+Picture: RADIOBUTTON <button\Radio60x12_0.bmp>,<button\Radio60x12_1.bmp>
+Picture: BACKBUTTON <button\back_0.bmp>, <button\back_1.bmp>
+Picture: BOX3	<box_3.bmp>
+Picture: BOX <Box_small.bmp>
+Picture: THREE <3_small.bmp>
+Picture: RADIOSMALL <button\Radio35x12_0.bmp> <button\Radio35x12_1.bmp>
+
+
+;-------------------------------------------------------------------------------
+
+Path: <.>
+Font: ARIAL, <Font8_Arial_12_ANSI_N_32-255.fxt>
+;WinFont: ARIAL, "Arial",0,0, 32,255, 11
+WinFont: ARIAL14, "Arial",0,0, 32,255, 14
+WinFont: Cyrillic, "Arial",204,0, 32,255, 12
+ExportWinfont: 1
+WinFONT: BAHAMAS, "Bahamas",0,1, 45,122, 20
+Path: <..\..\Fonts>
+Font: BIGZIF50,  <BIGZIF50.FXT>
+
+;-------------------------------------------------------------------------------
+Path: <.>
+Include <mcode_a.kmi>
+Include <mcode_b.kmi>
+Include <mcode_c.kmi>
+Include <mcode_d.kmi>
+Include <mcode_e.kmi>
+Include <mcode_f.kmi>
+Include <eval.kmi>
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+
+	#UI 0,0,TITEL			; place logo
+	
+	;#ZF BAHAMAS
+	;#ZW 1
+	;#ZC 0, YPIXEL/2, "eDIP128-6"
+	;#ZW 0
+
+;---- Place menu ----
+	#AE 17
+	#AF GENEVA10
+	#AT XSTARTM,YSTARTM+0*YMENUE,XSTARTM+1*XMENUE,YSTARTM+1*YMENUE,MENU1,0,  "Fonts"
+	#AT XSTARTM,YSTARTM+1*YMENUE+1*2,XSTARTM+1*XMENUE,YSTARTM+2*YMENUE+1*2,MENU2,0,"Graphic"
+	#AT XSTARTM,YSTARTM+2*YMENUE+2*2,XSTARTM+1*XMENUE,YSTARTM+3*YMENUE+2*2,MENU4,0, "Touch"
+
+	#AT XSTARTM+1*XMENUE+10,YSTARTM+0*YMENUE+0*2,XSTARTM+2*XMENUE+10,YSTARTM+1*YMENUE+0*2,MENU5,0, "Bar"
+	#AT XSTARTM+1*XMENUE+10,YSTARTM+1*YMENUE+1*2,XSTARTM+2*XMENUE+10,YSTARTM+2*YMENUE+1*2,MENU6,0, "Menu"
+	#AT XSTARTM+1*XMENUE+10,YSTARTM+2*YMENUE+2*2,XSTARTM+2*XMENUE+10,YSTARTM+3*YMENUE+2*2,FEATURES,0,"Features"
+
+	#AW 1
+	#AT XMAX-YMENUE-3, 0, XMAX, YMAX, EVAL , 0, "Eval-Board"
+	#AW 0
+
+
+
+
+
+;-------------------------------------------------------------------------------
+Macro: BACK
+	#AE 1
+	#AF GENEVA10
+	#AT XMAX-XBUTTON,YMAX-YBUTTON,XMAX,YMAX,BACK,0, "Main Menu"
+
+TouchMacro: Back
+	#MZ 1,0
+	#DL
+	#AL 0,1
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#MN MNAutoStart
+
+;-------------------------------------------------------------------------------
+Macro: RETURNMACRO
+	#ZT
+	;#MT BACK
+
+;-------------------------------------------------------------------------------
+TouchMacro: FEATURES
+	#DL
+	#AL 0,1	; delete all touch areas
+	#MN Back
+
+	#ZF ARIAL
+	x=0
+	ys=0
+	ypitch=10
+	#ZL x,0*ypitch+ys, ">128x64 Pixel"
+	#ZL x,1*ypitch+ys, ">Vcc +3.3..+5V"
+	#ZL x,2*ypitch+ys, ">25uA..135mA"
+	#ZL x,3*ypitch+ys, ">Interfaces:"
+	#ZL x,4*ypitch+ys,"RS232,SPI,I"170"C"
+	#ZL x,5*ypitch+ys, ">Touch panel"
+ys=0
+x=XPIXEL/2
+	#ZL x,0*ypitch+ys, ">Keys/Menus"
+	#ZL x,1*ypitch+ys, ">Simple drawing"
+	#ZL x,2*ypitch+ys, ">Easy program"
+	#ZL x,3*ypitch+ys, ">Individual fonts"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;-------------------------------------------------------------------------------
+TouchMacro: MENU1
+	#MZ 1,0
+	#AL 0,0
+	#DL
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#MN BACK
+	#ZF CHICAGO14
+	#ZW 1
+	#ZC 0,YPIXEL/2,"Fonts"
+	#ZW 0
+	#GD 15,0,15,YMAX
+	#ZF ARIAL
+	#ZC XMAX/2, 0,"Select your topic:"
+	#AT 18,YSTARTT+1*YBUTTON+1*2,XMAX,YSTARTT+2*YBUTTON+1*2,MCODE_A,0,"Demo"
+	#AT 18,YSTARTT+2*YBUTTON+2*2,XMAX,YSTARTT+3*YBUTTON+2*2,MCODE_A+1,0, "Angle"
+	#AT 18,YSTARTT+3*YBUTTON+3*2,XMAX,YSTARTT+4*YBUTTON+3*2,MCODE_A+2,0, "Graphic mode"
+	
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+TouchMacro: MENU2
+	#MZ 1,0
+	#AL 0,0
+	#DL
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#MN BACK
+	#ZF CHICAGO14
+	#ZW 1
+	#ZC 0,YPIXEL/2,"Graphic"
+	#ZW 0
+	#GD 15,0,15,YMAX
+	#ZF ARIAL
+	;#ZC XPIXEL/2, 22,"Select your|topic:"
+	x=70
+	#AT 18,YSTARTT+0*YBUTTON+1*2,x,YSTARTT+1*YBUTTON+1*2,MCODE_C,0,"Picture"
+	#AT 18,YSTARTT+1*YBUTTON+2*2,x,YSTARTT+2*YBUTTON+2*2,MCODE_C+1,0, "Animation"
+	#AT 18,YSTARTT+2*YBUTTON+3*2,x,YSTARTT+3*YBUTTON+3*2,MCODE_B,0,"Demo"
+	
+	#AT x+5,YSTARTT+0*YBUTTON+1*2,XMAX,YSTARTT+1*YBUTTON+1*2,MCODE_B+1,0, "Patterns"
+	#AT x+5,YSTARTT+1*YBUTTON+2*2,XMAX,YSTARTT+2*YBUTTON+2*2,MCODE_B+2,0, "Drawing"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: MENU3
+	#MZ 1,0
+	#AL 0,0
+	#DL
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#MN BACK
+	#ZF CHICAGO14
+	#ZC XPIXEL/2,3,"Bitmap"
+	#GD 4,19,XPIXEL-4,19
+	#ZF ARIAL
+	#ZC XPIXEL/2, 22,"Select your|topic:"
+	#AT 18,YSTARTT+1*YBUTTON+1*2,XMAX,YSTARTT+2*YBUTTON+1*2,MCODE_C,0,"Picture"
+	#AT 18,YSTARTT+2*YBUTTON+2*2,XMAX,YSTARTT+3*YBUTTON+2*2,MCODE_C+1,0, "Animation"
+	
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: MENU4
+	#MZ 1,0
+	#AL 0,0
+	#DL
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#MN BACK
+	#ZF CHICAGO14
+	#ZW 1
+	#ZC 0,YPIXEL/2,"Touch"
+	#ZW 0
+	#GD 15,0,15,YMAX
+	#ZF ARIAL
+	#ZC XMAX/2, 0,"Select your topic:"
+	#AT 18,YSTARTT+1*YBUTTON+1*2,XMAX,YSTARTT+2*YBUTTON+1*2,MCODE_D,0,"CRadiobuttons"
+	#AT 18,YSTARTT+2*YBUTTON+2*2,XMAX,YSTARTT+3*YBUTTON+2*2,MCODE_D+1,0, "Key/Switch"
+	#AT 18,YSTARTT+3*YBUTTON+3*2,XMAX,YSTARTT+4*YBUTTON+3*2,MCODE_D+2,0, "Keyboard"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+TouchMacro: MENU5
+	#MZ 1,0
+	#AL 0,0
+	#DL
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#MN BACK
+	#ZF CHICAGO14
+	#ZW 1
+	#ZC 0,YPIXEL/2,"Bargraph"
+	#ZW 0
+	#GD 15,0,15,YMAX
+	#ZF ARIAL
+	#ZC XMAX/2, 0,"Select your topic:"
+	#AT 18,YSTARTT+1*YBUTTON+1*2,XMAX,YSTARTT+2*YBUTTON+1*2,MCODE_E+1,0, "Demo"
+	#AT 18,YSTARTT+2*YBUTTON+2*2,XMAX,YSTARTT+3*YBUTTON+2*2,MCODE_E,0,"Touch"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+

@@ -1,0 +1,76 @@
+eDIPTFT43-A   "Free drawing area"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path <..\..\..\bitmaps\color\>
+Picture 1 <ea logo making things easy black.bmp>	; double click to open
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 122,0,1			; place Picture no. 1
+	#GD 50,100,429,100		; draw a Line
+
+;--- Place information ---
+	#FZ WHITE, BLACK		; set color for text
+	#ZF CHICAGO14			; set font no.5
+	#ZL 10, 115,"Drawing area:"
+;---- Place buttons ----
+	#FA WHITE, BLUE		; set color for touchstring
+	#AE 10, 0			; touch frame and angle 0°
+	#FC BLUE, WHITE, BLUE, YELLOW; set color for button
+	#AF CHICAGO14				; set font no. 5 for Touch area
+	#AT 300,160,420,190,1,0, "CClear" 	; place touchbutton 1
+	
+;---- Place drawing area ----
+	#FG YELLOW, BLACK	; set color for drawing box
+	#GR 10,140,250,270	; place rectangle around drawing area
+	#AD 11,141,249,269,1, GREEN	; place drawing area, linewith 1 and green drawingline
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: 1
+	#RL 11,141,249,269	; clear drawing area
+
+	
+
+
+	
+	
+	
+
+	

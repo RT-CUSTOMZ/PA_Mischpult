@@ -1,0 +1,48 @@
+eDIPTFT57-A "Show an animated giff file" ; Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Picture: 1 <..\..\..\bitmaps\color\ea logo making things easy black.bmp>	; double click to open
+;-------------------------------------------------------------------------------
+;-------------------------------------------------------------------------------
+Animation: 5 <..\..\..\BITMAPS\color\Animation\horse.gif>	; double click to open
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TA 				; Terminal off
+	#UI 202,20,1			; place Picture no. 1
+	#GD 200,120,438,120		; draw a Line
+
+;---- Place Information logo ----
+	#WD 1,270,200,5,2,1		; place Animation no. 5 (process no. 1)

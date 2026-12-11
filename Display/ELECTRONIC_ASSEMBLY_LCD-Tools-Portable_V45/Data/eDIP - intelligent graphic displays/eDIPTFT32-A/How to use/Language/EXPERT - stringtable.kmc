@@ -1,0 +1,137 @@
+eDIPTFT32-A   "Stringtable"     ; define eDIP320-8, "Projectname" max. 30 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;------------------------------------------------------------------------------
+; Bilder einbinden  max. 256 Bilder (0..255)
+Path <..\..\..\bitmaps\color\>			; specify path
+LOGO = 1 ; unsing constants makes it easier
+Picture: LOGO <ea2_making_things_easy_178x63.bmp>	; double click to open Bitmap Editor
+
+
+;-------------------------------------------------------------------------------
+;define Stringtable (not Stringkonstants)
+StringCode = $01 ; define String table code (see command #ST)
+
+ENGLISH = 0
+GERMAN  = 1
+FRENCH  = 2
+ITALIAN = 3
+
+HELLO = 1
+
+STRING: HELLO[ENGLISH] "Hello World!"
+STRING: HELLO[GERMAN]  "Hallo Welt!"
+;you can use EditBox to write your strings
+;please select font (double click on default font.kmi)-> right click on CHICAG14.FXT and select font for EditBox
+;double click on string below and the EditBox will open.
+STRING: HELLO[FRENCH]  {426F6E6A6F7572208520746F757321} ;same as "Bonjour à tous!" 
+STRING: HELLO[ITALIAN] "Ciao a tutti!"
+
+;-------------------------------------------------------------------------------
+;define constants for normal macros
+SHOWSTR = 1
+
+;define constants for touch macros
+GER = 1
+ENG = 2
+FRE = 3
+ITA = 4
+
+
+;-------------------------------------------------------------------------------
+
+
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+yoff = 10
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+;---- Use internal string table ----
+	#ST StringCode
+
+;--- 3 Touchbuttons (Language selection) ---
+xs = 5
+xw = 80
+ys = 120
+yh = 30
+pitch = 10
+x = xs
+y = ys
+	#AE 14,0					; set Frame style no. 14 and rotation for Touch (1..20)
+	#AF CHICAGO14					; set font no. 5 for Touch area
+	#AT x,y,x+xw,y+yh,GER,0 "Deutsch" 		; place button "German" and call TouchMacro 1 
+y+=yh+pitch
+	#AT x,y,x+xw,y+yh,ENG,0 "English"		; place button "English" and call TouchMacro 2 
+x+=xw+pitch
+y=ys
+	#AT x,y,x+xw,y+yh,FRE,0 "Fran"135"ais"	; place button "French" and call TouchMacro 3 
+y+=yh+pitch							; the 135 is the decimal value for cdille
+	#AT x,y,x+xw,y+yh,ITA,0 "Italiano"		; place button "Italian" and call TouchMacro 4 
+
+;---- Place some text ----
+	#FZ WHITE, BLACK	;string color
+	#ZF CHICAGO14		;string font
+	#ZL xs,ys-2*pitch, "Select Language:"
+
+;--- Call standard language ---
+	#MN SHOWSTR	; Call macro 1 with standard language (Page=0) i.e. ENGLISH
+
+;-------------------------------------------------------------------------------
+TouchMacro: GER
+	#MK GERMAN	; select page
+	#MN SHOWSTR	; call macro 1
+
+TouchMacro: ENG
+	#MK ENGLISH	; select page
+	#MN SHOWSTR	; call macro 1
+
+TouchMacro: FRE
+	#MK FRENCH	; select page
+	#MN SHOWSTR	; call macro 1
+
+TouchMacro: ITA
+	#MK ITALIAN	; select page
+	#MN SHOWSTR	; call macro 1
+
+	
+;-------------------------------------------------------------------------------
+Macro: SHOWSTR
+	#FZ WHITE, BLACK		; string color
+	#ZF CHICAGO14			; string font
+	#RL 0,YMAX-30,XMAX,YMAX	; delete area behind text
+	#ZC XPIXEL/2,YMAX-30, StringCode, HELLO
+	

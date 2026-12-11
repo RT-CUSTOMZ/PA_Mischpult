@@ -1,0 +1,538 @@
+KIT129-6   "Gesamt-Demo V1.0"     ; define KIT, "Projectname" max. 30 character
+
+;SIMULATION		; start simulation
+
+COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $9E
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+XMAX = 127
+YMAX = 63
+
+PAUSE = 30
+
+; Verknüpfungsmodi
+ODER    = 1
+DELETE  = 2
+EXOR    = 3
+REPLACE = 4
+INVREPL = 5
+
+;------------------------------------------------------------------------------
+; Fonts einbinden
+
+FONT4x6 = 1
+FONT5x6 = 2
+FONT6x8 = 3
+FONT8x8 = 4
+FONT8x16= 5
+FONT7x12= 6
+KYR6x8  = 7
+KYR8x16 = 8
+
+Font: FONT4x6,  32, 95  INTERN4x6
+Font: FONT5x6,  32,158  INTERN5x6
+Font: FONT6x8,  32,158  INTERN6x8
+Font: FONT8x8,  32,158  INTERN8x8
+Font: FONT8x16, 32,158  INTERN8x16
+;Font: FONT7x12, 32,158  INTERN7x12
+
+PATH: <..\..\FONTS\>
+
+;Font: KYR6x8   <6X8KYR.FXT>
+;Font: KYR8x16  <8X16KYR.FXT>
+
+;------------------------------------------------------------------------------
+; Bilder einbinden
+
+WURM1 = 1
+WURM2 = WURM1+1
+WURM3 = WURM1+2
+WURM4 = WURM1+3
+WURM5 = WURM1+4
+
+KOPF1 = WURM5+1 
+KOPF2 = KOPF1+1 
+KOPF3 = KOPF1+2 
+KOPF4 = KOPF1+3 
+KOPF5 = KOPF1+4 
+
+PATH: <..\..\BITMAPS\monochrome\Wurm\>
+
+PICTURE: WURM1  <WURM1.BMP>
+PICTURE: WURM2  <WURM2.BMP>
+PICTURE: WURM3  <WURM3.BMP>
+PICTURE: WURM4  <WURM4.BMP>
+PICTURE: WURM5  <WURM5.BMP>
+
+PATH: <..\..\BITMAPS\monochrome\Kopf\>
+
+PICTURE: KOPF1  <KOPF1.BMP>
+PICTURE: KOPF2  <KOPF2.BMP>
+PICTURE: KOPF3  <KOPF3.BMP>
+PICTURE: KOPF4  <KOPF4.BMP>
+PICTURE: KOPF5  <KOPF5.BMP>
+
+;------------------------------------------------------------------------------
+; Normal Makro Konstanten
+
+MnPowerOn   = 0
+
+MnDemoFont   = 1
+MnDemoZoom   = MnDemoFont   + 1
+MnDemoGrafik = MnDemoZoom   + 1
+
+MnDemoBar    = MnDemoGrafik + 1
+MnDemoBar1   = MnDemoBar + 1  
+MnDemoBar2   = MnDemoBar + 2  
+MnDemoBar3   = MnDemoBar + 3  
+MnDemoBar4   = MnDemoBar + 4  
+MnDemoBar5   = MnDemoBar + 5  
+MnDemoBar6   = MnDemoBar + 6  
+MnDemoBar7   = MnDemoBar + 7  
+MnDemoBar8   = MnDemoBar + 8  
+MnDemoBar9   = MnDemoBar + 9  
+MnDemoBar10  = MnDemoBar + 10 
+MnDemoBar11  = MnDemoBar + 11 
+MnDemoBar12  = MnDemoBar + 12 
+MnDemoBar13  = MnDemoBar + 13 
+MnDemoBar14  = MnDemoBar + 14 
+MnDemoBar15  = MnDemoBar + 15 
+
+MnDemoBild  = MnDemoBar15 + 1
+MnDemoBild1 = MnDemoBild + 1 
+MnDemoBild2 = MnDemoBild + 2 
+MnDemoBild3 = MnDemoBild + 3 
+MnDemoBild4 = MnDemoBild + 4 
+MnDemoBild5 = MnDemoBild + 5 
+MnDemoBild6 = MnDemoBild + 6 
+MnDemoBild7 = MnDemoBild + 7 
+MnDemoBild8 = MnDemoBild + 8 
+MnDemoBild9 = MnDemoBild + 9 
+MnDemoBild10= MnDemoBild + 10
+MnDemoBild11= MnDemoBild + 11
+MnDemoBild12= MnDemoBild + 12
+MnDemoBild13= MnDemoBild + 13
+MnDemoBild14= MnDemoBild + 14
+MnDemoBild15= MnDemoBild + 15
+MnDemoBild16= MnDemoBild + 16
+MnDemoBild17= MnDemoBild + 17
+MnDemoBild18= MnDemoBild + 18
+MnDemoBild19= MnDemoBild + 19
+MnDemoBild20= MnDemoBild + 20
+MnDemoBild21= MnDemoBild + 21
+MnDemoBild22= MnDemoBild + 22
+
+
+;------------------------------------------------------------------------------
+; Touchmakro Konstanten 
+
+TmZif1 = 1
+TmZif2 = TmZif1 + 1
+TmZif3 = TmZif1 + 2
+TmZif4 = TmZif1 + 3
+TmZif5 = TmZif1 + 4
+TmZif6 = TmZif1 + 5
+TmZif7 = TmZif1 + 6
+TmZif8 = TmZif1 + 7
+TmZif9 = TmZif1 + 8
+
+TmZiffern = TmZif9 + 1
+
+TmDemo = TmZiffern + 1
+
+;------------------------------------------------------------------------------
+
+Makro: MnPowerOn                ; Makro Nr. 0 = Power-On/Reset Makro
+  #QC AUS                       ; Terminal: Cursor unsichtbar
+
+  ;#MT TmZiffern
+  #MT TmDemo
+  
+;------------------------------------------------------------------------------
+
+TOUCH: TmZiffern	 ; Touchtasten für Ziffernblock definieren
+  #DL
+  #TR                           ; Touch Tasten Reset (alle deaktivieren)
+  #TI EIN                       ; Invertieren ein
+  #TS EIN                       ; Summer ein
+
+  #F  FONT8x16,1,1              ; Font 8x16
+  #TH  3, 3, TmZif1, 2, '1'            ; Tasten definieren
+  #TH  4, 4, TmZif2, 2, '2'            
+  #TH  5, 5, TmZif3, 2, '3'            
+  #TH  8, 8, TmZif4, 2, '4'            
+  #TH  9, 9, TmZif5, 2, '5'            
+  #TH 10,10, TmZif6, 2, '6'            
+  #TH 13,13, TmZif7, 2, '7'            
+  #TH 14,14, TmZif8, 2, '8'            
+  #TH 15,15, TmZif9, 2, '9'            
+
+  #F  FONT6x8,1,1
+  #TH 11,12, TmDemo, 2,"KIT129|Demo"	; automatisches Demo
+
+  #F  FONT8x16,4,2              ; Font 6x8 + Zoom einstellen
+  #L  REPLACE,1                 ; Textmode: Replace + Schwarz
+  #MT TmZif1
+
+;----------------------------------------------------------------------------
+
+ZIFX=10
+ZIFY=6
+
+Touch: TmZif1
+  #ZL ZIFX,ZIFY,'1'
+
+Touch: TmZif2
+  #ZL ZIFX,ZIFY,'2'
+
+Touch: TmZif3
+  #ZL ZIFX,ZIFY,'3'
+
+Touch: TmZif4
+  #ZL ZIFX,ZIFY,'4'
+
+Touch: TmZif5
+  #ZL ZIFX,ZIFY,'5'
+
+Touch: TmZif6
+  #ZL ZIFX,ZIFY,'6'
+
+Touch: TmZif7
+  #ZL ZIFX,ZIFY,'7'
+
+Touch: TmZif8
+  #ZL ZIFX,ZIFY,'8'
+
+Touch: TmZif9
+  #ZL ZIFX,ZIFY,'9'
+
+;----------------------
+
+Touch: TmDemo
+  #DL
+  #TH 1,15, TmZiffern, 0, ""           
+  #TI AUS                         ; Invertieren aus
+  #TS EIN                         ; Summer ein
+
+  #RR 0,0,XMAX,YMAX
+  #RS 0,0,XMAX,8
+  #F  FONT8x8, 1,1
+  #L  EXOR,1
+  #ZZ XMAX/2,1, "EA KIT129-6LW"
+x1 = 1
+y1 = 9
+x2 = XMAX-1
+y2 = YMAX-1
+  #MA MnDemoFont,MnDemoBar,PAUSE
+
+Makro: MnDemoFont
+  #RL x1,y1,x2,y2
+  #L  EXOR,1
+  #F  FONT4x6, 1,1
+  #ZL 5,13,"FONT 4X6 ABCDE"
+  #F  FONT5x6, 1,1
+  #ZL 5,21,"FONT 5X6 ABCDE"
+  #F  FONT6x8, 1,1
+  #ZL 5,29,"Font 6x8 ABCDE"
+  #F  FONT8x8, 1,1
+  #ZL 4,39,"Font 8x8 ABCDE"
+  #F  FONT8x16, 1,1
+  #ZL 4,47,"Font 8x16 ABCDE"
+
+
+;------------------------------------------------------------------------------
+
+Makro: MnDemoZoom
+  #RL x1,y1,x2,y2
+  #L  ODER,1
+  #F  FONT4x6, 1,1
+  #ZL  8,35,'A'
+  #F  FONT8x8, 1,1
+  #ZL 14,34,'A'
+  #F  FONT8x16, 1,1
+  #ZL 26,29,'A'
+  #F  FONT8x16, 2,2
+  #ZL 40,20,'A'
+  #F  FONT8x16, 3,3
+  #ZL 62,12,'A'
+  #F  FONT8x16, 4,4
+  #ZL 90,4,'A'
+
+;------------------------------------------------------------------------------
+
+x=14  ; x-Position der senkrechten Achse
+y=53  ; y-Position der waagrechten Achse
+
+Makro: MnDemoGrafik
+  #RL x1,y1,x2,y2
+
+  #G x,12,x,y+2            ;senkrechte Achse
+  #G x-2,14,x,12
+  #W x+2,14
+
+  #G x-2,y-10,x,y-10
+  #G x-2,y-20,x,y-20
+  #G x-2,y-30,x,y-30
+
+  #G x-5,y,122,y          ;waagrechte Achse
+  #G 122,y-2,124,y
+  #W 122,y+2
+  #G x+10,y,x+10,y+2
+  #G x+20,y,x+20,y+2
+  #G x+30,y,x+30,y+2
+  #G x+40,y,x+40,y+2
+  #G x+50,y,x+50,y+2
+  #G x+60,y,x+60,y+2
+  #G x+70,y,x+70,y+2
+  #G x+80,y,x+80,y+2
+  #G x+90,y,x+90,y+2
+  #G x+100,y,x+100,y+2
+
+  #F 1,1,1                ;Achsenbeschriftung
+  #ZL x-5,y+3,"0"
+  #ZL x-11,y-12,"10"
+  #ZL x-11,y-22,"20"
+  #ZL x-11,y-32,"30"
+
+  #ZZ x+20,y+4,"20"
+  #ZZ x+40,y+4,"40"
+  #ZZ x+60,y+4,"60"
+  #ZZ x+80,y+4,"80"
+  #ZZ x+100,y+4,"100"
+                    
+  #G x,33,32,18        ; Kurve
+  #W 45,23
+  #W 55,48
+  #W 72,40
+  #W 84,21
+  #W 98,17
+  #W 112,32
+
+
+;------------------------------------------------------------------------------
+
+Makro: MnDemoBar
+  #RL x1,y1,x2,y2
+
+  #G  1,37,127,37
+  #F  FONT6x8, 1,1
+  #ZR 125,51,"mA"
+  #G   7,52,87,52
+  #G   7,53, 7,54
+  #G  27,53,27,54
+  #G  47,53,47,54
+  #G  67,53,67,54
+  #G  87,53,87,54
+  #F  FONT4x6, 1,1
+  #ZL   7,28,"0%"
+  #ZZ  64,28,"50%"
+  #ZL 110,28,"100%"
+  #ZL  4, 56,"20"
+  #ZL 24, 56,"16"
+  #ZL 44, 56,"12"
+  #ZL 66, 56,"8"
+  #ZL 86, 56,"4"
+
+  #RR     7,15,120,26
+  #BR 1,  8,16, 119,25, 0,100, 3
+  #B  1,10
+  #BL 2, 7,43,  87,50, 4, 20, 1
+  #B  2,7
+
+  #F  FONT8x16, 1,1
+  #L  REPLACE,1
+x= 93
+y= 45
+  #ZL x,y," 7"
+  #MA MnDemoBar1,MnDemoBar1, 10
+
+Makro: MnDemoBar1
+  #MA MnDemoBar2,MnDemoBar14, 2
+
+Makro: MnDemoBar2
+  #B  1,20
+  #B  2,8
+  #ZL x,y," 8"
+
+Makro: MnDemoBar3
+  #B  1,30
+  #B  2,9
+  #ZL x,y," 9"
+
+Makro: MnDemoBar4
+  #B  1,40
+  #B  2,10
+  #ZL x,y,"10"
+
+Makro: MnDemoBar5
+  #B  1,50
+  #B  2,11
+  #ZL x,y,"11"
+
+Makro: MnDemoBar6
+  #B  1,60
+  #B  2,12
+  #ZL x,y,"12"
+
+Makro: MnDemoBar7
+  #B  1,70
+  #B  2,13
+  #ZL x,y,"13"
+
+Makro: MnDemoBar8
+  #B  1,80
+  #B  2,14
+  #ZL x,y,"14"
+
+Makro: MnDemoBar9
+  #B  1,90
+  #B  2,15
+  #ZL x,y,"15"
+
+Makro: MnDemoBar10
+  #B  1,100
+  #B  2,16
+  #ZL x,y,"16"
+
+Makro: MnDemoBar11
+  #B  1,90
+  #B  2,17
+  #ZL x,y,"17"
+
+Makro: MnDemoBar12
+  #B  1,80
+  #B  2,18
+  #ZL x,y,"18"
+
+Makro: MnDemoBar13
+  #B  1,70
+  #B  2,19
+  #ZL x,y,"19"
+
+Makro: MnDemoBar14
+  #B  1,60
+  #B  2,20
+  #ZL x,y,"20"
+  #MA MnDemoBar15,MnDemoBild1, 10
+
+;------------------------------------------------------------------------------
+
+Makro: MnDemoBild
+  #RL x1,y1,x2,y2
+  #RS x1+2,y1+2,x2-2,y2-2
+  #MA MnDemoBild2,MnDemoBild20, 2
+  
+Makro: MnDemoBild2
+  #UE  7,13, WURM1
+  #UE 41,21, KOPF5
+  #UE 98,13, WURM5
+  
+Makro: MnDemoBild3
+  #UE  7,13, WURM2
+  #UE 41,21, KOPF4
+  #UE 98,13, WURM4
+  
+Makro: MnDemoBild4
+  #UE  7,13, WURM3
+  #UE 41,21, KOPF3
+  #UE 98,13, WURM3
+
+Makro: MnDemoBild5
+  #UE  7,13, WURM4
+  #UE 41,21, KOPF2
+  #UE 98,13, WURM2
+
+Makro: MnDemoBild6
+  #UE  7,13, WURM5
+  #UE 41,21, KOPF1
+  #UE 98,13, WURM1
+
+Makro: MnDemoBild7
+  #UE  7,13, WURM4
+  #UE 41,21, KOPF2
+  #UE 98,13, WURM2
+  
+Makro: MnDemoBild8
+  #UE  7,13, WURM3
+  #UE 41,21, KOPF3
+  #UE 98,13, WURM3
+
+Makro: MnDemoBild9
+  #UE  7,13, WURM2
+  #UE 41,21, KOPF4
+  #UE 98,13, WURM4
+  
+Makro: MnDemoBild10
+  #UE  7,13, WURM1
+  #UE 41,21, KOPF5
+  #UE 98,13, WURM5
+
+Makro: MnDemoBild11
+  #UE  7,13, WURM2
+  #UE 41,21, KOPF4
+  #UE 98,13, WURM4
+  
+Makro: MnDemoBild12
+  #UE  7,13, WURM3
+  #UE 41,21, KOPF3
+  #UE 98,13, WURM3
+
+Makro: MnDemoBild13
+  #UE  7,13, WURM4
+  #UE 41,21, KOPF2
+  #UE 98,13, WURM2
+
+Makro: MnDemoBild14
+  #UE  7,13, WURM5
+  #UE 41,21, KOPF1
+  #UE 98,13, WURM1
+
+Makro: MnDemoBild15
+  #UE  7,13, WURM4
+  #UE 41,21, KOPF2
+  #UE 98,13, WURM2
+  
+Makro: MnDemoBild16
+  #UE  7,13, WURM3
+  #UE 41,21, KOPF3
+  #UE 98,13, WURM3
+
+Makro: MnDemoBild17
+  #UE  7,13, WURM2
+  #UE 41,21, KOPF4
+  #UE 98,13, WURM4
+  
+Makro: MnDemoBild18
+  #UE  7,13, WURM1
+  #UE 41,21, KOPF5
+  #UE 98,13, WURM5
+
+Makro: MnDemoBild19
+  #UE  7,13, WURM2
+  #UE 41,21, KOPF4
+  #UE 98,13, WURM4
+  
+Makro: MnDemoBild20
+  #UE  7,13, WURM3
+  #UE 41,21, KOPF3
+  #UE 98,13, WURM3
+  #MA MnDemoBild21,MnDemoBild22, 10
+
+Makro: MnDemoBild21
+
+Makro: MnDemoBild22
+  #MA MnDemoFont,MnDemoBar, PAUSE

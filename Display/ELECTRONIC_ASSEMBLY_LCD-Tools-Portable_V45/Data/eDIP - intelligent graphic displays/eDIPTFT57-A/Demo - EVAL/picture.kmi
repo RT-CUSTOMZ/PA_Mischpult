@@ -1,0 +1,96 @@
+Compress: 1
+Animation:  1  <Puzzle.g16>
+
+
+
+PATH: <..\..\BITMAPS\color\Animation>
+MAXSIZE (XPIXEL/2-5)/2,YPIXEL/2-10,1
+Animation: 2 <Frog.g16>
+
+MAXSIZE XPIXEL,YPIXEL,1
+
+
+
+TouchMacro: PICTEST
+	#AL 0,1
+	#DL
+	#MN BACK
+	#ZF ARIAL2
+	#FZ WHITE,TRANSPARENT
+	;#ZL XSTART, 0,"Showing cyclically pictures:"
+	;#ZL XSTART, YPIXEL/2+15, "Showing animations:"
+	;#MC PICTEST+1
+	;#MD 1,2, PICTEST+1,PICTEST+12, 8
+	#CW 1,1
+	#WD 1, 0,0,1,2,8
+	#WD 2, 486, 335,2, 2, DEFAULTTIME
+
+      ;--- Place Info-Box ---
+	YSTART=3
+	OFFSET=150
+	xs=460
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR xs,YSTART,XMAX,YSTART+35
+	#ZF SWISS30B
+	#FZ YELLOW,TRANSPARENT
+	#ZC xs+(XMAX-xs)/2,YSTART+5,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR xs,YSTART+35,XMAX,320
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=25
+	x=8
+	#ZL xs+x,YSTART+42+0*ystep,"Many image formats"
+	#ZL xs+x,YSTART+42+1*ystep,"BMP,GIF,JPG,PNG"
+	#ZL xs+x,YSTART+42+2*ystep,"Up to 255 pictures"
+	#ZL xs+x,YSTART+42+3*ystep,"Picture editor"
+	#ZL xs+x,YSTART+42+4*ystep,"Use pics as buttons"
+	#ZL xs+x,YSTART+42+5*ystep,"Up to 255 animations"
+	#ZL xs+x,YSTART+42+6*ystep,"Zoom X and Y"
+	#ZL xs+x,YSTART+42+7*ystep,"Mirror"
+	#ZL xs+x,YSTART+42+8*ystep,"Transparency"
+	#ZL xs+x,YSTART+42+9*ystep,"Imageangle"
+	#ZL xs+x,YSTART+42+10*ystep,"Animation time"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+
+BILDX=0
+BILDY=0
+;ProcessMakro: PICTEST
+	;#MZ 1, 5
+;	#RF 0,0,550,YMAX, WHITE
+ProcessMakro: PICTEST+1
+	#RF 0,0,550,YMAX, WHITE
+	#CI BILDX,BILDY, 2
+	;#CR
+ProcessMakro: PICTEST+2
+	#CI BILDX,BILDY, 3
+	;#CR
+ProcessMakro: PICTEST+3
+	#CI BILDX,BILDY, 4
+	;#CR
+ProcessMakro: PICTEST+4
+	#CI BILDX,BILDY, 5
+	;#CR
+ProcessMakro: PICTEST+5
+	#CI BILDX,BILDY, 6
+	;#CR
+ProcessMakro: PICTEST+6
+	#CI BILDX,BILDY, 7
+	;#CR
+ProcessMakro: PICTEST+7
+	#CI BILDX,BILDY, 8
+	;#CR
+ProcessMakro: PICTEST+8
+	#CI BILDX,BILDY, 9
+
+;ProcessMakro: PICTEST+9
+;#WD 2, 486, 335,1, ONCE, DEFAULTTIME
+

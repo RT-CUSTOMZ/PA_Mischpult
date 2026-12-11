@@ -1,0 +1,174 @@
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_b
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+
+	
+;---- Place X-Y cordinates ----
+	#GD XPIXEL/2-3,YPIXEL/2-3,XPIXEL,YPIXEL/2-3
+	#GD XPIXEL-3,YPIXEL/2-3-3,XPIXEL,YPIXEL/2-3
+	#GW XPIXEL-3,YPIXEL/2
+	#GD XPIXEL/2,5,XPIXEL/2,YPIXEL/2
+	#GD XPIXEL/2-3,8,XPIXEL/2,5
+	#GW XPIXEL/2+3,8
+delta=10
+	#GD XPIXEL/2+1*delta,YPIXEL/2-5,XPIXEL/2+1*delta,YPIXEL/2-1
+	#GD XPIXEL/2+2*delta,YPIXEL/2-5,XPIXEL/2+2*delta,YPIXEL/2-1
+	#GD XPIXEL/2+3*delta,YPIXEL/2-5,XPIXEL/2+3*delta,YPIXEL/2-1
+	#GD XPIXEL/2+4*delta,YPIXEL/2-5,XPIXEL/2+4*delta,YPIXEL/2-1
+	#GD XPIXEL/2+5*delta,YPIXEL/2-5,XPIXEL/2+5*delta,YPIXEL/2-1
+	#GD XPIXEL/2+6*delta,YPIXEL/2-5,XPIXEL/2+6*delta,YPIXEL/2-1
+	#GD XPIXEL/2+7*delta,YPIXEL/2-5,XPIXEL/2+7*delta,YPIXEL/2-1
+
+
+	#GD XPIXEL/2-2,YPIXEL/2-3-1*delta,XPIXEL/2+2, YPIXEL/2-3-1*delta
+	#GD XPIXEL/2-2,YPIXEL/2-3-2*delta,XPIXEL/2+2, YPIXEL/2-3-2*delta
+	#GD XPIXEL/2-2,YPIXEL/2-3-3*delta,XPIXEL/2+2, YPIXEL/2-3-3*delta
+
+	#ZF FONT4x6
+	#ZC XPIXEL/2+1*delta,YPIXEL/2+1, "1"
+	#ZC XPIXEL/2+2*delta,YPIXEL/2+1, "2"
+	#ZC XPIXEL/2+3*delta,YPIXEL/2+1, "3"
+	#ZC XPIXEL/2+4*delta,YPIXEL/2+1, "4"
+	#ZC XPIXEL/2+5*delta,YPIXEL/2+1, "5"
+	#ZC XPIXEL/2+6*delta,YPIXEL/2+1, "6"
+	#ZC XPIXEL/2+7*delta,YPIXEL/2+1, "7"
+
+	#ZR XPIXEL/2-3,YPIXEL/2-5-1*delta, "10"
+	#ZR XPIXEL/2-3,YPIXEL/2-5-2*delta, "20"
+	#ZR XPIXEL/2-3,YPIXEL/2-5-3*delta, "30"
+
+	#DG 1
+	#GB 1
+	#GZ 2,2
+	#GD XPIXEL/2,YPIXEL/2-10,XPIXEL/2+2*delta+3,YPIXEL/2-25
+	#GW XPIXEL/2+3*delta+2,YPIXEL/2-2
+	#GW XPIXEL/2+6*delta+2,10
+	#GW XPIXEL-5,15
+	#GB 3
+	#GD XPIXEL/2+2,15, XPIXEL/2+2*delta-5, YPIXEL/2-23
+	#GW XPIXEL/2+3*delta-2,YPIXEL/2-2
+	#GW XPIXEL/2+5*delta-2, 9
+	#GW XPIXEL/2+6*delta+3, YPIXEL/2-13
+	#GW XPIXEL-5, YPIXEL/2-18
+	#GZ 1,1
+
+;---- Place some boxes and rectangles ----
+	x1=0
+	y1=YPIXEL/2
+ 	#RO  x1+66, y1+ 8, x1+89 y1+41, 13
+	#RO  x1+ 2, y1+ 2, x1+52, y1+28, 15
+	#RO  x1+40, y1+25, x1+74, y1+60,7
+	#RO  x1+20, y1+15, x1+55, y1+50, 4
+ 	#RO  x1+10, y1+35, x1+50, y1+70, 8
+
+	x1=0
+	y1=0
+	#RT  x1+35, y1+10, x1+65, y1+50,17
+	#RT  x1+5, y1+20, x1+55, y1+40, 7
+	#RT  x1+10, y1+15, x1+40, y1+50, 6
+	#RT  x1+ 0, y1+ 2, x1+60, y1+28, 5
+	#RT  x1+3, y1+ 8, x1+29 y1+41, 12 
+
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_b+1 ; Patterns
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+	#ZF CHICAGO14
+	#ZR XPIXEL/2,YPIXEL-14, "Pattern"
+
+xs=0
+ys=0
+b=29
+h=25
+a=4
+p=1
+
+x=xs
+y=ys
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=xs
+y=y+h+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=xs
+y=y+h+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+x=x+b+a
+	#RO x,y,x+b,y+h, p++
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_b+2 ; Draw
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+	#CS 3,16,74,74	; drawing area is copied to the clipboard (clear clipboard)
+
+;--- Place information ---
+	#ZF GENEVA10			; set font no.4
+	#ZC 38, 5,"Drawing area:"
+;---- Place buttons ----
+	#AF GENEVA10  				; set font no. 4 for Touch area
+	#AT 85,15,158,35,DRAW_SAVE,0, "Save and clear" 	; place touchbutton 1
+	#AT 85,45,158,65,DRAW_RECALL,0, "CRecall"		; place touchbutton 2
+	
+;---- Place drawing area ----
+	#GR 2,15,75,75	; place rectangle around drawing area
+	#AD 3,16,74,74,1	; place drawing area, linewith 1
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: DRAW_SAVE
+	#CS 3,16,74,74	; drawing area is copied to the clipboard
+	#RL 3,16,74,74	; clear drawing area
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+TouchMacro: DRAW_RECALL
+	#CR			; copy clipboard back to the display
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+	
+	

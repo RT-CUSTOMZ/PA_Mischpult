@@ -1,0 +1,129 @@
+KIT160-7   "Touch-Demo V1.0"     ; define KIT, "Projectname" max. 30 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $9E
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+; Verknüpfungsmodi
+ODER    = 1
+DELETE  = 2
+EXOR    = 3
+REPLACE = 4
+INVREPL = 5
+
+;------------------------------------------------------------------------------
+; Fonts einbinden
+
+FONT4x6 = 1
+FONT5x6 = 2
+FONT6x8 = 3
+FONT8x8 = 4
+FONT8x16= 5
+FONT7x12= 6
+KYR6x8  = 7
+KYR8x16 = 8
+
+Font: FONT4x6,  32, 95  INTERN4x6
+Font: FONT5x6,  32,158  INTERN5x6
+Font: FONT6x8,  32,158  INTERN6x8
+Font: FONT8x8,  32,158  INTERN8x8
+Font: FONT8x16, 32,158  INTERN8x16
+;Font: FONT7x12, 32,158  INTERN7x12
+
+PATH: <..\..\FONTS\>
+
+;Font: KYR6x8   <6X8KYR.FXT>
+;Font: KYR8x16  <8X16KYR.FXT>
+
+;------------------------------------------------------------------------------
+
+X1 = 16      ; Box für die Ziffer
+Y1 = 3      ; X1,Y1 = linke obere Ecke
+X2 = X1+60  
+Y2 = Y1+70
+
+Makro: 0                      ; Makro Nr. 0 = Power-On/Reset Makro
+  #QC AUS                       ; Terminal: Cursor unsichtbar
+
+  #RR 0,0,159,79                ; Rahmen
+  #L  REPLACE,1                 ; Textmode: Replace + Schwarz
+
+                              ; Touchtasten definieren
+  #TR                           ; Touch Tasten Reset (alle deaktivieren)
+  #TI 1                         ; Invertieren ein
+  #TS 1                         ; Summer ein
+  #F  FONT8x16,1,1              ; Font 8x16
+
+  #TH  6, 6,1,2, '1'            ; Tasten definieren
+  #TH  7, 7,2,2, '2'            
+  #TH  8, 8,3,2, '3'            
+  #TH 14,14,4,2, '4'            
+  #TH 15,15,5,2, '5'            
+  #TH 16,16,6,2, '6'            
+  #TH 22,22,7,2, '7'            
+  #TH 23,23,8,2, '8'            
+  #TH 24,24,9,2, '9'            
+  #TH 30,30,10,2,'0'            
+  #F  FONT6x8,1,1               ; Font 8x8
+  #TH 31,32,11,2,'Clear'        
+
+  #RM X1+3,Y1+3,X2+3,Y2+3,3     ; Schatten und
+  #RO X1,Y1,X2,Y2,0             ; Rahmen fuer die Ziffer
+  #QD X1+1,Y1+1,X2-1,Y2-1       ; Automatisches Bereichsblinken
+  #QM 0                         ; für die Ziffer 
+
+  #F FONT8x16,6,4               ; Font 8x16 3x Zoom fuer die Ziffer
+
+
+;----------------------------------------------------------------------------
+
+ZIFX=X1+4
+ZIFY=Y1+4
+
+Touch: 1
+  #ZL ZIFX,ZIFY,'1'
+
+Touch: 2
+  #ZL ZIFX,ZIFY,'2'
+
+Touch: 3
+  #ZL ZIFX,ZIFY,'3'
+
+Touch: 4
+  #ZL ZIFX,ZIFY,'4'
+
+Touch: 5
+  #ZL ZIFX,ZIFY,'5'
+
+Touch: 6
+  #ZL ZIFX,ZIFY,'6'
+
+Touch: 7
+  #ZL ZIFX,ZIFY,'7'
+
+Touch: 8
+  #ZL ZIFX,ZIFY,'8'
+
+Touch: 9
+  #ZL ZIFX,ZIFY,'9'
+
+Touch: 10
+  #ZL ZIFX,ZIFY,'0'
+
+Touch: 11               
+  #RL X1+1,Y1+1,X2-1,Y2-1       ; Clear

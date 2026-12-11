@@ -1,0 +1,250 @@
+eDIP240-7 "Touch-Demo V1.1"	; define eDIP240-7, "Projectname" max. 30 character
+
+AutoScan: 1
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+
+include <Fonts.kmi>
+include <Bilder.kmi>
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+'°' = 248
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+MainMenueTime=250 ; time to switch back to main menue, for trade demo
+
+
+ESC = 27
+CR  = 13
+LF  = 10
+FF  = 12
+
+AUS =  0
+EIN =  1
+
+XMAX = 239
+YMAX = 127
+
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+; Blinkmodi
+NOBLINK     = 0
+BLINKONOFF  = 1
+BLINKINVERS = 2
+
+;-------------------------------
+; Makro Nummern
+
+MnPowerOn = 0
+
+MnClrReturn2HauptMenu = 2
+
+MnBitmap1 = 10
+MnBitmap2 = MnBitmap1 + 1 
+MnBitmap3 = MnBitmap1 + 2 
+MnBitmap4 = MnBitmap1 + 3 
+MnBitmap5 = MnBitmap1 + 4 
+
+MnGMdraw = 15
+
+MnBar1  = 20
+MnBar2  = MnBar1+1
+MnBar3  = MnBar1+2
+MnBar4  = MnBar1+3
+MnBar5  = MnBar1+4
+MnBar6  = MnBar1+5
+MnBar7  = MnBar1+6
+MnBar8  = MnBar1+7
+MnBar9  = MnBar1+8
+MnBar10 = MnBar1+9
+MnBar11 = MnBar1+10
+MnBar12 = MnBar1+11
+MnBar13 = MnBar1+12
+MnBar14 = MnBar1+13
+MnBar15 = MnBar1+14
+
+MnZoom1 = 40
+MnZoom2 = MnZoom1+1
+MnZoom3 = MnZoom1+2
+MnZoom4 = MnZoom1+3
+MnZoom5 = MnZoom1+4
+MnZoom6 = MnZoom1+5
+MnZoom6 = MnZoom1+5
+MnZoom7 = MnZoom1+6
+MnZoom8 = MnZoom1+7
+MnZoom9 = MnZoom1+8
+MnZoom10= MnZoom1+9 
+MnZoom11= MnZoom1+10
+MnZoom12= MnZoom1+11
+MnZoom13= MnZoom1+12
+
+MnMakeZifBlock = 60
+MnClrZifBlock  = MnMakeZifBlock+1;
+
+MnGrafik1 = 70
+MnGrafik2 = MnGrafik1+1
+MnGrafik3 = MnGrafik1+2
+
+RETURNMACRO=255
+
+;-------------------------------
+; Touch-Makro Nummern Konstanten
+
+TmHauptMenu     = 1
+
+TmFont    = 10
+TmGrafik  = 11
+TmBitmap  = 12
+TmBar     = 13
+
+TmGrafikMode    = 20
+TmGMor          = TmGrafikMode + 1
+TmGMdelete      = TmGMor + 2
+TmGMexor        = TmGMor + 3
+TmGMreplace     = TmGMor + 4
+TmGMinvRepl     = TmGMor + 5
+TmGMnoblink     = TmGMor + 6
+TmGMblinkonoff  = TmGMor + 7
+TmGMblinkinvers = TmGMor + 8
+
+TmTouch     = 30
+TmTouchZif0 = TmTouch+1
+TmTouchZif1 = TmTouch+2
+TmTouchZif2 = TmTouch+3
+TmTouchZif3 = TmTouch+4
+TmTouchZif4 = TmTouch+5
+TmTouchZif5 = TmTouch+6
+TmTouchZif6 = TmTouch+7
+TmTouchZif7 = TmTouch+8
+TmTouchZif8 = TmTouch+9
+TmTouchZif9 = TmTouch+10
+
+TmTastFormDummy= TmTouch+11
+TmClrTastForm  = TmTouch+12
+TmMakeTastForm = TmTouch+13
+TmTastForm1    = TmMakeTastForm+1
+TmTastForm2    = TmMakeTastForm+2
+TmTastForm3    = TmMakeTastForm+3
+TmTastForm4    = TmMakeTastForm+4
+TmTastForm5    = TmMakeTastForm+5
+TmTastForm6    = TmMakeTastForm+6
+TmTastForm7    = TmMakeTastForm+7
+TmTastForm8    = TmMakeTastForm+8
+TmTastForm9    = TmMakeTastForm+9
+TmTastForm10   = TmMakeTastForm+10
+TmTastForm11   = TmMakeTastForm+11
+TmTastForm12   = TmMakeTastForm+12
+TmTastForm13   = TmMakeTastForm+13
+TmTastForm14   = TmMakeTastForm+14
+TmTastForm15   = TmMakeTastForm+15
+TmTastForm16   = TmMakeTastForm+16
+TmTastForm17   = TmMakeTastForm+17
+TmTastForm18   = TmMakeTastForm+18
+
+
+
+;=============================================================================
+
+include <TmFont.kmi>
+include <TmGrafik.kmi>
+include <TmBitmap.kmi>
+include <TmBar.kmi>
+include <TmTouch.kmi>
+include <TmGrafikMode.kmi>
+
+;=============================================================================
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN MnPowerOn 
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN MnPowerOn 
+	
+WatchdogMakro:	; wird nach einem Fehlerfall/Timeout >500ms ausgeführt
+	#MN MnPowerOn 
+
+BrownOutMakro:	; wird nach einem Spannungseinbruch <4V ausgeführt
+	#MN MnPowerOn 
+
+;=============================================================================
+
+MAKRO: MnPowerOn            ; Power-On/Reset Makro
+	#TA			; Terminal aus
+	#AQ 0			; Bargraph automatisch senden aus
+	#MN TmHauptMenu	; Hauptmenu anzeigen
+
+;=============================================================================
+Macro: ReturnMacro
+	#MT TmHauptMenu
+
+MAKRO: MnClrReturn2HauptMenu
+	#DL
+	#AL 0,0
+	#AE 13
+	#AF GENEVA10
+	#AT 179,112,239,127, TmHauptMenu,0, "main menu"
+
+;=============================================================================
+TouchMakro: TmHauptMenu
+	#MN TmHauptMenu
+
+Makro: TmHauptMenu
+	#MS 0
+	#MZ 1,0
+	#MS 1
+	#AI AUS		; Touch Invertieren aus
+	#AS EIN		; Summer ein
+	#AL 0,0
+	#ZB AUS
+	#ZW 0
+	#ZF CHICAGO14 
+	#ZZ 1,1
+	#DL
+	#UV REPLACE
+	#UI 0,0,BmpStart
+	#UB BLINKONOFF
+	#UV INVERS
+	#UI 53,43,BmpFinger
+	#UB NOBLINK     
+
+b=55
+h=28
+a=3
+x=XMAX-b
+y=YMAX-h
+	#AF CHICAGO14
+	#AZ 1,1 
+	#AE 0 ;17
+	#AT x,y,x+b,y+h, TmBitmap,0,     ;"Bitmap"
+x=x-b-a
+	#AT x,y,x+b,y+h, TmGrafik,0,     ;"Graphic"
+x=x-b-a
+	#AT x,y,x+b,y+h, TmFont,0,       ;"Fonts"
+x=XMAX-b
+y=YMAX-2*h-a
+	#AT x,y,x+b,y+h, TmGrafikMode,0, ;"Graphic|Mode"
+x=x-b-a
+	#AT x,y,x+b,y+h, TmTouch,0,      ;"Touch"
+x=XMAX-b
+y=YMAX-3*h-2*a
+	#AT x,y,x+b,y+h, TmBar,0,        ;"Bar"
+

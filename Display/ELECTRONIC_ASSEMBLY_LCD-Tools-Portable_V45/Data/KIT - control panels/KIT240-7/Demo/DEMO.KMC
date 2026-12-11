@@ -1,0 +1,1002 @@
+KIT240-7   "Gesamt-Demo V1.0"     ; define KIT, "Projectname" max. 30 character
+
+;SIMULATION		; start simulation
+
+COM1:115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $9E
+
+;------------------------------------------------------------------------------
+
+include <FONTS.KMI>
+include <BILDER.KMI>
+include <FELD10x6.KMI>
+
+;------------------------------------------------------------------------------
+; Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+; Verknüpfungsmodi
+ODER    = 1
+DELETE  = 2
+EXOR    = 3
+REPLACE = 4
+INVREPL = 5
+
+;-------------------------------
+; Makro-Nummern Konstanten
+MPowerOn = 0
+MClrReturn2HauptMenu = 1
+MFinger1 = 2
+MFinger2 = 3
+
+MClown1 = 11          ; zum Anzeigen des jonglierenden Clowns
+MClown2 = MClown1+1
+MClown3 = MClown1+2
+MClown4 = MClown1+3
+MClown5 = MClown1+4
+MClown6 = MClown1+5
+MClown7 = MClown1+6
+MClown8 = MClown1+7
+MClown9 = MClown1+8
+
+MZoom1 = 21
+MZoom1W= MZoom1+1
+MZoom2 = MZoom1+2
+MZoom3 = MZoom1+3
+MZoom4 = MZoom1+4
+MZoom5 = MZoom1+5
+MZoom6 = MZoom1+6
+MZoom7 = MZoom1+7
+MZoom8 = MZoom1+8
+MZoom27= MZoom1+9
+MZoom26= MZoom1+10
+MZoom25= MZoom1+11
+MZoom24= MZoom1+12
+MZoom23= MZoom1+13
+MZoom22= MZoom1+14
+MZoom2E= MZoom1+15
+
+MTextLeft   = 41
+MTextCenter = MTextLeft+1
+MTextRight  = MTextLeft+2
+MTextTop    = MTextLeft+3
+MTextMiddle = MTextLeft+4
+MTextBottom = MTextLeft+5
+
+MGrafik1 = 51
+MGrafik2 = MGrafik1+1
+
+MBar1  = 61
+MBar2  = MBar1+1
+MBar3  = MBar1+2
+MBar4  = MBar1+3
+MBar5  = MBar1+4
+MBar6  = MBar1+5
+MBar7  = MBar1+6
+MBar8  = MBar1+7
+MBar9  = MBar1+8
+MBar10 = MBar1+9
+MBar11 = MBar1+10
+MBar12 = MBar1+11
+MBar13 = MBar1+12
+MBar14 = MBar1+13
+MBar15 = MBar1+14
+
+MMenuEntry1 = 81
+MMenuEntry2 = MMenuEntry1+1
+MMenuEntry3 = MMenuEntry1+2
+MMenuEntry4 = MMenuEntry1+3
+MMenuEntry5 = MMenuEntry1+4
+
+;-------------------------------
+; Touch-Makro-Nummern Konstanten
+
+TmHauptMenu = 1
+
+TmFont     = 2
+TmText     = 3
+TmGrafik   = 4
+TmBitmap   = 5
+TmBargraph = 6
+
+TmMenu     = 7
+TmTouch    = 8
+TmPort     = 9
+
+TmMakeMenu   = 100
+TmNextMenu   = TmMakeMenu+1
+TmPrevMenu   = TmMakeMenu+2
+TmMenuOK     = TmMakeMenu+3
+TmMenuAbbruch= TmMakeMenu+4
+
+;=============================================================================
+
+TOUCHMAKRO: TmHauptMenu
+  #NA                           ; falls noch ein Menü angezeigt abbrechen
+  #DL                           ; Display löschen
+  #F  FONT8x16,1,1              ; Grafikfont 8x16 einstellen
+  #L  EXOR,1
+  #ZZ 48,20,"Please|touch|an Icon"  ; Ueberschrift
+  #UE 107,0,BEA2
+
+  #TR                           ; Touch Tasten Reset (alle deaktivieren)
+
+  #TH F53,F64,TmFont,2,""
+  #TH F73,F84,TmText,2,""
+  #TH F93,F104,TmGrafik,2,""
+  #TH F55,F66,TmBitmap,2,""
+  #TH F75,F86,TmBargraph,2,""
+  #TH F95,F106,TmMenu,2,""
+
+  x=2*48
+  y=44
+  #RS x+1,y,x+46,y+8
+  #F  Font4x6,1,1
+  #ZL x+15,y+17,'4'
+  #F  Font5x6,1,1
+  #ZL x+20,y+30,'B'
+  #F  Font8x8,1,1
+  #ZL x+6,y+25,'3'
+  #F  Font8x16,1,1
+  #ZL x+32,y+14,'A'
+  #F  FONT6x8,1,1
+  #ZL x+23,y+13,'C'
+  #ZZ x+24,y+1,"Fonts"
+
+  x=3*48
+  y=44
+  #RS x+1,y,x+46,y+8
+  #F  FONT4x6,1,1
+  #ZL x+5,y+22,"HORI-|ZONTAL"
+  #ZM x+43,y+25,"VERTI-|CAL"
+  #F  FONT6x8,1,1
+  #ZZ x+24,y+1,"Text"
+
+  x=4*48
+  y=44
+  #RS x+1,y,x+46,y+8
+  #ZZ x+24,y+1,"Graphic"
+  #G  x+7,y+20,x+7,y+37
+  #G  x+5,y+35,x+30,y+35
+  #G  x+7,y+25,x+12,y+21
+  #W  x+18,y+20
+  #W  x+20,y+28
+  #W  x+28,y+31
+  #RJ x+30,y+12,x+44,y+26,3
+
+  x=2*48
+  y=86
+  #RS x+1,y,x+46,y+8
+  #ZZ x+24,y+1,"Bitmap"
+  #UE x+5,y+11,BThermo
+  #UE x+22,y+19,BTel
+
+  x=3*48
+  y=86
+  #RS x+1,y,x+46,y+8
+  #ZZ x+24,y+1,"Bargraph"
+  #RS x+12,y+12,x+15,y+38
+  #RS x+19,y+22,x+22,y+38
+  #RS x+26,y+17,x+29,y+38
+  #RS x+33,y+26,x+36,y+38
+
+  x=4*48
+  y=86
+  #RS x+1,y,x+46,y+8
+  #ZZ x+24,y+1,"Menu"
+  #RR x+10,y+11,x+34,y+38
+;  #RS x+10,y+24,x+34,y+30
+  #F  FONT5x6,1,1
+  #ZL x+13,y+13,"EDIT"
+  #ZL x+13,y+19,"LOAD"
+  #ZL x+13,y+25,"SAVE"
+  #ZL x+13,y+31,"QUIT"
+
+
+
+  #L  REPLACE,1                 ; Textmode: Replace + Schwarz
+  #MA MFinger1,MFinger2,7
+
+;--------------------------------
+
+TOUCHMAKRO: TmFont
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 155,2,"Font-Demo"
+  #RI 70,0,239,10
+  #RR 70,0,239,127
+
+  #F  Font6x8,1,1
+  #ZL 80,20,"- 5 standard font sets"
+  #ZL 80,30,"- include your own fonts"
+  #ZL 80,40,"- user defined characters"
+  #ZL 80,50,"- up to 8x zoom"
+  #ZL 80,60,"- 90  turn, vertical"
+  #ZO 210,67,"Text"
+
+  #F  Font4x6,1,1
+  #ZZ 129,75,"4X6 DOTS"
+  #F  Font5x6,1,1
+  #ZZ 130,83,"5X6 Dots"
+  #ZZ 105,58,"o"
+  #F  Font6x8,1,1
+  #ZZ 130,91,"6x8 Dots"
+  #F  Font8x8,1,1
+  #ZZ 131,101,"8x8 Dots"
+  #F  Font8x16,1,1
+  #ZZ 128,110,"8x16 Dots"
+
+  #MA MZoom1,MZoom1W,10
+
+;--------------------------------
+
+TOUCHMAKRO: TmText
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 170,2,"Text-Demo"
+  #RI 100,0,239,10
+  #RR 100,0,239,127
+
+  #F  Font6x8,1,1
+  #ZL 110,20,"- horizontal strings"
+  #ZL 110,30,"- left, center or"
+  #ZL 110,40,"  right adjustment"
+  #ZL 110,55,"- vertical strings"
+  #ZL 110,65,"- top, middle or"
+  #ZL 110,75,"  bottom adjustment"
+  #ZL 110,90,"- multiline strings"
+
+  #F  FONT8x16,1,1
+  #MA MTextLeft,MTextBottom,25
+
+;--------------------------------
+
+TOUCHMAKRO: TmGrafik
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 170,2,"Lines / Boxes"
+  #RI 100,0,239,10
+  #RR 100,0,239,127
+
+  #F  Font6x8,1,1
+  #ZL 105,18,"- set pixels/dots"
+  #ZL 105,30,"- draw/continue lines"
+  #ZL 105,42,"- draw rectangles,"
+  #ZL 105,51,"  boxes, round corners"
+  #ZL 105,63,"- fill areas (pattern)"
+  #ZL 105,75,"- use graphic modes:"
+  #ZL 105,84,"  or,and,exor,invers"
+  #ZL 105,93,"  and replace"
+
+  #MA MGrafik1,MGrafik2,30
+
+;--------------------------------
+
+TOUCHMAKRO: TmBitmap
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 176,2,"Bitmap-Demo"
+  #RI 112,0,239,10
+  #RR 112,0,239,127
+
+  #F  Font6x8,1,1
+  #ZL 115,15,"- variable size"
+  #ZL 115,25,"- load Windows *.BMP"
+  #ZL 115,35,"- store 256 Icons"
+
+  #UE 128,62,BTel
+  #UE 170,59,BStift
+  #UE 218,57,BThermo
+  #UE 122,90,BStop
+
+  #MA MClown1,MClown9,1
+
+;--------------------------------
+
+TOUCHMAKRO: TmBargraph
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 165,2,"Bargraph-Demo"
+  #RI 90,0,239,10
+  #RR 90,0,239,127
+
+  #F  Font6x8,1,1
+  #ZL 95,20,"- 16 userdefined and"
+  #ZL 95,30,"  autoscaling Bars"
+  #ZL 95,45,"- free position and size"
+  #ZL 95,60,"- define your own range"
+  #ZL 95,75,"- 4 directions: up,"
+  #ZL 95,85,"  down, left and right"
+  #ZL 95,100,"- use Bars with"
+  #ZL 95,110,"  Pattern"
+
+  #ZZ  5,110,"4"
+  #ZZ 42,110,"[mA]"
+  #ZZ 80,110,"20"
+  #ZZ 42,120,"Current-Loop"
+
+  #RR    5,93,81,105
+  #BR 16,6,94,80,104,4,20,3
+
+x=0
+w=4
+a=w+2
+y1=12
+y2=74
+  #BO  1,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  2,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  3,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  4,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  5,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  6,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  7,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  8,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO  9,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO 10,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO 11,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO 12,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO 13,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO 14,x,y1,x+w,y2,0,105,1
+x=x+a
+  #BO 15,x,y1,x+w,y2,0,105,1
+
+
+  #MA MBAR1,MBAR15,1
+
+;--------------------------------
+
+TOUCHMAKRO: TmMenu
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 165,2,"Menu-Demo"
+  #RI 100,0,239,10
+  #RR 100,0,239,127
+
+  #F  Font6x8,1,1
+  #ZL 105,18,"- comfortable Menu-"
+  #ZL 105,28,"  function easy to use"
+  #ZL 105,42,"- free position/fonts"
+  #ZL 105,56,"- save background"
+  #ZL 105,70,"- choosing an entry"
+  #ZL 105,80,"  can call a makro"
+  #ZL 105,94,"- vertical menu"
+
+  #F  Font8x16,1,1
+  #TH F11,F41,TmMakeMenu,2,"Menutest"
+
+;--------------------------------
+
+TOUCHMAKRO: TmTouch
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 170,2,"Touchpanel"
+  #RI 100,0,239,10
+
+;--------------------------------
+
+TOUCHMAKRO: TmPort
+  #MN MClrReturn2HauptMenu
+  #F  Font8x8,1,1
+  #ZZ 170,2,"I/O Ports"
+  #RI 100,0,239,10
+
+;-----------------------------------------------------------------------------
+
+TOUCHMAKRO: TmMakeMenu
+  #TH F11,F41,0,1,""
+  #F  FONT8x16,1,1
+  #NH 0,0,1," one| two| three | four| five"
+
+  #F  FONT8x16,1,1
+  #E  1, 0,0,16,$38,$54,$92,16,16,16,16,16,16,16,16,0,0
+  #E  2, 0,0,16,16,16,16,16,16,16,16,$92,$54,$38,16,0,0
+  #TH F41,F41,TmPrevMenu,2,1
+  #TH F42,F43,TmMenuOk,2,"ok"
+  #TH F44,F44,TmNextMenu,2,2
+  #F  FONT6x8,1,1
+  #TH F26,F36,TmMenuAbbruch,2,"cancel"
+
+TOUCHMAKRO: TmPrevMenu
+  #NP
+
+TOUCHMAKRO: TmNextMenu
+  #NN
+
+TOUCHMAKRO: TmMenuOk
+  #TH F41,F44,0,1,""
+  #TH F26,F36,0,1,""
+  #F  FONT8x16,5,5
+  #NM MMenuEntry1
+  #F  Font8x16,1,1
+  #TH F11,F41,TmMakeMenu,2,"Menutest"
+
+TOUCHMAKRO: TmMenuAbbruch
+  #TH F41,F44,0,1,""
+  #TH F26,F36,0,1,""
+  #NA
+  #F  Font8x16,1,1
+  #TH F11,F41,TmMakeMenu,2,"Menutest"
+
+;=============================================================================
+
+MAKRO: MPowerOn            ; Power-On/Reset Makro
+  #QC AUS                       ; Terminal: Cursor unsichtbar
+  #TI AUS                       ; Touch Invertieren aus
+  #TS EIN                       ; Summer ein
+  #MT TmHauptMenu               ; Hauptmenu anzeigen
+
+;-------------------------------
+
+MAKRO: MClrReturn2HauptMenu
+  #DL
+  #TR
+  #F  FONT6x8,1,1
+  #TH F96,F106,TmHauptMenu,2,"main|menu"
+
+;-------------------------------
+
+MAKRO: MFinger1
+  #UE 32,70,BFinger
+
+MAKRO: MFinger2
+  #RL 32,70,80,127
+
+;-----------------------------------------------------------------------------
+; Jonglierender Clown
+
+cx=0       ; Position des Clown-Bildes
+cy=0
+
+MAKRO: MClown1
+  #UE cx,cy,BClown1         ; Bild Clown 1 aus EEPROM anzeigen
+MAKRO: MClown2
+  #UE cx,cy,BClown2         ; Bild Clown 2 aus EEPROM anzeigen
+MAKRO: MClown3
+  #UE cx,cy,BClown3         ; Bild Clown 3 aus EEPROM anzeigen
+MAKRO: MClown4
+  #UE cx,cy,BClown4         ; Bild Clown 4 aus EEPROM anzeigen
+MAKRO: MClown5
+  #UE cx,cy,BClown5         ; Bild Clown 5 aus EEPROM anzeigen
+MAKRO: MClown6
+  #UE cx,cy,BClown6         ; Bild Clown 6 aus EEPROM anzeigen
+MAKRO: MClown7
+  #UE cx,cy,BClown7         ; Bild Clown 7 aus EEPROM anzeigen
+MAKRO: MClown8
+  #UE cx,cy,BClown8         ; Bild Clown 8 aus EEPROM anzeigen
+MAKRO: MClown9
+  #UE cx,cy,BClown9         ; Bild Clown 9 aus EEPROM anzeigen
+
+;-----------------------------------------------------------------------------
+; Animiertes A Zoom 1 bis Zoom 8
+
+zx=32
+
+MAKRO: MZoom1
+  #ZZ zx,48,' '
+  #F  FONT8x16,1,1
+  #ZZ zx,56,'A'
+
+MAKRO: MZoom1W
+  #MA MZoom2,MZoom7,1
+
+MAKRO: MZoom2
+  #F  FONT8x16,2,2
+  #ZZ zx,48,'A'
+
+MAKRO: MZoom3
+  #F  FONT8x16,3,3
+  #ZZ zx,40,'A'
+
+MAKRO: MZoom4
+  #F  FONT8x16,4,4
+  #ZZ zx,32,'A'
+
+MAKRO: MZoom5
+  #F  FONT8x16,5,5
+  #ZZ zx,24,'A'
+
+MAKRO: MZoom6
+  #F  FONT8x16,6,6
+  #ZZ zx,16,'A'
+
+MAKRO: MZoom7
+  #F  FONT8x16,7,7
+  #ZZ zx,8,'A'
+  #MA MZoom8,MZoom27,10
+
+MAKRO: MZoom8
+  #F  FONT8x16,8,8
+  #ZZ zx,0,'A'
+
+MAKRO: MZoom27
+  #F  FONT8x16,7,7
+  #ZZ zx,8,'A'
+  #MA MZoom26,MZoom2E,1
+
+MAKRO: MZoom26
+  #F  FONT8x16,6,6
+  #ZZ zx,16,'A'
+
+MAKRO: MZoom25
+  #F  FONT8x16,5,5
+  #ZZ zx,24,'A'
+
+MAKRO: MZoom24
+  #F  FONT8x16,4,4
+  #ZZ zx,32,'A'
+
+MAKRO: MZoom23
+  #ZZ zx,32,' '
+  #F  FONT8x16,3,3
+  #ZZ zx,40,'A'
+
+MAKRO: MZoom22
+  #ZZ zx,40,' '
+  #F  FONT8x16,2,2
+  #ZZ zx,48,'A'
+
+MAKRO: MZoom2E
+  #MA MZoom1,MZoom1W,10
+
+;------------------------------------------------------------------------------
+; Textausrichtungs Makros
+
+x1=0
+y1=0
+x2=X1+99
+y2=Y1+127
+
+MAKRO: MTextLeft
+  #RL x1,y1,x2,y2
+  #ZL x1+2,30,"Left|aligned|3 line text"
+
+MAKRO: MTextCenter
+  #RL x1,y1,x2,y2
+  #ZZ (x2-x1)/2,30,"Center|aligned|3 line text"
+
+MAKRO: MTextRight
+  #RL x1,y1,x2,y2
+  #ZR x2-1,30,"Right|aligned|3 line text"
+
+MAKRO: MTextTop
+  #RL x1,y1,x2,y2
+  #ZO x2-20,y1+2,"Top|aligned|vertical text"
+
+MAKRO: MTextMiddle
+  #RL x1,y1,x2,y2
+  #ZM x2-20,(y2-y1)/2,"Middle|aligned|vertical text"
+
+MAKRO: MTextBottom
+  #RL x1,y1,x2,y2
+  #ZU x2-20,y2-1,"Bottom|aligned|vertical text"
+
+;------------------------------------------------------------------------------
+; Grafik Makros
+
+x=11   ; x-Position der senkrechten Achse
+y=114  ; y-Position der waagrechten Achse
+
+MAKRO: MGrafik1
+  #RL 0,0,99,127
+
+  #G x,22,x,118            ;senkrechte Achse
+  #G x-2,24,x,22
+  #W x+2,24
+
+  #G x-2,104,x,104
+  #G x-2,94,x,94
+  #G x-2,84,x,84
+  #G x-2,74,x,74
+  #G x-2,64,x,64
+  #G x-2,54,x,54
+  #G x-2,44,x,44
+  #G x-2,34,x,34
+
+  #G x-5,y,96,y          ;waagrechte Achse
+  #G 94,y-2,96,y
+  #W 94,y+2
+  #G 25,y,25,y+2
+  #G 35,y,35,y+2
+  #G 45,y,45,y+2
+  #G 55,y,55,y+2
+  #G 65,y,65,y+2
+  #G 75,y,75,y+2
+  #G 85,y,85,y+2
+
+  #F 1,1,1                ;Achsenbeschriftung
+  #E 1, 64,160,64,0,0,0
+  #ZL 0,22,1,"C"
+  #ZL 0,32,"80"
+  #ZL 0,42,"70"
+  #ZL 0,52,"60"
+  #ZL 0,62,"50"
+  #ZL 0,72,"40"
+  #ZL 0,82,"30"
+  #ZL 0,92,"20"
+  #ZL 0,102,"10"
+  #ZL 7,116,"0"
+
+  #ZL 22,118,"20"
+  #ZL 42,118,"40"
+  #ZL 62,118,"60"
+  #ZL 82,118,"80"
+
+  #G 13,66,20,50        ; Kurve
+  #W 25,55
+  #W 35,97
+  #W 42,90
+  #W 50,42
+  #W 55,36
+  #W 65,65
+  #W 75,70
+  #W 85,45
+  #W 95,55
+
+
+MAKRO: MGrafik2
+  #RL 0,0,99,127
+
+  #RO 70, 50, 94, 85,1
+  #RO 50, 90, 80,127,2
+  #RO  5, 25, 40, 55,3
+  #RJ 50, 35, 85, 75,7
+  #RJ 30,  0, 70, 30,0
+  #RJ  0, 76, 40,110,6
+  #RO 25, 50, 60, 95,0
+
+
+
+;------------------------------------------------------------------------------
+; Bargraph Makros
+
+w1 = 55
+w2 = 75
+w3 = 92
+w4 =102
+w5 =105
+w6 = 98
+w7 = 84
+w8 = 65
+w9 = 45
+w10= 26
+w11= 12
+w12=  5
+w13=  8
+w14= 18
+w15= 30
+
+MAKRO: MBar1
+  #B  1,w1
+  #B  2,w2
+  #B  3,w3
+  #B  4,w4
+  #B  5,w5
+  #B  6,w6
+  #B  7,w7
+  #B  8,w8
+  #B  9,w9
+  #B 10,w10
+  #B 11,w11
+  #B 12,w12
+  #B 13,w13
+  #B 14,w14
+  #B 15,w15
+  #B 16,5
+
+MAKRO: MBar2
+  #B  1,w2
+  #B  2,w3
+  #B  3,w4
+  #B  4,w5
+  #B  5,w6
+  #B  6,w7
+  #B  7,w8
+  #B  8,w9
+  #B  9,w10
+  #B 10,w11
+  #B 11,w12
+  #B 12,w13
+  #B 13,w14
+  #B 14,w15
+  #B 15,w1
+  #B 16,8
+
+MAKRO: MBar3
+  #B  1,w3
+  #B  2,w4
+  #B  3,w5
+  #B  4,w6
+  #B  5,w7
+  #B  6,w8
+  #B  7,w9
+  #B  8,w10
+  #B  9,w11
+  #B 10,w12
+  #B 11,w13
+  #B 12,w14
+  #B 13,w15
+  #B 14,w1
+  #B 15,w2
+  #B 16,10
+
+MAKRO: MBar4
+  #B  1,w4
+  #B  2,w5
+  #B  3,w6
+  #B  4,w7
+  #B  5,w8
+  #B  6,w9
+  #B  7,w10
+  #B  8,w11
+  #B  9,w12
+  #B 10,w13
+  #B 11,w14
+  #B 12,w15
+  #B 13,w1
+  #B 14,w2
+  #B 15,w3
+  #B 16,12
+
+MAKRO: MBar5
+  #B  1,w5
+  #B  2,w6
+  #B  3,w7
+  #B  4,w8
+  #B  5,w9
+  #B  6,w10
+  #B  7,w11
+  #B  8,w12
+  #B  9,w13
+  #B 10,w14
+  #B 11,w15
+  #B 12,w1
+  #B 13,w2
+  #B 14,w3
+  #B 15,w4
+  #B 16,14
+
+MAKRO: MBar6
+  #B  1,w6
+  #B  2,w7
+  #B  3,w8
+  #B  4,w9
+  #B  5,w10
+  #B  6,w11
+  #B  7,w12
+  #B  8,w13
+  #B  9,w14
+  #B 10,w15
+  #B 11,w1
+  #B 12,w2
+  #B 13,w3
+  #B 14,w4
+  #B 15,w5
+  #B 16,16
+
+MAKRO: MBar7
+  #B  1,w7
+  #B  2,w8
+  #B  3,w9
+  #B  4,w10
+  #B  5,w11
+  #B  6,w12
+  #B  7,w13
+  #B  8,w14
+  #B  9,w15
+  #B 10,w1
+  #B 11,w2
+  #B 12,w3
+  #B 13,w4
+  #B 14,w5
+  #B 15,w6
+  #B 16,18
+
+MAKRO: MBar8
+  #B  1,w8
+  #B  2,w9
+  #B  3,w10
+  #B  4,w11
+  #B  5,w12
+  #B  6,w13
+  #B  7,w14
+  #B  8,w15
+  #B  9,w1
+  #B 10,w2
+  #B 11,w3
+  #B 12,w4
+  #B 13,w5
+  #B 14,w6
+  #B 15,w7
+  #B 16,20
+
+MAKRO: MBar9
+  #B  1,w9
+  #B  2,w10
+  #B  3,w11
+  #B  4,w12
+  #B  5,w13
+  #B  6,w14
+  #B  7,w15
+  #B  8,w1
+  #B  9,w2
+  #B 10,w3
+  #B 11,w4
+  #B 12,w5
+  #B 13,w6
+  #B 14,w7
+  #B 15,w8
+  #B 16,18
+
+MAKRO: MBar10
+  #B  1,w10
+  #B  2,w11
+  #B  3,w12
+  #B  4,w13
+  #B  5,w14
+  #B  6,w15
+  #B  7,w1
+  #B  8,w2
+  #B  9,w3
+  #B 10,w4
+  #B 11,w5
+  #B 12,w6
+  #B 13,w7
+  #B 14,w8
+  #B 15,w9
+  #B 16,16
+
+MAKRO: MBar11
+  #B  1,w11
+  #B  2,w12
+  #B  3,w13
+  #B  4,w14
+  #B  5,w15
+  #B  6,w1
+  #B  7,w2
+  #B  8,w3
+  #B  9,w4
+  #B 10,w5
+  #B 11,w6
+  #B 12,w7
+  #B 13,w8
+  #B 14,w9
+  #B 15,w10
+  #B 16,14
+
+MAKRO: MBar12
+  #B  1,w12
+  #B  2,w13
+  #B  3,w14
+  #B  4,w15
+  #B  5,w1
+  #B  6,w2
+  #B  7,w3
+  #B  8,w4
+  #B  9,w5
+  #B 10,w6
+  #B 11,w7
+  #B 12,w8
+  #B 13,w9
+  #B 14,w10
+  #B 15,w11
+  #B 16,12
+
+MAKRO: MBar13
+  #B  1,w13
+  #B  2,w14
+  #B  3,w15
+  #B  4,w1
+  #B  5,w2
+  #B  6,w3
+  #B  7,w4
+  #B  8,w5
+  #B  9,w6
+  #B 10,w7
+  #B 11,w8
+  #B 12,w9
+  #B 13,w10
+  #B 14,w11
+  #B 15,w12
+  #B 16,10
+
+MAKRO: MBar14
+  #B  1,w14
+  #B  2,w15
+  #B  3,w1
+  #B  4,w2
+  #B  5,w3
+  #B  6,w4
+  #B  7,w5
+  #B  8,w6
+  #B  9,w7
+  #B 10,w8
+  #B 11,w9
+  #B 12,w10
+  #B 13,w11
+  #B 14,w12
+  #B 15,w13
+  #B 16,8
+
+MAKRO: MBar15
+  #B  1,w15
+  #B  2,w1
+  #B  3,w2
+  #B  4,w3
+  #B  5,w4
+  #B  6,w5
+  #B  7,w6
+  #B  8,w7
+  #B  9,w8
+  #B 10,w9
+  #B 11,w10
+  #B 12,w11
+  #B 13,w12
+  #B 14,w13
+  #B 15,w14
+  #B 16,6
+
+
+;------------------------------------------------------------------------------
+; Menu Makros
+
+zx=48
+zy=30
+
+MAKRO: MMenuEntry1
+  #ZZ zx,zy,"1"
+  #L  EXOR,1
+  #ZZ zx+1,zy+1,"1"
+  #ZZ zx+2,zy+2,"1"
+  #L  REPLACE,1
+
+MAKRO: MMenuEntry2
+  #ZZ zx,zy,"2"
+  #L  EXOR,1
+  #ZZ zx+1,zy+1,"2"
+  #ZZ zx+2,zy+2,"2"
+  #L  REPLACE,1
+
+MAKRO: MMenuEntry3
+  #ZZ zx,zy,"3"
+  #L  EXOR,1
+  #ZZ zx+1,zy+1,"3"
+  #ZZ zx+2,zy+2,"3"
+  #L  REPLACE,1
+
+MAKRO: MMenuEntry4
+  #ZZ zx,zy,"4"
+  #L  EXOR,1
+  #ZZ zx+1,zy+1,"4"
+  #ZZ zx+2,zy+2,"4"
+  #L  REPLACE,1
+
+MAKRO: MMenuEntry5
+  #ZZ zx,zy,"5"
+  #L  EXOR,1
+  #ZZ zx+1,zy+1,"5"
+  #ZZ zx+2,zy+2,"5"
+  #L  REPLACE,1
+

@@ -1,0 +1,289 @@
+TOUCHMAKRO: TmColorMode
+  #LB $38,$0C,$06, $80+$00	; Init + Cursor auf 1. Zeile setzen
+  #LD "  color-demo    "
+
+  #MN MnClrReturn2HauptMenu
+x=180  
+  #RF x,0,319,10, WEISS
+  #GR x,0,319,215
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT 
+  #ZC x+75,2,"Color - Demo"
+
+  #ZF Font6x8
+  #ZY 1
+  #FZ WEISS,TRANSPARENT
+  #ZL x+5,20,"- 16 colors"
+  #ZL x+5,147,"- 2 dummy colors:|  transparent, invers"
+  #ZL x+5,169,"- attributes:  solid,|    blink on/off,|    blink invers"
+  #ZL x+5,201,"- redefine colors"
+
+xs=198
+y=30
+b=24
+h=b
+a=5
+f=0
+x=xs
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=xs
+y=y+h+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=xs
+y=y+h+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=xs
+y=y+h+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+f=f+1
+x=x+b+a
+  #FO f,f,WEISS
+  #RO x,y,x+b,y+h, 0
+
+  #QZ 5
+
+  #AF GENEVA12
+  #FA WEISS+SOLID, TRANSPARENT
+  
+x=0
+ys=100
+ya=16
+x1=x+18
+x2=x+74
+a1=2
+a2=15-a1-1
+y=ys
+  #AR TmCmBlauH
+  #AJ x,y, ButRadioSW75, TmCmBlauH,0 ,""
+  #FO BLAU+SOLID,BLAU+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmRotH,0 ,""
+  #FO ROT+SOLID,ROT+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGruenH,0 ,""
+  #FO GRUEN+SOLID,GRUEN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmMagentaH,0 ,""
+  #FO MAGENTA+SOLID,MAGENTA+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmCyanH,0 ,""
+  #FO CYAN+SOLID,CYAN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGelbH,0 ,""
+  #FO GELB+SOLID,GELB+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmTransparentH,0 ,"     Transparent"
+
+y=y+ya+8
+  #AR 0
+  #AJ x,y, ButCheckSW75, TmCmBlinkInvOnH,TmCmBlinkInvOffH ,"     Blink invers"
+
+x=98  
+x1=x+18
+x2=x+75
+y=ys
+  #AR TmCmBlauV
+  #AJ x,y, ButRadioSW75, TmCmBlauV,0 ,""
+  #FO BLAU+SOLID,BLAU+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmRotV,0 ,""
+  #FO ROT+SOLID,ROT+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGruenV,0 ,""
+  #FO GRUEN+SOLID,GRUEN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmMagentaV,0 ,""
+  #FO MAGENTA+SOLID,MAGENTA+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmCyanV,0 ,""
+  #FO CYAN+SOLID,CYAN+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmGelbV,0 ,""
+  #FO GELB+SOLID,GELB+SOLID,WEISS+SOLID
+  #RO x1,y+a1,x2,y+a2, 0
+y=y+ya
+  #AJ x,y, ButRadioSW75, TmCmTransparentV,0 ,  "     Transparent"
+
+y=y+ya+8
+  #AR 0
+  #AJ x,y, ButCheckSW75, TmCmBlinkInvOnV,TmCmBlinkInvOffV ,"     Blink invers"
+
+x1=0
+y1=0
+x2=x1+56
+y2=y1+80
+xm=x1+(x2-x1)/2 + 1
+ym=y1+(y2-y1)/2 + 4
+yA=y1+8
+  #FD ORANGE,SCHWARZ
+  #RS x1+1,y1+1,xm-1,ym-1
+  #FD VIOLETT,SCHWARZ
+  #RS xm,ym,x2-1,y2-1
+  #FD WEISS,SCHWARZ
+  #RS xm,y1+1,x2-1,ym-1
+  #RM x1+1,ym,xm-1,y2-1,1
+  #GR x1,y1,x2,y2
+
+  #FZ WEISS,TRANSPARENT
+  #ZF CHICAGO16
+  #ZL 0,ys-16,"background    character"
+
+  #ZF Font8x16
+  #ZL x2+4,ym-7,"+"
+  #ZL x2+49,ym-7,"="
+  #ZZ 5,4
+  #ZL x2+10,yA,"A"
+
+  #AP TmCmBlauH,1
+  #AP TmCmGelbV,1
+  #FZ GELB,BLAU
+  #MN MnCmDraw
+    
+;-------------------------------------------------------------------------------------------
+
+Makro: MnCmDraw
+  #DU AUS
+  #CS x1,y1,x2,y2
+  #CK 116,y1
+  #ZL 125,yA,"A"
+  #DU EIN
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmCmBlauV    
+  #FZ CHANGECOLOR+BLAU,NOCHANGE
+  #MN MnCmDraw
+
+TouchMakro: TmCmRotV    
+  #FZ CHANGECOLOR+ROT,NOCHANGE
+  #MN MnCmDraw
+
+TouchMakro: TmCmGruenV    
+  #FZ CHANGECOLOR+GRUEN,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmMagentaV    
+  #FZ CHANGECOLOR+MAGENTA,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmCyanV    
+  #FZ CHANGECOLOR+CYAN,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmGelbV    
+  #FZ CHANGECOLOR+GELB,NOCHANGE
+  #MN MnCmDraw
+  
+TouchMakro: TmCmTransparentV    
+  #FZ CHANGECOLOR+TRANSPARENT,NOCHANGE
+  ;#AP TmCmBlinkInvOnV,0
+  #MN MnCmDraw
+
+TouchMakro: TmCmBlinkInvOnV
+  #FZ CHANGEATTRIBUT+BLINKINVERS,NOCHANGE
+  #MN MnCmDraw
+
+TouchMakro: TmCmBlinkInvOffV
+  #FZ CHANGEATTRIBUT+0,NOCHANGE
+  #MN MnCmDraw
+
+;-------------------------  
+
+TouchMakro: TmCmBlauH    
+  #FZ NOCHANGE,CHANGECOLOR+BLAU
+  #MN MnCmDraw
+
+TouchMakro: TmCmRotH    
+  #FZ NOCHANGE,CHANGECOLOR+ROT
+  #MN MnCmDraw
+
+TouchMakro: TmCmGruenH    
+  #FZ NOCHANGE,CHANGECOLOR+GRUEN
+  #MN MnCmDraw
+  
+TouchMakro: TmCmMagentaH    
+  #FZ NOCHANGE,CHANGECOLOR+MAGENTA
+  #MN MnCmDraw
+  
+TouchMakro: TmCmCyanH    
+  #FZ NOCHANGE,CHANGECOLOR+CYAN
+  #MN MnCmDraw
+  
+TouchMakro: TmCmGelbH    
+  #FZ NOCHANGE,CHANGECOLOR+GELB
+  #MN MnCmDraw
+  
+TouchMakro: TmCmTransparentH    
+  #FZ NOCHANGE,CHANGECOLOR+TRANSPARENT
+ ; #AP TmCmBlinkInvOnH,0
+  #MN MnCmDraw
+  
+TouchMakro: TmCmBlinkInvOnH
+  #FZ NOCHANGE,CHANGEATTRIBUT+BLINKINVERS
+  #MN MnCmDraw
+
+TouchMakro: TmCmBlinkInvOffH
+  #FZ NOCHANGE,CHANGEATTRIBUT+NOATTRIBUT
+  #MN MnCmDraw

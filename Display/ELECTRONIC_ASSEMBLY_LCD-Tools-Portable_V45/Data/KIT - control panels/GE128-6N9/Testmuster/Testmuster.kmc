@@ -1,0 +1,74 @@
+GE128-69   "Testmuster"     ; define GE128-6N9/-6F8, "Projectname" max. 30 character
+
+COM2: 115200		; program KIT on COM1 with 115200 Baud
+
+VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $9E
+
+;------------------------------------------------------------------------------
+;Fonts einbinden
+
+FONT4x6 = 1
+FONT5x6 = 2
+FONT6x8 = 3
+FONT8x8 = 4
+FONT8x16= 5
+FONT7x12= 6
+KYR6x8  = 7
+KYR8x16 = 8
+
+Font: FONT4x6,  32, 95  INTERN4x6
+Font: FONT5x6,  32,158  INTERN5x6
+Font: FONT6x8,  32,158  INTERN6x8
+Font: FONT8x8,  32,158  INTERN8x8
+Font: FONT8x16, 32,158  INTERN8x16
+;Font: FONT7x12, 32,158  INTERN7x12
+
+PATH: <..\..\FONTS\>
+
+;Font: KYR6x8   <6X8KYR.FXT>
+;Font: KYR8x16  <8X16KYR.FXT>
+
+;------------------------------------------------------------------------------
+; Bilder einbinden
+
+PATH: <..\..\BITMAPS\monochrome\Stego\>
+
+STEGO = 1
+Picture: STEGO, <STEGO1.BMP>
+
+
+;------------------------------------------------------------------------------
+
+MAKRO: 0        ; Power-On Makro
+	#DK 10        ; Kontrast für EA GE128-6N9 einstellen (0..63)
+	#QC 0
+
+	#MA 1,6,15
+
+;-------------------------------------------------------------------------------
+
+Makro: 1
+	#UE 0,0,STEGO
+
+Makro: 2
+	#DS
+
+Makro: 3
+	#DL
+
+Makro: 4
+	#RR 0,0,127,63
+	#G  0,32,127,32
+	#G  64,0,64,63
+
+Makro: 5
+	#DL
+	#RM 0,0,127,63,3
+
+Makro: 6
+	#DI

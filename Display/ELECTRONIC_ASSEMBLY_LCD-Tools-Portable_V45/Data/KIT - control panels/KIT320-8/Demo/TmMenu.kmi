@@ -1,0 +1,109 @@
+TOUCHMAKRO: TmMenu
+  #MN MnClrReturn2HauptMenu
+x=180
+  #ZF Font8x8
+  #ZC x+65,2,"Touch-Menu-Demo"
+  #RI x,0,319,10
+  #GR x,0,319,215
+
+  #ZF Font6x8
+  #ZL x+5,18,"- comfortable Menu-"
+  #ZL x+5,28,"  function easy to use"
+  #ZL x+5,42,"- free position/fonts"
+  #ZL x+5,56,"- save background"
+  #ZL x+5,70,"- choosing an entry"
+  #ZL x+5,80,"  can call a makro"
+  #ZL x+5,94,"- vertical menu"
+
+;  #TF CHICAGO
+  #NF CHICAGO
+  #NY 2
+  #AE 4
+  #AM 0,0,79,19, 0,0,MmZifEntry0, "numbers| zero| one| two| three | four| five| six| seven| eight| nine"
+  #AM 80,0,160,19, 0,0,MmPictEntry1, "stop-icon| small   0ø| small  90ø| small 180ø| small 270ø |  big    0ø|  big   90ø|  big  180ø|  big  270ø"
+  #ZF BIGZIF
+  #ZZ 2,2
+  #ZV REPLACE
+  #ZC 40,30,"0"
+  #UI 90+17,54+16,BStop
+
+  #GR 0,150,x-10,239
+  #AD 0,150,x-10,239,2
+  #AT x,220,220,239,TmClrDraw,0,"clear"
+  
+;------------------------------------------------------------------------------
+; Touch Makros
+
+TouchMakro: TmClrDraw
+  #RL 1,151,x-11,238
+
+;------------------------------------------------------------------------------
+; Menu Makros
+
+x=40
+y=30
+
+MenuMakro: MmZifEntry0
+  #ZC x,y,"0"
+MenuMakro: MmZifEntry1
+  #ZC x,y,"1"
+MenuMakro: MmZifEntry2
+  #ZC x,y,"2"
+MenuMakro: MmZifEntry3
+  #ZC x,y,"3"
+MenuMakro: MmZifEntry4
+  #ZC x,y,"4"
+MenuMakro: MmZifEntry5
+  #ZC x,y,"5"
+MenuMakro: MmZifEntry6
+  #ZC x,y,"6"
+MenuMakro: MmZifEntry7
+  #ZC x,y,"7"
+MenuMakro: MmZifEntry8
+  #ZC x,y,"8"
+MenuMakro: MmZifEntry9
+  #ZC x,y,"9"
+
+x=90
+y=54
+
+MenuMakro: MmPictEntry1
+  #RL x,y,x+70,y+70
+  #UW 0
+  #UZ 1,1
+  #UI x+17,y+16,BStop
+MenuMakro: MmPictEntry2
+  #RL x,y,x+70,y+70
+  #UW W90
+  #UZ 1,1
+  #UI x+17,y+16,BStop
+MenuMakro: MmPictEntry3
+  #RL x,y,x+70,y+70
+  #UW W180
+  #UZ 1,1
+  #UI x+17,y+16,BStop
+MenuMakro: MmPictEntry4
+  #RL x,y,x+70,y+70
+  #UW W270
+  #UZ 1,1
+  #UI x+17,y+16,BStop
+MenuMakro: MmPictEntry5
+  #RL x,y,x+70,y+70
+  #UW 0
+  #UZ 2,2
+  #UI x,y,BStop
+MenuMakro: MmPictEntry6
+  #RL x,y,x+70,y+70
+  #UW W90
+  #UZ 2,2
+  #UI x,y,BStop
+MenuMakro: MmPictEntry7
+  #RL x,y,x+70,y+70
+  #UW W180
+  #UZ 2,2
+  #UI x,y,BStop
+MenuMakro: MmPictEntry8
+  #RL x,y,x+70,y+70
+  #UW W270
+  #UZ 2,2
+  #UI x,y,BStop

@@ -1,0 +1,80 @@
+Makro-Compiler V3.1 (04.09.2012) for
+EA eDIP320-8
+
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\DEMO.KMC>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\BILDER.KMI>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Radio35x12_0.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Radio35x12_1.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Check60x12_0.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Check60x12_1.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Arrow60x13_0.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\Arrow60x13_1.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterRight80x21_0.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterRight80x21_1.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterBottom70x19_0.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\button\RegisterBottom70x19_1.bmp>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN1.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN2.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN3.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN4.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN5.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN6.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN7.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN8.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Clown\CLOWN9.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\Stift.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\STOP.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\TEL.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\THERMO.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\FINGERLO.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\FINGER.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\BITMAPS\monochrome\EA2.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\PuzzleTeileInvers.BMP>
+Import Picture-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\PuzzleBorder.BMP>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\FONTS.KMI>
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\FONTS\4x6.FXT>
+            size: 4x6 dots, used codes: 32..158, 1021 bytes
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\FONTS\6x8.FXT>
+            size: 6x8 dots, used codes: 32..255, 2096 bytes
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\FONTS\7x12.FXT>
+            size: 7x12 dots, used codes: 32..255, 2800 bytes
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\FONTS\GENEVA10.FXT>
+            height: 10 dots, used codes: 32..248, 2017 bytes
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\FONTS\CHICAG14.FXT>
+            height: 14 dots, used codes: 32..248, 2739 bytes
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\FONTS\SWISS30B.FXT>
+            height: 30 dots, used codes: 32..248, 9457 bytes
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\FONTS\BIGZIF57.FXT>
+            height: 57 dots, used codes: 43..58, 3598 bytes
+Import Font-File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\EA8x16.FXT>
+            size: 8x16 dots, used codes: 32..69, 178 bytes
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmFont.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmText.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmGrafik.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmBitmap.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmGrfMod.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmBar.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmTouch.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmMenu.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmTerm.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\TmGame.kmi>
+Open File <C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\ClearFlash.kmi>
+
+Write DATA-FLASH Upload File C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\DEMO.DF
+
+Data-Flash Memory overview:
+     System:        3191 bytes
+   8 Fonts:        23906 bytes
+  23 Pictures:     34226 bytes
+  82 Macros:        5005 bytes
+  91 Touchmacros:   9133 bytes
+  13 Menumacros:     816 bytes
+ ----------------------------
+         sumary:   76277 bytes
+
+connecting eDIP320-8 on COM7
+
+found: eDIP320-8 320x240, monochrome, Smallprotokoll, 80kB FLASH, 115200 baud
+program file C:\Users\kampch2\Downloads\ELECTRONIC ASSEMBLY LCD-Tools Portable\ELECTRONIC_ASSEMBLY_LCD-Tools-Portable_V45\Data\eDIP - intelligent graphic displays\eDIP320-8\DemoClear\DEMO.DF
+Ok
+Ready: eDIP is programed,  76277 bytes used, 5643 bytes free

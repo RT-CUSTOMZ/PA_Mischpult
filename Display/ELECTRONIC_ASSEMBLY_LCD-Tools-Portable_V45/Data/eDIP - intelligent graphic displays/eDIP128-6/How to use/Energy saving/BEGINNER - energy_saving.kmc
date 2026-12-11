@@ -1,0 +1,81 @@
+eDIP128-6   "Energy saving modes"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\..\Bitmaps\monochrome>	; define searchpath
+Picture: 6 <howtouselogo2.bmp>		; add picture
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI 35,0,6			; place logo
+
+;---- Place the left touch ----
+	#AE 1				; set Frame style no. 14
+	#AF GENEVA10			; set Touchfont (same as #AF 4, see default_font.kmi)
+	#AT 56,15,126,27,0,1 "Display off"		; place touch
+	#AT 56,32,126,44,2,0 "Backlight off"	; place touch
+	#AT 56,49,126,61,3,0 "CCPU suspend"	; place touch
+
+;--- Place information ---
+	#ZF GENEVA10
+	#ZL 2,16,"Wake up:|Just touch|anywere"
+					
+
+;---- Touch Macro for the middle touch (set) ----	
+TouchMacro: 1
+	#PD 0,1 	; Power down mode, LED disabled, display disabled, 1 wakeup by touch
+TouchMacro: 2
+	#PD 1,1	; Power down mode, LED disabled, display enabled, 1 wakeup by touch
+TouchMacro: 3
+	#PD 2,1	; Power down mode, LED endabled, display enabled, 1 wakeup by touch
+	
+
+
+
+	
+
+
+	
+	
+	
+
+	

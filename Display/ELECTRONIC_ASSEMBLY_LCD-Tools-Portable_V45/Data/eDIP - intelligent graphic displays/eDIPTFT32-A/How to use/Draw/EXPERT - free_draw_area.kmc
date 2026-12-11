@@ -1,0 +1,92 @@
+eDIPTFT32-A   "Free drawing area"     ; define eDIP, "Projectname" max. 32 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+Path <..\..\..\bitmaps\color\>
+LOGO = 1 ; using constants makes it easier
+Picture LOGO <ea2_making_things_easy_178x63.bmp>	; double click to open
+
+;-------------------------------------------------------------------------------
+;define constants for Touchmacro
+CLEAR = 1
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+yoff = 10
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,yoff,LOGO		; place Picture no. 1
+	; draw a centered line directly beneath the picture:
+	#GD (XPIXEL-PICTURE_W(LOGO))/2,yoff+PICTURE_H(LOGO),(XPIXEL-PICTURE_W(LOGO))/2+PICTURE_W(LOGO),yoff+PICTURE_H(LOGO)
+
+;---- Place drawing area ----
+dw_xs = 10
+dw_xw = 170
+dw_ys = 110
+dw_yh = YMAX-dw_ys
+	#FG YELLOW, BLACK	; set color for drawing box
+	#GR dw_xs,dw_ys,dw_xs+dw_xw,dw_ys+dw_yh	; place rectangle around drawing area
+	#AD dw_xs+1,dw_ys+1,dw_xs+dw_xw-1,dw_ys+dw_yh-1,1, GREEN	; place drawing area, linewith 1 and green drawingline
+
+;--- Place information ---
+	#FZ WHITE, BLACK		; set color for text
+	#ZF CHICAGO14			; set font no.5
+	#ZL dw_xs, dw_ys-14-5,"Drawing area:"
+;---- Place buttons ----
+	#FA WHITE, BLUE		; set color for touchstring
+	#AE 10, 0			; touch frame and angle 0°
+	#FC BLUE, WHITE, BLUE, YELLOW; set color for button
+	#AF CHICAGO14				; set font no. 5 for Touch area
+xs = 30+dw_xs+dw_xw
+xw = 100
+ys = dw_ys
+yh = 20
+	#AT xs,ys,xs+xw,ys+yh,CLEAR,0, "CClear" 	; place touchbutton 1 (C=centered)
+	
+
+
+
+
+;-------------------------------------------------------------------------------
+TouchMacro: CLEAR
+	#RL dw_xs+1,dw_ys+1,dw_xs+dw_xw-1,dw_ys+dw_yh-1	; clear drawing area
+
+	
+
+
+	
+	
+	
+
+	

@@ -1,0 +1,208 @@
+TouchMakro: TmGrafik
+	#MN MnClrReturn2HauptMenu
+
+x1=0
+y1=0
+x2=126
+y2=75
+	#RR x1,y1,x2,y2, 13
+	#ZF CHICAGO14
+	#ZV SET
+	#ZC (x2-x1)/2,y1+1,"Graphic Demo"
+	#GR x1,y1+15,x2,y1+15
+
+h1=11
+h2=20
+x=x1+5
+y=y1+17
+	#ZF GENEVA10
+      	#ZV SET
+	#ZL x,y,"- set pixels/dots"
+y=y+h1	
+	#ZL x,y,"- draw/continue lines"
+y=y+h1	
+	#ZL x,y,"- draw rectangles/boxes"
+y=y+h1	
+	#ZL x,y,"- fill areas (16 pattern)"
+y=y+h1	
+	#ZL x,y,"- draw (round)borders"
+	
+B=19
+H=16
+XA=3
+YA=8
+X=0
+Y=81
+	;#ZF FONT6x8
+	;#ZL 22,Y-8, "intern pattern"
+N=0
+	#ZF FONT4x6
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=0
+Y=Y+H+YA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, N+48
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, '1',N+48-10
+X=X+B+XA
+N=N+1
+	#RO X,Y,X+B,Y+H, N
+	#ZC X+B/2,Y+H+2, '1',N+48-10
+
+	#MN MnGrafik3
+	#MD 1,2,MnGrafik1,MnGrafik3,30
+	
+	;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+;------------------------------------------------------------------------------
+; Grafik Makros
+
+x1 = 130
+y1 = 0
+x2 = XMAX
+y2 = 80
+ 
+MAKRO: MnGrafik1
+  #RL x1,y1,x2,y2
+  #ZF FONT4x6                ;Achsenbeschriftung
+
+x=x1+19	; x-Position der senkrechten Achse
+y=70		; y-Position der waagrechten Achse
+a=10		; Abstand der Einteilung
+n=y-a*7
+  #GD x,n,x,y+5            ;senkrechte Achse
+  #GD x-2,n+2,x,n
+  #GW x+2,n+2
+  #ZL x-5,y+3,"0"
+n=y-a
+  #GD x-2,n,x,n
+  #ZL x-11,n-2,"10"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-11,n-2,"20"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-11,n-2,"30"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-11,n-2,"40"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-11,n-2,"50"
+n=n-a
+  #GD x-2,n,x,n
+  #ZL x-11,n-2,"60"
+
+n=x+a*9
+  #GD x-5,y,n,y          ;waagrechte Achse
+  #GD n-2,y-2,n,y
+  #GW n-2,y+2
+n=x+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"1"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"2"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"3"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"4"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"5"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"6"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"7"
+n=n+a
+  #GD n,y,n,y+2
+  #ZC n,y+4,"8"
+
+  #GZ 3,3
+  #GD x,y-20,x+30,y-50
+  #GW x+60,y-35
+  #GW x+75,y-10
+  #GW x+88,y-20
+
+  #GZ 1,1
+  #GD x,y-5,x+20,y-60
+  #GW x+25,y-25
+  #GW x+45,y-10
+  #GW x+60,y-60
+  #GW x+88,y-40
+
+MAKRO: MnGrafik2
+  #RL x1,y1,x2,y2
+
+  #RO  x1+86, y1+ 0, x1+109 y1+41, 13
+  #RO  x1+ 8, y1+ 2, x1+58, y1+28, 15
+  #RO  x1+70, y1+25, x1+104, y1+60,7
+  #RO  x1+35, y1+15, x1+80, y1+50, 4
+  #RO  x1+15, y1+35, x1+55, y1+70, 8
+
+MAKRO: MnGrafik3
+  #RL x1,y1,x2,y2
+
+  #RT  x1+65, y1+30, x1+103, y1+70,17
+  #RT  x1+15, y1+40, x1+55, y1+65, 7
+  #RT  x1+ 8, y1+ 2, x1+68, y1+28, 15
+  #RT  x1+83, y1+ 8, x1+109 y1+41, 12 
+  #RT  x1+33, y1+15, x1+74, y1+50, 6

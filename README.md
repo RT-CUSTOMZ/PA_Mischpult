@@ -17,18 +17,20 @@ All DMX passes through the ATxMega256A3U. Both SP3T switches (PE4–PE7) permane
 ### Modules (`Mainboard/Mischpult`)
 - `dmx_tx.c` – transmitter for both outputs. Timer TCD0 runs the frame sequence every 25 ms (40 fps): break 100 µs, mark after break 12 µs, then DMA CH2 (PA) / CH3 (Strobe) send start code + 512 channels. Each output has a double buffer.
 - `dmx_rx.c` – receiver for the selected input. DMA CH0 copies every byte into a frame buffer. The RX pin drives event channel 0, which restarts timer TCC1 on every edge; 60 µs without an edge on a low line is a break and re-arms the DMA. Three frame buffers avoid tearing. After 1 s without a frame the last frame is held.
-- `dmx_compose.c` – builds both output frames once per 25 ms from the received frame and the DMX page settings. Contains the fixture patch table.
+- `dmx_compose.c` – builds the output frame once per 25 ms from the received frame and the DMX page settings; DMX_Strobe always mirrors DMX_PAOUT. Contains the fixture patch table.
 - `dmx.c` – DMX page settings and input selection.
 - Timer TCC0 (100 ms) drives the UI refresh and the receiver timeout.
 
 ### Behaviour (highest priority first)
-1. **Work light** – all 512 channels of both outputs at master level.
-2. **Effect button held** (works with Link on or off) – patched fixtures on the selected output flash once per period (1–20 Hz from the frequency slider):
+1. **Work light** – all 512 channels at master level.
+2. **Effect button held** (works with Link on or off) – the scope flashes once per period (1–20 Hz from the frequency slider):
    Flash = full white, Puke = random color per pixel, Strobe = current colors (white if no color is set).
-3. **Link on** – patched fixtures on the selected output show the R/G/B color × master; Solid = steady, otherwise strobing at the frequency slider. Nothing selected = dark.
-4. **Otherwise** – both outputs pass the received frame on unchanged.
+3. **Link on** – the scope shows the R/G/B color × master; Solid = steady, otherwise strobing at the frequency slider. Nothing selected = dark.
+4. **Otherwise** – the received frame passes on unchanged.
 
-The output that is not selected by the output-select button (former Sound 2 Light) always passes the received frame on unchanged.
+Both outputs always send the same frame. The **scope** is set with the Group / Global button:
+**Group** (off, default) = only the defined addresses of the PA elements, the rest of the frame is the received data;
+**Global** (on) = the whole DMX universe as R-G-B pixels from channel 1 (1 = R, 2 = G, 3 = B … 511 = R, 512 = G).
 
 ### Patch
 All fixtures are chains of R-G-B pixels, defined in `dmx_patch[]` in `dmx_compose.c` (currently channels 297–455):
@@ -38,7 +40,7 @@ Flasher 297, Top 300/309/318/327, Bass left 336/351/363, Bass right 378/393/405,
 | Code | Function |
 |---|---|
 | 210 / 211 | input USB / XLR |
-| 212 / 213 | output select: colors to Strobe / PA |
+| 212 / 213 | scope Global / Group: Link colors and effects on the whole universe / only the defined addresses |
 | 214 | work light |
 | 215 / 216 / 217 (release 220 / 221 / 222) | Flash / Puke / Strobe |
 | 223–226 / 227–230 | R / G / B / Solid on / off |

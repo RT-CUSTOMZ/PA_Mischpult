@@ -1,0 +1,97 @@
+PATH: <..\..\BITMAPS\color>
+
+MAXCOLORDEPTH: 16
+MAXSIZE: XPIXEL/2-5,YPIXEL/2-5,1
+Picture:  2  <Snake.jpg>
+Picture:  3  <DOGM128_3D.G16>
+Picture:  4  <blaueswunder.jpg>
+
+PATH: <..\..\BITMAPS\color\Animation>
+MAXSIZE (XPIXEL/2-5)/2,YPIXEL/2-10,1
+Animation: 1 <Lagerfeuer.G16>
+Animation: 2 <Frog.g16>
+
+MAXSIZE XPIXEL,YPIXEL,1
+
+
+
+TouchMacro: PICTEST
+	#AL 0,1
+	;#RL 0,76,XPIXEL,YPIXEL
+	#DL
+	;#GD XPIXEL/2, 75,XPIXEL/2,YPIXEL	
+	#MN BACK
+	#ZF ARIAL
+	#FZ WHITE,TRANSPARENT
+	;#ZL XSTART, YSTART,"Showing cyclically pictures:"
+	;#ZL XPIXEL/2+5, YSTART, "Showing animations:"
+	#ZL XSTART, 0,"Showing cyclically pictures:"
+	#ZL XSTART, YPIXEL/2+15, "Showing animations:"
+	#MC PICTEST+2
+	#MD 1,2, PICTEST,PICTEST+2, 10
+	#WD 1, XSTART+130, YPIXEL/2+32,1, CYCLIC, DEFAULTTIME
+	#WD 2, XSTART, YPIXEL/2+60,2, CYCLIC, DEFAULTTIME
+
+      ;--- Place Info-Box ---
+	YSTART=3
+	OFFSET=20
+	#FR BLUE,WHITE,BLUE
+	#RE 21,0
+	#RR XPIXEL/2+OFFSET,YSTART,XMAX,YSTART+18
+	#ZF CHICAGO14
+	#FZ YELLOW,TRANSPARENT
+	x=XPIXEL/2+OFFSET
+	#ZC x+(XMAX-x)/2,YSTART+3,"Features"
+
+	#FR BLUE,WHITE,LTGRAY
+	#RE 22,0
+	#RR XPIXEL/2+OFFSET,YSTART+18,XMAX,YMAX-BTNY-BTNPITCH-27
+	#ZF ARIAL
+	#FZ BLACK,TRANSPARENT
+	ystep=14
+	x=10+OFFSET
+	#ZL XPIXEL/2+x,YSTART+19+0*ystep,"Many image formats"
+	#ZL XPIXEL/2+x,YSTART+19+1*ystep,"BMP,GIF,JPG,TGA,G16"
+	#ZL XPIXEL/2+x,YSTART+19+2*ystep,"Up to 255 pictures"
+	#ZL XPIXEL/2+x,YSTART+19+3*ystep,"Picture editor"
+	#ZL XPIXEL/2+x,YSTART+19+4*ystep,"Use pics as buttons"
+	#ZL XPIXEL/2+x,YSTART+19+5*ystep,"Up to 255 animations"
+	#ZL XPIXEL/2+x,YSTART+19+6*ystep,"Zoom X and Y"
+	#ZL XPIXEL/2+x,YSTART+19+7*ystep,"Mirror"
+	#ZL XPIXEL/2+x,YSTART+19+8*ystep,"Transparency"
+	#ZL XPIXEL/2+x,YSTART+19+9*ystep,"Imageangle"
+	#ZL XPIXEL/2+x,YSTART+19+10*ystep,"Animation time"
+	#ZL XPIXEL/2+x,YSTART+19+11*ystep,"Language support"
+
+	x=3+OFFSET
+	#FZ BLUE,TRANSPARENT
+	#ZL XPIXEL/2+x,YSTART+18+0*ystep,187
+	;#ZL XPIXEL/2+x,YSTART+18+1*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+2*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+3*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+4*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+5*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+6*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+7*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+8*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+9*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+10*ystep,187
+	#ZL XPIXEL/2+x,YSTART+18+11*ystep,187
+	YSTART=80
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+
+
+ProcessMakro: PICTEST
+	#RL 0,16,XPIXEL/2-2,YPIXEL/2+14
+	#UI XSTART,18, 2
+ProcessMakro: PICTEST+1
+	#RL 0,16,XPIXEL/2-2,YPIXEL/2+14
+	#UI XSTART,18, 3
+ProcessMakro: PICTEST+2
+	#RL 0,16,XPIXEL/2-2,YPIXEL/2+14
+	#UI XSTART,18, 4

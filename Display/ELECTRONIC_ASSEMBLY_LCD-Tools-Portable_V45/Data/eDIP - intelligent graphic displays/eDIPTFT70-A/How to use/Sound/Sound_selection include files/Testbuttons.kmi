@@ -1,0 +1,225 @@
+DRAW_XS=150
+DRAW_YS=70
+DRAW_W=133
+DRAW_H=133
+
+STOP_B=100
+STOP_XS=DRAW_XS-STOP_B-30
+
+KEYB_W=170
+KEYB_YS=100
+KEYB_H=170
+KEYB_P=2
+
+EDB_H = 40
+EDB_P = 5
+
+
+INS_XS=DRAW_XS+DRAW_W+50
+INS_YS=DRAW_YS
+
+BAR_XS=INS_XS+136+50
+BAR_W=20
+BAR_YS=DRAW_YS
+BAR_P=10
+
+MEN_H = 30
+MEN_X1 = 0
+MEN_B1 = 80
+MEN_X2 = MEN_X1+MEN_B1-1
+MEN_B2 = 71
+MEN_X3 = MEN_X2+MEN_B2-1
+MEN_B3 = 57
+MEN_X4 = MEN_X3+MEN_B3-1
+MEN_B4 = 77
+MEN_X5 = MEN_X4+MEN_B4-1
+MEN_B5 = 72
+
+
+Macro: Testbuttons
+	#NF SWISS30B
+	#NY 0,2
+	#NW 0
+	#FE COL_REG_OUT_NORMAL, COL_REG_FIL_NORMAL,COL_REG_FIL_NORMAL, COL_REG_FIL_SELECTION,COL_REG_OUT_SELECTION,COL_REG_FIL_SELECTION
+	#AM MEN_X1,0, MEN_X1+MEN_B1,MEN_H, 0,0,MEN_SL, "UCSoundlist|List 1|List 2|List 3|List 4|List 5|List 6"
+	#AM MEN_X2,0, MEN_X2+MEN_B2,MEN_H, 0,0,MEN_VL, "UCVolume|Vol 0|Vol 1|Vol 2|Vol 3|Vol 4|Vol 5|Vol 6|Vol 7"
+	#AM MEN_X3,0, MEN_X3+MEN_B3,MEN_H, 0,0,MEN_PS, "UCPause|none|100ms|250ms|500ms|750ms|1sec"
+	#AM MEN_X4,0, MEN_X4+MEN_B4,MEN_H, 0,0,MEN_RP, "UCRepeat|1x|3x|Loop"
+	#AM MEN_X5,0, MEN_X5+MEN_B5,MEN_H, 0,0,MEN_LM, "UCListmode|ignore|interrupt|stop"
+	#FE COL_REG_FIL_NORMAL,COL_REG_OUT_NORMAL,COL_REG_FIL_NORMAL, COL_REG_FIL_SELECTION,COL_REG_OUT_SELECTION,COL_REG_FIL_SELECTION
+
+
+	;Free drewing area
+	#GR DRAW_XS,DRAW_YS,DRAW_XS+DRAW_W,DRAW_YS+DRAW_H
+	#AD DRAW_XS,DRAW_YS,DRAW_XS+DRAW_W-1,DRAW_YS+DRAW_H-1, 2,7  ;-1 because of linewidth 2
+	#AT DRAW_XS,DRAW_YS+DRAW_H+10,DRAW_XS+60,DRAW_YS+DRAW_H+10+25, CLEARAREA,0, "CClear"
+	;Stop/Reset
+	#AT STOP_XS,DRAW_YS,STOP_XS+STOP_B,DRAW_YS+DRAW_H, STOP,0, "CStop|playing"
+
+
+	;Bargraph
+	#FB GREEN,RED,WHITE
+	#BO 1, BAR_XS,BAR_YS,BAR_XS+BAR_W, KEYB_YS+KEYB_H, 1,100, 1
+	#AB 1
+	#BB 0
+	#BO 2, BAR_XS+BAR_W+BAR_P,BAR_YS,BAR_XS+2*BAR_W+BAR_P,KEYB_YS+KEYB_H, 1,10, 3
+	#AB 2
+	#AQ 0
+
+	;Instrument
+	#IP 1, INS_XS, INS_YS, 1,0, 10,100
+	#IA 1, 100
+	#A+ 1
+	#Y+ 1
+
+	;Edit
+	#FQ 2,3,4
+	#FH WHITE,GREY, YELLOW,BLUE
+	#EH 1
+	#EE EDTBOARDER
+	#EO 5,5,5,5
+	#EF SWISS30B
+	#EL 1,0, XMAX-KEYB_W,  0,XMAX, EDB_H,""
+	#EL 2,0, XMAX-KEYB_W,  EDB_H+EDB_P,XMAX,EDB_H*2+EDB_P,""
+	#ET 1, 0,0
+	#ET 2, 0,0
+
+	;Keyboard
+	#KF ARIAL36, CHICAGO14, ARIAL36, CHICAGO14
+	#KE 20,40
+	#KP XMAX-KEYB_W,KEYB_YS,XMAX,KEYB_YS+KEYB_H,KEYB_P
+	#KH 1,0
+	#KB 1, "123|456|789|\C0\8"
+	#KL 8,  "BACK"
+	#KL 12, "CLEAR"
+	#KS 1,1
+	
+
+
+TouchMacro: CLEARAREA
+	#RL DRAW_XS+1,DRAW_YS+1,DRAW_XS+DRAW_W-1,DRAW_YS+DRAW_H-1
+TouchMacro: STOP
+	#Y- 0,255
+
+m=0
+FONT=GENEVA10
+ofx=4
+ofy=8
+MenuMacro: MEN_SL+m++
+	#YT "4CDEF2GG4AAAA1G4AAAA1G4FFFF2EE4DDDD1C" ;All my little ducklings
+	#ZF FONT
+	#ZL MEN_X1+ofx, MEN_H+ofy, "All my little |ducklings "
+MenuMacro: MEN_SL+m++
+	#YT "4EEFGGFEDCCDEE8D2D4EEFGGFEDCCDE3D8C2C4DDEC3D8EF4ECD8EF4EDCD2E4EFGGFEDCCDE3D8C2C" ;Part of symphony no. 9 by L.v. Beethoven
+	#ZF FONT
+	#ZL MEN_X1+ofx, MEN_H+ofy, "Symphony      |No. 9    " 
+MenuMacro: MEN_SL+m++
+	#YT "2ddd4deAAAA1A4AAAA1A4GGGG1G2ddd4deAAAA1A4AAAA1A4GGGG1G" ;Yellow Submarine
+	#ZF FONT
+	#ZL MEN_X1+ofx, MEN_H+ofy, "Yellow        |Submarine"
+MenuMacro: MEN_SL+m++
+	#YT "3c8cccHc4dd2d8ddddddcd44e8ee3e8cgggg4g8ec4aa2a3g8agfed4cc2c" ;german nursery ryme (3 Chinesem mit dem Kontrabass)
+	#ZF FONT
+	#ZL MEN_X1+ofx, MEN_H+ofy, "German nursery|ryme     "
+MenuMacro: MEN_SL+m++
+	#YT "Ad" ;siren
+	#ZF FONT
+	#ZL MEN_X1+ofx, MEN_H+ofy, "Siren         |         "
+MenuMacro: MEN_SL+m++
+	#YQ 10,10,11,10,10,17,18,10,10,84
+	#ZF FONT
+	#ZL MEN_X1+ofx, MEN_H+ofy, "Songlist      |         "
+
+m=0
+ofx+=2
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 0"
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 1"
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 2"
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 3"
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 4"
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 5"
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 6"
+MenuMacro: MEN_VL+m++
+	#YV m-1, 255, 255, 255
+	#ZF FONT
+	#ZL MEN_X2+ofx, MEN_H+ofy, "Vol 7"
+
+
+m=0
+ofx-=2
+MenuMacro: MEN_PS+m++
+	#YV 255, 255, 0, 255
+	#ZF FONT
+	#ZL MEN_X3+ofx, MEN_H+ofy, "None "
+MenuMacro: MEN_PS+m++
+	#YV 255, 255, 10, 255
+	#ZF FONT
+	#ZL MEN_X3+ofx, MEN_H+ofy, "100ms"
+MenuMacro: MEN_PS+m++
+	#YV 255, 255,  25, 255
+	#ZF FONT
+	#ZL MEN_X3+ofx, MEN_H+ofy, "250ms"
+MenuMacro: MEN_PS+m++
+	#YV 255, 255, 50, 255
+	#ZF FONT
+	#ZL MEN_X3+ofx, MEN_H+ofy, "500ms"
+MenuMacro: MEN_PS+m++
+	#YV 255, 255, 75, 255
+	#ZF FONT
+	#ZL MEN_X3+ofx, MEN_H+ofy, "750ms"
+MenuMacro: MEN_PS+m++
+	#YV 255, 255, 100, 255
+	#ZF FONT
+	#ZL MEN_X3+ofx, MEN_H+ofy, "1sec "
+
+m=0
+MenuMacro: MEN_RP+m++
+	#YV 255,255,255,1
+	#ZF FONT
+	#ZL MEN_X4+ofx, MEN_H+ofy, "Rep. 1x"
+MenuMacro: MEN_RP+m++
+	#YV 255,255,255,3
+	#ZF FONT
+	#ZL MEN_X4+ofx, MEN_H+ofy, "Rep. 3x"
+MenuMacro: MEN_RP+m++
+	#YV 255,255,255,0
+	#ZF FONT
+	#ZL MEN_X4+ofx, MEN_H+ofy, "Loop   "
+
+m=0
+MenuMacro: MEN_LM+m++
+	#YV 255,0,255,255
+	#ZF FONT
+	#ZL MEN_X5+ofx, MEN_H+ofy, "ignore   "
+MenuMacro: MEN_LM+m++
+	#YV 255,1,255,255
+	#ZF FONT
+	#ZL MEN_X5+ofx, MEN_H+ofy, "interrupt"
+MenuMacro: MEN_LM+m++
+	#YV 255,2,255,255
+	#ZF FONT
+	#ZL MEN_X5+ofx, MEN_H+ofy, "stop     "
+
+
+

@@ -1,0 +1,61 @@
+eDIPTFT43-A "Cyrillic Font" ; Projectname" max. 32 character
+
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pattern.kmi>
+include <..\..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMakro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMakro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMakro:	; runs after a crash (>500ms)
+	#MN MnAutoStart
+
+BrownOutMakro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+;-------------------------------------------------------------------------------
+;include Picture (Logo)
+Picture 1 <..\..\..\bitmaps\color\ea logo making things easy black.bmp>	; double click to open Bitmap Editor
+;-------------------------------------------------------------------------------
+;include an internal Windows font
+ExportOverview: 1				; creates the file "Font9_Arial_RUSSIAN_N_32-255_48.bmp"
+WinFont 9,  "Arial",204,0, 32,255, 36	; double click to open (on Fontname)
+						; select regions and characters by pressing shift and mark them with the mouse
+						; be sure that the box "use Font for EditBox" is activated
+;-------------------------------------------------------------------------------
+
+Makro: MnAutoStart
+
+;---- Place ELECTRONIC ASSEMBLY Logo ----
+	#TC 0				; Cursor invisible
+	#UI 122,20,1			; place Picture no. 1
+	#GD 30,120,449,120		; draw a Line
+
+;---- Place cyrillic text ----
+	#FZ YELLOW,BLACK		; set text color and background color
+					; YELLOW is defined as 7 (compare with line 12: "include <..\..\default_constant.kmi>"
+	#ZF 9				; set font to no. 9 (the above, line 36, defined Font)
+	#ZC 240,170, {CFD0C8C2C5D28220CAC0CA20C4C5CBC03F} ; character table: see file "Font9_Arial_RUSSIAN_N_32-255_48.bmp"
+								  ; double click between the curly brackets to open EditBox for fonts
+								  ; use mouse to select characters
+								  ; You have to select Font no.9 for EditBox to see the characters correctly
+								  ; by clicking right on the Fontname and "Select Font for EditBox"

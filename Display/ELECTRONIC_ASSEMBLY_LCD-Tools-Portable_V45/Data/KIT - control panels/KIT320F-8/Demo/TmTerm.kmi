@@ -1,0 +1,165 @@
+scrollzeit = 20
+
+TOUCHMAKRO: TmTerminal
+  #LB $38,$0C,$06, $80+$00	; Init + Cursor auf 1. Zeile setzen
+  #LD " terminal-demo  "
+
+  #MN MnClrReturn2HauptMenu
+x=178
+  #FG WEISS,TRANSPARENT
+  #RI x,0,319,10
+  #GR x,0,319,210
+  #ZF Font8x8
+  #FZ BLAU,TRANSPARENT
+  #ZC x+70,2,"Terminal-Demo"
+
+  #ZF Font6x8
+  #FZ WEISS,TRANSPARENT
+  #ZY 1
+  #ZL x+3,20,"- ASCII-terminal"
+  #ZL x+3,35,"- free terminal window|  in position and size" 
+  #ZL x+3,60,"- 6 intern monospaced|  terminal fonts" 
+  #ZL x+3,85,"- change character and|  background color" 
+  #ZL x+3,110,"- cursor on/off, blink" 
+  #ZL x+3,125,"- cursor position" 
+  #ZL x+3,140,"- autoscrolling" 
+  #ZL x+3,155,"- extern dotmatrix|  (HD44780) as terminal"             
+
+  #AE 11
+  #FE SCHWARZ+SOLID,WEISS+SOLID,SCHWARZ+SOLID,SCHWARZ
+  #FA GELB,TRANSPARENT
+x=0
+y=0
+b=80
+h=20
+a=10
+  #AK x,y,x+b,y+h,TmTermF6x8,TmTermF6x8Aus,"font 6x8"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermF7x12,TmTermF7x12Aus,"font 7x12"
+  #AP TmTermF7x12,1
+
+x=0
+b=38
+y=220
+h=20
+a=6
+  #AK x,y,x+b,y+h,TmTermW0,TmTermW0Aus,"0ø"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermW90,TmTermW90Aus,"90ø"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermW180,TmTermW180Aus,"180ø"
+x=x+b+a
+  #AK x,y,x+b,y+h,TmTermW270,TmTermW270Aus,"270ø"
+  #AP TmTermW0,1
+
+x1=0
+y1=30
+x2=170
+y2=210
+  #GR x1,y1,x2,y2
+  #FT WEISS,BLAU
+  #QF BLAU
+  #TW x1+2,y1+2,x2-2,y2-2,W0
+  #TF FONT7x12
+  #TY 2
+  #TI
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+;-----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW0
+  #AP TmTermW90,0
+  #AP TmTermW180,0
+  #AP TmTermW270,0
+  #TW x1+2,y1+2,x2-2,y2-2,W0
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+TouchMakro: TmTermW0Aus
+  #AP TmTermW0,1
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW90
+  #AP TmTermW0,0
+  #AP TmTermW180,0
+  #AP TmTermW270,0
+  #TW x1+2,y1+2,x2-2,y2-2,W90
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+TouchMakro: TmTermW90Aus
+  #AP TmTermW90,1
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW180
+  #AP TmTermW0,0
+  #AP TmTermW90,0
+  #AP TmTermW270,0
+  #TW x1+2,y1+2,x2-2,y2-2,W180
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+TouchMakro: TmTermW180Aus
+  #AP TmTermW180,1
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermW270
+  #AP TmTermW0,0
+  #AP TmTermW90,0
+  #AP TmTermW180,0
+  #TW x1+2,y1+2,x2-2,y2-2,W270
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+TouchMakro: TmTermW270Aus
+  #AP TmTermW270,1
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermF6x8
+  #AP TmTermF7x12,0
+  #ZT FF
+  #TF FONT6x8
+  #TY 3
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+TouchMakro: TmTermF6x8Aus
+  #AP TmTermF6x8,1
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+;----------------------------------------------------------------------------------
+
+TouchMakro: TmTermF7x12
+  #AP TmTermF6x8,0
+  #ZT FF
+  #TF FONT7x12
+  #TY 2
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+TouchMakro: TmTermF7x12Aus
+  #AP TmTermF7x12,1
+  #MA MnTerm1,MnTerm8,scrollzeit
+
+;----------------------------------------------------------------------------------
+
+Makro: MnTerm1
+  #ZT ESC,'FT',BLAU,WEISS, " Terminal Demo ", ESC,'FT',WEISS,BLAU ,CR,LF 
+Makro: MnTerm2
+  #ZT CR,LF,"- free terminal window",CR,LF,"  in position and size" ,CR,LF
+Makro: MnTerm3
+  #ZT CR,LF,"- 6 intern monospaced",CR,LF,"  terminal fonts" ,CR,LF
+Makro: MnTerm4
+  #ZT CR,LF,"- blink attributes:"
+  #ZT CR,LF, ESC,'FT',WEISS+BLINKONOFF,BLAU, "  on/off ", ESC,'FT',WEISS+BLINKINVERS,BLAU+BLINKINVERS, "invers",  ESC,'FT',WEISS,BLAU, CR,LF 
+Makro: MnTerm5
+  #ZT CR,LF,"- CR,LF, autoscrolling" ,CR,LF
+Makro: MnTerm6
+  #ZT CR,LF,"- cursor on/off, blink" ,CR,LF
+Makro: MnTerm7
+  #ZT CR,LF,"- change ", ESC,'FT',ROT,BLAU, "character", ESC,'FT',WEISS,BLAU, " and"
+  #ZT CR,LF,"  ", ESC,'FT',WEISS,GRUEN,   " background ",  ESC,'FT',WEISS,BLAU, " color",CR,LF 
+Makro: MnTerm8
+  #ZT CR,LF,"- dotmatrix (HD44780)",CR,LF,"  as external terminal" ,CR,LF,CR,LF 

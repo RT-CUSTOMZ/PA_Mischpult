@@ -1,0 +1,301 @@
+TOUCHMAKRO: TmTouch
+	#MN MnClrReturn2HauptMenu
+	#ZF CHICAGO14
+x=190
+y=170
+	#RR x,0,XMAX,y-10,13
+	#GD x,15,XMAX,15 
+	#ZC x+(XMAX-x)/2,1,"Touch-Demo"
+	#RR 0,y,x+47,239, 13
+	#GD 0,y+15,x+47,y+15
+	#ZC (x+47)/2,y+1,"Touchborder types"
+
+a = 6
+	#ZF GENEVA10
+	#ZL x+a, 20,"- touchcontroller|  onboard"
+	#ZL x+a, 43,"- comfortable / easy|  touch-functions"
+	#ZL x+a, 66,"- free position and size"
+	#ZL x+a, 79,"- switch-, push- and|  radio-buttons"
+	#ZL x+a,102,"- use bitmaps as buttons"
+	#ZL x+a,115,"- bargraph as input"
+	#ZL x+a,128,"- automatic buzzer"
+	#ZL x+a,141,"- automatic invert"
+
+	#AQ 0
+	#BO 1, x-33,0,x-12,160, 0,200, 1,4
+	#BA 1,100
+	#AB 1
+	#BL 2, 0,0,x-40,20, 0,200, 3,10
+	#BA 2,100
+	#AB 2
+
+	#AF GENEVA10
+	#AJ 255,y   , ButCheck, TmSumEin, TmSumAus, "L   Summer"
+	#AJ 255,y+17, ButCheck, TmInvEin, TmInvAus, "L   Inverse"
+	#AP TmSumEin,1
+	#AP TmInvEin,1
+	#AS EIN
+	#AI EIN
+  
+	#AF Font7x12
+	#MN MnMakeTastForm
+	#AE 17
+	#MN MnMakeZifBlock
+	#ZF BIGZIF57
+	#ZV REPLACE
+
+
+;----------------------------------------------------------------------------
+
+TouchMakro: TmSumEin
+	#AS EIN
+TouchMakro: TmSumAus
+	#AS AUS
+
+TouchMakro: TmInvEin
+	#AI EIN
+TouchMakro: TmInvAus
+	#AI AUS
+
+;----------------------------------------------------------------------------
+
+ZIFX = 0
+ZIFY = 76
+
+TouchMakro: TmTouchZif0
+	#ZL ZIFX,ZIFY,'0'
+
+TouchMakro: TmTouchZif1
+	#ZL ZIFX,ZIFY,'1'
+
+TouchMakro: TmTouchZif2
+	#ZL ZIFX,ZIFY,'2'
+
+TouchMakro: TmTouchZif3
+	#ZL ZIFX,ZIFY,'3'
+
+TouchMakro: TmTouchZif4
+	#ZL ZIFX,ZIFY,'4'
+
+TouchMakro: TmTouchZif5
+	#ZL ZIFX,ZIFY,'5'
+
+TouchMakro: TmTouchZif6
+	#ZL ZIFX,ZIFY,'6'
+
+TouchMakro: TmTouchZif7
+	#ZL ZIFX,ZIFY,'7'
+
+TouchMakro: TmTouchZif8
+	#ZL ZIFX,ZIFY,'8'
+
+TouchMakro: TmTouchZif9
+	#ZL ZIFX,ZIFY,'9'
+
+;----------------------------------------------------------------------------
+
+TouchMakro: TmTastForm1
+	#MN MnClrZifBlock
+	#AE 1
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm2
+	#MN MnClrZifBlock
+	#AE 2
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm3
+	#MN MnClrZifBlock
+	#AE 3
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm4
+	#MN MnClrZifBlock
+	#AE 4
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm5
+	#MN MnClrZifBlock
+	#AE 5
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm6
+	#MN MnClrZifBlock
+	#AE 6
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm7
+	#MN MnClrZifBlock
+	#AE 7
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm8
+	#MN MnClrZifBlock
+	#AE 8
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm9
+	#MN MnClrZifBlock
+	#AE 9
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm10
+	#MN MnClrZifBlock
+	#AE 10
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm11
+	#MN MnClrZifBlock
+	#AE 11
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm12
+	#MN MnClrZifBlock
+	#AE 12
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm13
+	#MN MnClrZifBlock
+	#AE 13
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm14
+	#MN MnClrZifBlock
+	#AE 14
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm15
+	#MN MnClrZifBlock
+	#AE 15
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm16
+	#MN MnClrZifBlock
+	#AE 16
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm17
+	#MN MnClrZifBlock
+	#AE 17
+	#MN MnMakeZifBlock
+
+TouchMakro: TmTastForm18
+	#MN MnClrZifBlock
+	#AE 18
+	#MN MnMakeZifBlock
+
+;-------------------------------------------------------------------------------
+
+Makro: MnMakeZifBlock
+	#AF CHICAGO14
+ZBX = 48
+ZBY = 34
+ZBB = 34
+ZBH = ZBB
+ZBA = 4
+	#AT ZBX+0*ZBB, ZBY+0*ZBH, ZBX+1*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif1, 0, "1"	
+	#AT ZBX+1*ZBB, ZBY+0*ZBH, ZBX+2*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif2, 0, "2"	
+	#AT ZBX+2*ZBB, ZBY+0*ZBH, ZBX+3*ZBB-ZBA, ZBY+1*ZBH-ZBA, TmTouchZif3, 0, "3"	
+	
+	#AT ZBX+0*ZBB, ZBY+1*ZBH, ZBX+1*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif4, 0, "4"	
+	#AT ZBX+1*ZBB, ZBY+1*ZBH, ZBX+2*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif5, 0, "5"	
+	#AT ZBX+2*ZBB, ZBY+1*ZBH, ZBX+3*ZBB-ZBA, ZBY+2*ZBH-ZBA, TmTouchZif6, 0, "6"	
+
+	#AT ZBX+0*ZBB, ZBY+2*ZBH, ZBX+1*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif7, 0, "7"	
+	#AT ZBX+1*ZBB, ZBY+2*ZBH, ZBX+2*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif8, 0, "8"	
+	#AT ZBX+2*ZBB, ZBY+2*ZBH, ZBX+3*ZBB-ZBA, ZBY+3*ZBH-ZBA, TmTouchZif9, 0, "9"	
+
+	#AT ZBX+1*ZBB, ZBY+3*ZBH, ZBX+2*ZBB-ZBA, ZBY+4*ZBH-ZBA, TmTouchZif0, 0, "0"	
+
+
+Makro: MnClrZifBlock
+	#AL TmTouchZif0, 0	
+	#AL TmTouchZif1, 0	
+	#AL TmTouchZif2, 0	
+	#AL TmTouchZif3, 0	
+	#AL TmTouchZif4, 0	
+	#AL TmTouchZif5, 0	
+	#AL TmTouchZif6, 0	
+	#AL TmTouchZif7, 0	
+	#AL TmTouchZif8, 0	
+	#AL TmTouchZif9, 0	
+
+
+Makro: MnMakeTastForm
+B=22
+H=B
+A=3
+X=8
+Y=240-H-A-H-4
+N=1
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=8
+Y=Y+H+A
+N=2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,N+48
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10
+X=X+B+A
+N=N+2
+	#AE N
+	#AT X,Y,X+B,Y+H, TmTastForm1+N-1,0,'1',N+48-10

@@ -1,0 +1,57 @@
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_c
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+
+;--- Place Picture ---
+	#UI 18,20, BIKE2		; place picture no. 6 at pixelpostion 10|20
+	#UV 5			; next picture is placed inverse
+	#UI 103, 20, BIKE2	; place same picture but inversed
+	#UB 1
+	#UI 18, 55, BIKE2
+	#UB 2
+	#UI 103, 55, BIKE2
+
+	#ZF ARIAL
+	#ZC 77/2+2,3,"Normal BMP"
+	#ZC 77/2+83,3,"Inverted BMP"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+;-------------------------------------------------------------------------------
+MenueMacro: mcode_c+1
+	#DL		; clear display
+	#AL 0,1	; delete all touch areas
+	#MN BACK	; Back
+	#ZF CHICAGO14
+	#ZC XPIXEL/2,3,"Run an animation:"
+
+	#UV 5				; invert pictures
+	#MD 1,3,Animation_1,Animation_5,3	; run macros 1..6 automatically
+						; MJ = Ping Pong Mode, Pause is 3/10s
+
+;---- Back to main menu ----
+	#MN Animation_5
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+
+Macro: Animation_1
+	#UI 57, 30,HEAD_1
+
+Macro: Animation_2
+	#UI 57, 30,HEAD_2
+
+Macro: Animation_3
+	#UI 57, 30,HEAD_3
+
+Macro: Animation_4
+	#UI 57, 30,HEAD_4
+
+Macro: Animation_5
+	#UI 57, 30,HEAD_5

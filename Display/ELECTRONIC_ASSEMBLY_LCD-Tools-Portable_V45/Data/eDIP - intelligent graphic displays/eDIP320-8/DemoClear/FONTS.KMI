@@ -1,0 +1,34 @@
+;------------------------------------------------------------------------------
+; Fonts einbinden  max. 31 eigene Fonts (FontNr. 1..31)
+
+FONT8x8  = 0		; interner Font, immer vorhanden
+
+FONT4x6  = 1
+FONT6x8  = 2
+FONT7x12 = 3
+
+GENEVA10  = 4
+CHICAGO14 = 5
+SWISS30B  = 6
+BIGZIF57  = 7
+
+PATH: <..\..\FONTS\>
+
+Font: FONT4x6,   <4x6.FXT>
+Font: FONT6x8,   <6x8.FXT>
+Font: FONT7x12,  <7x12.FXT>
+
+Font: GENEVA10,  <GENEVA10.FXT>
+Font: CHICAGO14, <CHICAG14.FXT>
+Font: SWISS30B,  <SWISS30B.FXT>
+Font: BIGZIF57,  <BIGZIF57.FXT>
+
+
+PATH: <.>
+
+FONT_EA = 8
+Font: FONT_EA,  <EA8x16.FXT>
+
+
+
+

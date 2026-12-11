@@ -1,0 +1,331 @@
+KIT320-8   "Touch-Demo V1.0"     ; define KIT, "Projectname" max. 40 character
+
+SIMULATION		; start simulation
+
+;COM1: 115200		; program KIT on COM1 with 115200 Baud
+;USB: "9732-USB"	; use EA 9732-USB serial Converter (only Windows 2000/XP) 
+			; using USB under WIN98/ME search for COM port (Control Panel/Gerätemanager)
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; Charactercodes für Zeichenketten definieren
+
+'€' = 128
+'äöüÄÖÜß' = $84,$94,$81, $8E,$99,$9A, $E1
+
+;------------------------------------------------------------------------------
+; allg. Konstanten definieren
+
+AUS =  0
+EIN =  1
+
+; Verknüpfungsmodi
+SET     = 1
+DELETE  = 2
+INVERS  = 3
+REPLACE = 4
+INVREPL = 5
+
+; Winkel
+W0   = 0
+W90  = 1
+W180 = 2
+W270 = 3
+
+;------------------------------------------------------------------------------
+; interne Fontkonstanten
+
+FONT4x6  = 1
+FONT5x6  = 2
+FONT6x8  = 3
+FONT8x8  = 4
+FONT7x12 = 5
+FONT8x16 = 6
+
+;------------------------------------------------------------------------------
+;Font einbinden
+
+CHICAGO = 7
+MAXZIF = 8
+
+PATH: <..\..\FONTS>
+
+Font: CHICAGO, <CHICAG16.FXT>
+Font: MAXZIF,  <MAXZI240.FXT>
+
+;------------------------------------------------------------------------------
+; eigene Muster einbinden (=monospaced 16x16 Fontdatei)
+
+Pattern: <_PATTERN.FXT>
+
+;------------------------------------------------------------------------------
+; eigene Rahmen/Touchtasten einbinden (=monospaced 24x24 Fontdatei)
+
+Border: <_BORDER.FXT>
+
+;-------------------------------------------------------------------------------
+; Makro Nummern
+
+MAKEZIFBLOCK = 10
+CLRZIFBLOCK  = MAKEZIFBLOCK+1
+
+;-------------------------------------------------------------------------------
+; Touchmakro Nummern
+
+TOUCHZIF0    = 1         ; bis 10
+
+SUMEIN       = 11
+SUMAUS       = 12
+INVEIN       = 13
+INVAUS       = 14
+
+;-------------------------------------------------------------------------------
+; Menümakro Nummern
+
+TASTFORM1    = 1        ; bis 16
+BAR1         = 21	; bis 24
+
+;-------------------------------------------------------------------------------
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN 0
+	
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN 0
+
+WatchdogMakro:		; wird nach einem Fehlerfall ausgeführt
+	#MN 0
+
+;-------------------------------------------------------------------------------
+BarXs = 175
+BarYs = 30
+BarXe = 195
+BarYe = 239
+
+Makro: 0
+	#YA AUS			; Automatische Portabfrage AUS
+	#AQ AUS			; Automatisches Senden von Baränderungen per Touch AUS
+
+	#TN			; Teminalausgaben underdrücken
+	#DL
+
+	#ZF CHICAGO
+	#ZZ 1,1
+	#ZW W0
+	#ZM 0
+	#ZV REPLACE
+	#ZL 210,25,"~blinken @invers"
+	#QZ 4
+	
+	#NF FONT6x8
+	#NY 3
+
+	#BO 1, BarXs,BarYs,BarXe,BarYe, 0,200, 1,4
+	#BA 1,100
+	#AB 1
+
+	#AF CHICAGO
+	#AE 1
+	#AM 234,0,319,17, 0,0,TASTFORM1, "Tastenform|Form 1|Form 2|Form 3|Form 4|Form 5|Form 6|Form 7|Form 8|Form 9|Form 10|Form 11|Form 12|Form 13|Form 14|Form 15|Form 16"
+	#AM 175,0,233,17, 0,0,BAR1, "Bar-Typ|Bar 0-200 mst 4|Bar 0-200 mst 7|Strich 0-200|Strich 1-10"
+
+	#AF FONT6x8
+	#AE 4
+	#AK 200,220,259,239, SUMEIN, SUMAUS, "Summer"
+	#AK 260,220,319,239, INVEIN, INVAUS, "Invers"
+	#AP SUMEIN,1
+	#AP INVEIN,1
+	#AS EIN
+	#AI EIN
+
+	#AF Font8x16
+	#AZ 2,1
+	#AE 6
+	#MN MAKEZIFBLOCK
+
+	#ZF MAXZIF
+
+;-------------------------------------------------------------------------------
+
+Makro: MAKEZIFBLOCK
+ZBX = 200
+ZBY = 50
+ZBB = 39
+ZBH = ZBB
+ZBA = 4
+	#AT ZBX+0*ZBB, ZBY+0*ZBH, ZBX+1*ZBB-ZBA, ZBY+1*ZBH-ZBA, TOUCHZIF0+1, 0, "1"	
+	#AT ZBX+1*ZBB, ZBY+0*ZBH, ZBX+2*ZBB-ZBA, ZBY+1*ZBH-ZBA, TOUCHZIF0+2, 0, "2"	
+	#AT ZBX+2*ZBB, ZBY+0*ZBH, ZBX+3*ZBB-ZBA, ZBY+1*ZBH-ZBA, TOUCHZIF0+3, 0, "3"	
+	
+	#AT ZBX+0*ZBB, ZBY+1*ZBH, ZBX+1*ZBB-ZBA, ZBY+2*ZBH-ZBA, TOUCHZIF0+4, 0, "4"	
+	#AT ZBX+1*ZBB, ZBY+1*ZBH, ZBX+2*ZBB-ZBA, ZBY+2*ZBH-ZBA, TOUCHZIF0+5, 0, "5"	
+	#AT ZBX+2*ZBB, ZBY+1*ZBH, ZBX+3*ZBB-ZBA, ZBY+2*ZBH-ZBA, TOUCHZIF0+6, 0, "6"	
+
+	#AT ZBX+0*ZBB, ZBY+2*ZBH, ZBX+1*ZBB-ZBA, ZBY+3*ZBH-ZBA, TOUCHZIF0+7, 0, "7"	
+	#AT ZBX+1*ZBB, ZBY+2*ZBH, ZBX+2*ZBB-ZBA, ZBY+3*ZBH-ZBA, TOUCHZIF0+8, 0, "8"	
+	#AT ZBX+2*ZBB, ZBY+2*ZBH, ZBX+3*ZBB-ZBA, ZBY+3*ZBH-ZBA, TOUCHZIF0+9, 0, "9"	
+
+	#AT ZBX+1*ZBB, ZBY+3*ZBH, ZBX+2*ZBB-ZBA, ZBY+4*ZBH-ZBA, TOUCHZIF0+0, 0, "0"	
+
+Makro: CLRZIFBLOCK
+	#AL TOUCHZIF0+0, 0	
+	#AL TOUCHZIF0+1, 0	
+	#AL TOUCHZIF0+2, 0	
+	#AL TOUCHZIF0+3, 0	
+	#AL TOUCHZIF0+4, 0	
+	#AL TOUCHZIF0+5, 0	
+	#AL TOUCHZIF0+6, 0	
+	#AL TOUCHZIF0+7, 0	
+	#AL TOUCHZIF0+8, 0	
+	#AL TOUCHZIF0+9, 0	
+
+;----------------------------------------------------------------------------
+
+TouchMakro: SUMEIN
+	#AS EIN
+
+TouchMakro: SUMAUS
+	#AS AUS
+
+TouchMakro: INVEIN
+	#AI EIN
+
+TouchMakro: INVAUS
+	#AI AUS
+
+;----------------------------------------------------------------------------
+
+ZIFX = 0
+ZIFY = 0
+
+TouchMakro: TOUCHZIF0
+  #ZL ZIFX,ZIFY,'0'
+
+TouchMakro: TOUCHZIF0+1
+  #ZL ZIFX,ZIFY,'1'
+
+TouchMakro: TOUCHZIF0+2
+  #ZL ZIFX,ZIFY,'2'
+
+TouchMakro: TOUCHZIF0+3
+  #ZL ZIFX,ZIFY,'3'
+
+TouchMakro: TOUCHZIF0+4
+  #ZL ZIFX,ZIFY,'4'
+
+TouchMakro: TOUCHZIF0+5
+  #ZL ZIFX,ZIFY,'5'
+
+TouchMakro: TOUCHZIF0+6
+  #ZL ZIFX,ZIFY,'6'
+
+TouchMakro: TOUCHZIF0+7
+  #ZL ZIFX,ZIFY,'7'
+
+TouchMakro: TOUCHZIF0+8
+  #ZL ZIFX,ZIFY,'8'
+
+TouchMakro: TOUCHZIF0+9
+  #ZL ZIFX,ZIFY,'9'
+
+;----------------------------------------------------------------------------
+
+MenuMakro: BAR1
+	#BO 1, BarXs,BarYs,BarXe,BarYe, 0,200, 1,4
+	#BA 1,100
+
+MenuMakro: BAR1+1
+	#BO 1, BarXs,BarYs,BarXe,BarYe, 0,200, 1,7
+	#BA 1,100
+
+MenuMakro: BAR1+2
+	#BO 1, BarXs,BarYs,BarXe,BarYe, 0,200, 3,10
+	#BA 1,100
+
+MenuMakro: BAR1+3
+	#BO 1, BarXs,BarYs,BarXe,BarYe, 1, 10, 3,0
+	#BA 1,5
+
+;----------------------------------------------------------------------------
+
+MenuMakro: TASTFORM1
+	#MN CLRZIFBLOCK
+	#AE 1
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+1
+	#MN CLRZIFBLOCK
+	#AE 2
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+2
+	#MN CLRZIFBLOCK
+	#AE 3
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+3
+	#MN CLRZIFBLOCK
+	#AE 4
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+4
+	#MN CLRZIFBLOCK
+	#AE 5
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+5
+	#MN CLRZIFBLOCK
+	#AE 6
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+6
+	#MN CLRZIFBLOCK
+	#AE 7
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+7
+	#MN CLRZIFBLOCK
+	#AE 8
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+8
+	#MN CLRZIFBLOCK
+	#AE 9
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+9
+	#MN CLRZIFBLOCK
+	#AE 10
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+10
+	#MN CLRZIFBLOCK
+	#AE 11
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+11
+	#MN CLRZIFBLOCK
+	#AE 12
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+12
+	#MN CLRZIFBLOCK
+	#AE 13
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+13
+	#MN CLRZIFBLOCK
+	#AE 14
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+14
+	#MN CLRZIFBLOCK
+	#AE 15
+	#MN MAKEZIFBLOCK
+
+MenuMakro: TASTFORM1+15
+	#MN CLRZIFBLOCK
+	#AE 16
+	#MN MAKEZIFBLOCK
+

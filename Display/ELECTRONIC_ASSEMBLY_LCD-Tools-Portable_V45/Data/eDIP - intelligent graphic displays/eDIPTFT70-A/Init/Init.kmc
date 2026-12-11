@@ -1,0 +1,36 @@
+eDIPTFT70-A "init / delivery state" ; define eDIP, "Projectname" max. 32 character
+;brings the display back to ex-works condition with it's standard-fonts 1..8, standard-pattern and standard-border
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200				; program eDIP on COMx with 115200 Baud
+USB: 230400, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 230400 baud
+
+;VERIFY				; verify after program
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\default_constant.kmi>
+include <..\default_font.kmi>
+include <..\default_pattern.kmi>
+include <..\default_border.kmi>
+
+;-------------------------------------------------------------------------------
+
+MnPowerOn = 0
+
+PowerOnMakro:		; wird nach dem Einschalten ausgeführt
+	#MN MnPowerOn
+
+ResetMakro:		; wird nach einem externen Reset ausgeführt
+	#MN MnPowerOn
+
+WatchdogMakro:	; wird nach einem Fehlerfall/Timeout >500ms ausgeführt
+	#MN MnPowerOn
+
+BrownOutMakro:	; wird nach einem Spannungseinbruch <3V ausgeführt
+	#MN MnPowerOn
+
+;-------------------------------------------------------------------------------
+
+Makro: MnPowerOn

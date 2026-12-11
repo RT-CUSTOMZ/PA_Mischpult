@@ -1,0 +1,48 @@
+TmClearDemo  = 254
+TmClearFlash = 255
+
+
+	#AT 0,YMAX-10, 44,YMAX, TmClearDemo,0, "CCLEAR DEMO"
+
+;----------------------------------------------------------------------------------------------
+
+TouchMakro: 254
+	#AL 0,0
+	#DL
+	#ZF SWISS30B
+	#ZV REPLACE
+     	#ZY 15
+	#ZC 160,10, "are you sure ?|this command deletes|the entire FLASH !"
+	#AF SWISS30B
+	#AE 17
+	#AT  30,160,150,230, TmClearFlash,0, "delete|flash"
+	#AT 170,160,290,230, TmHauptmenu,0,  "cancel"
+
+;----------------------------------------------------------------------------------------------
+
+TouchMakro: 255
+	#AL 0,0
+	#DL
+	#ZC XMAX/2,60, "delete Macros ..."
+	#MS AUS
+
+; Aufbau DATEN-FLASH Tabelle
+; $xxxx-$xxxx Danach folgen die eigentlichen Font-, Bild und Makrodaten
+; $0240-$xxxx Hier folgen die dynamisch erzeugten Bild- und Makrotabellen
+;                         Aufbau Bildtabelle:  ADRL,ADRM,ADRH
+;                         Aufbau Makrotabelle: ADRL,ADRM,ADRH, ANZL,ANZM,ANZH
+; $01F0-$023F   80-Byte:  16*5 Byte VON,BIS, ADRL,ADRM,ADRH für 16 Menümakro-Tabellen-Adressen
+; $01A0-$01EF   80-Byte:  16*5 Byte VON,BIS, ADRL,ADRM,ADRH für 16 Touchmakro-Tabellen-Adressen
+; $0150-$019F   80-Byte:  16*5 Byte VON,BIS, ADRL,ADRM,ADRH für 16 Normalmakro-Tabellen-Adressen
+; $0100-$014F   80-Byte:  16*5 Byte VON,BIS, ADRL,ADRM,ADRH für 16 Bild-Tabellen-Adressen
+; $00A0-$00FF   96-Byte:  16*6 Byte ADRL,ADRM,ADRH, ANZL,ANZM,ANZH für  16 System-Makros
+; $0060-$009F   64-Byte: reserviert noch nicht benutzt
+; $0000-$005F   96-Byte:  32*3 Byte ADRL,ADRM,ADRH für 32 Zeichensatz-Anfangsadressen
+
+startadr = $00A0	; alle Makro-Tabellen von $A0-$23F löschen
+endadr   = $023F
+anz      = endadr-startadr+1
+
+	; Makros löschen (auf 0xFF setzen), nach dem Befehl wird automatisch ein PowerOnReset ausgelöst
+	#&D LO(startadr),HI(startadr),0, LO(anz),HI(anz),0, 'C'
+

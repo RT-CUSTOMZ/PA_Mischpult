@@ -1,0 +1,258 @@
+eDIP160-7   "Demo + EA 9777-USB"     ; define eDIP, "Projectname" max. 32 character
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: "eDIP Programmer"	; use EA 9777-USB eDIP Programmer (Windows 7/Vista/XP/2000) 
+
+;VERIFY			; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\default_constant.kmi>	; double click to open
+include <..\default_font.kmi>
+include <..\default_pictures.kmi>
+
+MainMenueTime = 250  ; time to switch back to main menu (-> trade demo)
+
+ARIAL = 8
+CYRILLIC = 9
+
+
+TITEL = 6
+PUZZLE  = 7
+BIKE2 = 8
+BILD3 = 9
+RADIOBUTTON=10
+HEAD_1 = 11
+HEAD_2 = HEAD_1+1
+HEAD_3 = HEAD_1+2
+HEAD_4 = HEAD_1+3
+HEAD_5 = HEAD_1+4
+
+
+YSTARTM = 28
+XSTARTM = 0 
+XMENUE = 160/3
+YMENUE = 20
+XBUTTON = 60
+YBUTTON = 16
+
+MCODE_a = 10
+MCODE_b = MCODE_a + 10
+MCODE_c = MCODE_b + 10
+MCODE_d = MCODE_c + 10
+MCODE_e = MCODE_d + 10
+
+
+FLASH = 100
+GRAY = FLASH+1
+
+ANGLE_a=110
+ANGLE_b=ANGLE_a+1
+
+MnDraw= 120
+TmOr         = MnDraw+1
+TmDelete     = TmOr+1
+TmExor       = TmOr+2
+TmReplace    = TmOr+3
+TmInvRepl    = TmOr+4
+TmNoblink     = TmInvRepl+1
+TmBlinkonoff  = TmNoblink+1
+TmBlinkinvers = TmNoblink+2
+
+DRAW_SAVE=130
+DRAW_RECALL=DRAW_SAVE+1
+
+Animation_1=135
+Animation_2=Animation_1+1
+Animation_3=Animation_2+1
+Animation_4=Animation_3+1
+Animation_5=Animation_4+1
+
+Radiobutton1=140
+Radiobutton2=Radiobutton1+1
+Radiobutton3=Radiobutton2+1
+KEY_a=Radiobutton3+1
+KEY_b=KEY_a+1
+SWITCH_a=KEY_b+1
+SWITCH_b=SWITCH_a+1
+
+TASTATUR1=150
+TASTATUR2=TASTATUR1+1
+TASTATUR3=TASTATUR2+1
+TASTATUR4=TASTATUR3+1
+TASTATUR5=TASTATUR4+1
+TASTATUR6=TASTATUR5+1
+TASTATUR7=TASTATUR6+1
+TASTATUR8=TASTATUR7+1
+TASTATUR9=TASTATUR8+1
+TASTATUR0=TASTATUR9+1
+
+MnBar1  = 170
+MnBar2  = MnBar1+1
+MnBar3  = MnBar1+2
+MnBar4  = MnBar1+3
+MnBar5  = MnBar1+4
+MnBar6  = MnBar1+5
+MnBar7  = MnBar1+6
+MnBar8  = MnBar1+7
+MnBar9  = MnBar1+8
+MnBar10 = MnBar1+9
+MnBar11 = MnBar1+10
+MnBar12 = MnBar1+11
+MnBar13 = MnBar1+12
+MnBar14 = MnBar1+13
+MnBar15 = MnBar1+14
+
+Features=200
+EVAL=209
+
+RETURNMACRO=254
+BACK=255
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+WakeupPinMacro:      ; runs after PowerDown and wakeup when pin13=WUP goes LO
+
+WakeupTouchMacro:    ; runs after PowerDown and wakeup when touching the touchpanel
+
+WakeupI2CMacro:      ; runs after PowerDown and wakeup receiving commands from I2C
+
+;-------------------------------------------------------------------------------
+Path: <..\..\Bitmaps\monochrome>
+Picture: TITEL <eDip160_demo_2.bmp>
+Picture: PUZZLE  <puzzle_160.bmp>
+Picture: BIKE2 <cycling3.bmp>
+Picture: BILD3 <3.bmp>
+Picture: HEAD_1 <Kopf\kopf1.bmp>
+Picture: HEAD_2 <Kopf\kopf2.bmp>
+Picture: HEAD_3 <Kopf\kopf3.bmp>
+Picture: HEAD_4 <Kopf\kopf4.bmp>
+Picture: HEAD_5 <Kopf\kopf5.bmp>
+Picture: RADIOBUTTON <button\Radio60x12_0.bmp>,<button\Radio60x12_1.bmp>
+
+;-------------------------------------------------------------------------------
+!Fonts! 	= "Text|Fonts|Flashing|Angle|Graphic mode"
+!Graphic!	= "Graphic|Demo|Patterns|Drawing"
+!Bitmap!	= "Bitmap|Bitmap|Animation"
+!Touch!	= "Touch|Radiobuttons|Key/Switch|Keyboard"
+!Bargraph!	= "Bargraph|Touch|Demo"
+
+;-------------------------------------------------------------------------------
+WinFont: ARIAL, "Arial",0,0, 32,255, 14
+WinFont: Cyrillic, "Arial",204,0, 32,255, 14
+
+;-------------------------------------------------------------------------------
+Path: <.>
+Include <mcode_a.kmi>
+Include <mcode_b.kmi>
+Include <mcode_c.kmi>
+Include <mcode_d.kmi>
+Include <mcode_e.kmi>
+Include <eval.kmi>
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+
+	#UI 2,0,6			; place logo
+;---- Place background ----
+	#UI 0,YSTARTM+YMENUE,PUZZLE
+	#ZF ARIAL
+	;#ZL 140, 69, "EA"
+	;#ZL 130, 80, "eDIP"
+	;#ZL 120, 91, "160-7"
+
+
+;---- Place menu ----
+	#AE 17
+	#AF GENEVA10
+	#NF FONT6x8
+	#NY 2
+	#NW 0
+	#NT 1
+	#AM XSTARTM+0*XMENUE,YSTARTM,XSTARTM+1*XMENUE-5,YSTARTM+YMENUE,0,0, MCODE_a, 'U', !Fonts!
+	#AM XSTARTM+1*XMENUE-2,YSTARTM,XSTARTM+2*XMENUE+1,YSTARTM+YMENUE,0,0, MCODE_b, 'U', !Graphic!
+	#AM XSTARTM+2*XMENUE+4,YSTARTM,XSTARTM+3*XMENUE,YSTARTM+YMENUE,0,0, MCODE_c, 'U', !Bitmap!
+	
+	#AM XSTARTM+0*XMENUE,103-YMENUE,XSTARTM+1*XMENUE-5,103-YMENUE+YMENUE,0,0, MCODE_d, 'O', !Touch!
+	#AM XSTARTM+1*XMENUE-2,103-YMENUE,XSTARTM+2*XMENUE+1,103-YMENUE+YMENUE,0,0, MCODE_e, 'O', !Bargraph!
+	#AM XSTARTM+2*XMENUE+4,103-YMENUE,XSTARTM+3*XMENUE,103-YMENUE+YMENUE,FEATURES,0,0,'O',"Features"
+
+	#AT XMAX-40,0,XMAX,YSTARTM-3,EVAL,0,"Eval-|Board"
+
+
+
+
+
+;-------------------------------------------------------------------------------
+Macro: BACK
+	#AE 11
+	#AF GENEVA10
+	#AT XMAX-XBUTTON,YMAX-YBUTTON,XMAX,YMAX,BACK,0, "Main Menu"
+
+TouchMacro: Back
+	#DL
+	#AL 0,1
+	#ZV 4
+	#ZB 0
+	#GV 1
+	#GB 0
+	#UV 1
+	#UB 0
+	#DG 0
+	#MZ 1,0
+	#MN MNAutoStart
+
+;-------------------------------------------------------------------------------
+Macro: RETURNMACRO
+	#ZT
+	;#MT BACK
+
+;-------------------------------------------------------------------------------
+TouchMacro: FEATURES
+	#DL
+	#AL 0,1	; delete all touch areas
+	#MN Back
+
+	#ZF GENEVA10
+	x=0
+	ys=3
+	ypitch=11
+	#ZL x,0*ypitch+ys, ">160x104 Pixel (3.3'')"
+	#ZL x,1*ypitch+ys, ">Power supply: +3.3V...+5V"
+	#ZL x,2*ypitch+ys, ">3 Power-down modes(min.25uA)"
+	#ZL x,3*ypitch+ys, ">Interfaces: RS232,SPI,I2C"
+	#ZL x,4*ypitch+ys, ">Analog touch panel"
+	#ZL x,5*ypitch+ys, ">Keys/Switches/Menu"
+	#ZL x,6*ypitch+ys, ">Rectangle, boxes, lines..."
+	#ZL x,7*ypitch+ys, ">Easy programming"
+	#ZL x,8*ypitch+ys, ">Individual fonts"
+
+;---- Back to main menu ----
+	#MG RETURNMACRO,MainMenueTime	; switch back to main menu after a time, (->trade demo)
+					   	; if no Button is pressed
+
+
+
+
+	
+	
+
+	
+

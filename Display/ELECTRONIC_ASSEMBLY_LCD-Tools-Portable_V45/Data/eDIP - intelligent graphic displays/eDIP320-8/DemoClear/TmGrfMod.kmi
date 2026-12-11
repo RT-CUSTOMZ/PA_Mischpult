@@ -1,0 +1,153 @@
+TouchMakro: TmGrfMode
+	#MN MnClrReturn2HauptMenu
+x1=0
+y1=0
+x2=240
+y2=72
+y3=212
+	#RR x1,y1,x2,y2, 13
+	#GD x1,y1+15,x2,y1+15
+	#ZF CHICAGO14
+	#ZV SET
+	#ZC (x2-x1)/2,y1+1,"Graphic- and Blinkmodes"
+x=0
+a=6
+y=19
+	#ZF GENEVA10
+	#ZL x+a,y+0, "- several graphic modes:|  or, delete, exor, replace and inverse replace"
+	#ZL x+a,y+24,"- two blink modes:  on/off and inverse"
+	#ZL x+a,y+38,"- use graphic- blinkmodes for text and bitmaps"
+
+x=x2+10
+	#RR x,y1,XMAX,y2, 13
+	#GD x,y1+15,XMAX,y1+15
+	#ZF CHICAGO14
+	#ZV SET
+	#ZC x+(XMAX-x)/2,y1+1,"Time"
+
+	#AF GENEVA10
+	#AR 3
+x=x+10
+y=20
+	#AJ x,y,ButRadio,TmGMtime3,0, "L   3/10s"
+y=y+18
+	#AJ x,y,ButRadio,TmGMtime5,0, "L   5/10s"
+y=y+18
+	#AJ x,y,ButRadio,TmGMtime7,0, "L   7/10s"
+	#AP TmGMtime7,1
+	#AR 0
+
+
+y=y2+12
+	#RR x1,y,x2,y3, 13
+x=x2
+y=y+8
+h=23
+	#AF GENEVA10
+	#AR 1
+	#AJ x,y,ButRegRight, TmGMor,0,      "L Set"
+y=y+h
+	#AJ x,y,ButRegRight, TmGMdelete,0,  "L Delete"
+y=y+h
+	#AJ x,y,ButRegRight, TmGMexor,0,    "L Inverse"
+y=y+h
+	#AJ x,y,ButRegRight, TmGMreplace,0, "L Replace"
+	#AP TmGMreplace,1
+y=y+h
+	#AJ x,y,ButRegRight, TmGMinvRepl,0, "L Invers Replace"
+x=12
+y=y3
+b=74
+	#AR 2
+	#AJ x,y,ButRegBottom, TmGMnoblink,0,     "no blink"
+x=x+b
+	#AJ x,y,ButRegBottom, TmGMblinkonoff,0,  "blink on/off"
+	#AP TmGMblinkonoff,1
+x=x+b
+	#AJ x,y,ButRegBottom, TmGMblinkinvers,0, "blink invers"
+	#AR 0
+
+x1=12
+b=68
+x2=x1+b
+y1=97
+h=100
+y2=y1+h
+x3=161
+xm=x1+(x2-x1)/2 + 1
+ym=y1+(y2-y1)/2 + 1
+	#RM x1,ym,xm,y2,8
+	#RM xm,y1,x2,ym,1
+	#GR x1,y1,x2,y2
+	#CS x1,y1,x2,y2
+
+	#ZF Font8x8
+	#ZL x2+5,ym-3,"+"
+	#ZC x3-12,ym-3,"="
+
+	#ZF BIGZIF57
+	#ZC x2+(x3-x2)/2-1,ym-29,"3"
+
+	#ZB BLINKONOFF
+	#QZ 0
+	#MT TmGMreplace
+	#QZ 7
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmGMtime3
+	#QZ 0
+	#QZ 3
+
+TouchMakro: TmGMtime5
+	#QZ 0
+	#QZ 5
+
+TouchMakro: TmGMtime7
+	#QZ 0
+	#QZ 7
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmGMor    
+	#ZV SET
+	#MN MnGMdraw
+  
+TouchMakro: TmGMdelete 
+	#ZV DELETE
+	#MN MnGMdraw
+
+TouchMakro: TmGMexor   
+	#ZV INVERS
+	#MN MnGMdraw
+
+TouchMakro: TmGMreplace
+	#ZV REPLACE
+	#MN MnGMdraw
+
+TouchMakro: TmGMinvRepl
+	#ZV INVREPL
+	#MN MnGMdraw
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmGMnoblink
+	#ZB NOBLINK
+	#MN MnGMdraw
+
+TouchMakro: TmGMblinkonoff
+	#ZB BLINKONOFF
+	#MN MnGMdraw
+
+TouchMakro: TmGMblinkinvers 
+	#ZB BLINKINVERS
+	#MN MnGMdraw
+
+;-------------------------------------------------------------------------------------------
+
+Makro: MnGMdraw
+	#CK x3,y1
+	#ZL x3+17,ym-29,"3"
+
+  
+

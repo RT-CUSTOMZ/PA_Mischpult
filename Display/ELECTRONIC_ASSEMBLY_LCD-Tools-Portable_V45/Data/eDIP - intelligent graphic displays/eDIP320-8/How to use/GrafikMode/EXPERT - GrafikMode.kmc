@@ -1,0 +1,177 @@
+eDIP320-8   "Graphic-Blinkmode"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200					; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY					; verify after program
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include pictures
+
+LOGO = 6 ; using constants makes it easier to use
+ButRegRight_big  = 7
+ButRegBottom_big = 8
+PATH: <..\..\..\BITMAPS\monochrome\> ;switch to right folder of pictures
+Picture: LOGO <howtouselogo_230x50.bmp>
+PATH: <..\..\..\BITMAPS\monochrome\button\> ;switch to right folder of pictures
+Picture: ButRegRight_big  <RegisterRight55x15_0.bmp>,<RegisterRight55x15_1.bmp>
+Picture: ButRegBottom_big <RegisterBottom55x15_0.bmp>,<RegisterBottom55x15_1.bmp>
+;-------------------------------------------------------------------------------
+;define constants for normal-macros
+MnDraw = 1
+
+;define constants for touch-macros
+TmNoblink = 1
+TmBlinkonoff = 2
+TmBlinkinvers = 3
+
+
+
+TmOr = 10
+TmDelete = TmOr+1
+TmExor = TmDelete+1
+TmReplace = TmExor+1
+TmInvRepl = TmReplace+1
+
+;-------------------------------------------------------------------------------
+Makro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+x1=20
+y1=PICTURE_H(LOGO)+x1
+x2=XPIXEL-PICTURE_W(ButRegRight_big)-x1 ;calculate end of big bounding box in the middle
+y2=YPIXEL-PICTURE_H(ButRegBottom_big)-x1
+	#RR x1,y1,x2,y2, 13
+	#ZF CHICAGO14
+	#ZV SET
+	#ZC (x2-x1)/2,y1+1,"Graphic- and Blinkmodes" ; display title
+	#GR x1,y1+15,x2,y1+15 ;underline title
+
+x=x2 ;start of touchbuttons on the right
+pitch=3
+y=y1+15+(y2-(y1+15)-5*PICTURE_H(ButRegRight_big)-4*pitch)/2 ; calculate the middle of the bounding box with 5 touchbuttons
+
+	#AF GENEVA10 ; set font for buttons
+	#AR 1 ; start of first radiogroup
+	#AJ x,y,ButRegRight_big, TmOr,0,      "L Set"
+y+=PICTURE_H(ButRegRight_big)+pitch
+	#AJ x,y,ButRegRight_big, TmDelete,0,  "L Delete"
+y+=PICTURE_H(ButRegRight_big)+pitch
+	#AJ x,y,ButRegRight_big, TmExor,0,    "L Inverse"
+y+=PICTURE_H(ButRegRight_big)+pitch
+	#AJ x,y,ButRegRight_big, TmReplace,0, "L Replace"
+	#AP TmReplace,1
+y+=PICTURE_H(ButRegRight_big)+pitch
+	#AJ x,y,ButRegRight_big, TmInvRepl,0, "L Inv. Repl."
+	#AR 0 ; end of group
+
+x=x1+(x2-x1-3*PICTURE_W(ButRegBottom_big)-2*pitch)/2 ; calculate middle of bounding box for 3 bottom touch areas
+y=y2
+	#AR 2
+	#AJ x,y,ButRegBottom_big, TmNoblink,0,     "no blink"
+	#AP TmNoblink,1
+x+=PICTURE_W(ButRegBottom_big)+pitch
+	#AJ x,y,ButRegBottom_big, TmBlinkonoff,0,  "on/off"
+x+=PICTURE_W(ButRegBottom_big)+pitch
+	#AJ x,y,ButRegBottom_big, TmBlinkinvers,0, "blink inv."
+	#AR 0
+
+x_offset=x1
+x1+=14 ; start of first graphic box
+w=52  ; width of graphic box
+x2=x1+w 
+y1+=30 ; start of first graphic box
+h=68
+y2=y1+h
+x3=118+x_offset ; start of second graphic box
+xm=x1+(x2-x1)/2 + 1 ; calculate middle of graphic box
+ym=y1+(y2-y1)/2 + 1
+	#RM x1,ym,xm,y2,8
+	#RM xm,y1,x2,ym,1
+	#GR x1,y1,x2,y2
+	#CS x1,y1,x2,y2 ; save graphic box to clipboard
+
+;place mathematical operators
+	#ZL x2+3,ym-7,"+"
+	#ZC x3-8,ym-7,"="
+
+;place character
+	#ZF BIGZIF57
+	#ZC x2+(x3-x2)/2-3,ym-29,"3"
+
+; call standard macro and place character in the right graphic box
+	#MT TmReplace
+
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmOr    
+  #ZV SET
+  #MN MnDraw
+  
+TouchMakro: TmDelete 
+  #ZV DELETE
+  #MN MnDraw
+
+TouchMakro: TmExor   
+  #ZV INVERS
+  #MN MnDraw
+
+TouchMakro: TmReplace
+  #ZV REPLACE
+  #MN MnDraw
+
+TouchMakro: TmInvRepl
+  #ZV INVREPL
+  #MN MnDraw
+
+;-------------------------------------------------------------------------------------------
+
+TouchMakro: TmNoblink
+  #ZB NOBLINK
+  #MN MnDraw
+
+TouchMakro: TmBlinkonoff
+  #ZB BLINKONOFF
+  #MN MnDraw
+
+TouchMakro: TmBlinkinvers 
+  #ZB BLINKINVERS
+  #MN MnDraw
+
+;-------------------------------------------------------------------------------------------
+
+Makro: MnDraw
+	#CK x3,y1 ; recal first graphic box from clipboard and position it on the right
+	#ZL x3+8,ym-29,"3" ; place character into it
+
+
+

@@ -1,0 +1,115 @@
+eDIP240-7   "Text link mode"     ; define eDIP, "Projectname" max. 32 character
+
+AutoScan: 1 			; autoscan for correct baud rate to connect to eDIP on COM/USB
+
+;COM1: 115200			; program eDIP on COMx with 115200 Baud
+USB: 115200, "eDIP Programmer"	; use EA 9777-USB eDIP Programmer and program eDIP with 115200 baud
+
+;VERIFY				; verify after program
+
+Simulation			; simulate eDIP240-7 on PC
+
+;------------------------------------------------------------------------------
+; load defaults
+
+include <..\..\default_constant.kmi>	; double click to open
+include <..\..\default_font.kmi>
+include <..\..\default_pictures.kmi>
+
+
+;-------------------------------------------------------------------------------
+
+MnAutoStart = 0
+
+PowerOnMacro:		; runs after power-on
+	#MN MnAutoStart
+
+ResetMacro:		; runs after external reset
+	#MN MnAutoStart
+
+WatchdogMacro:	; runs after a crash (>1000ms)
+	#MN MnAutoStart
+
+BrownOutMacro:	; runs when supply voltage drops <3V
+	#MN MnAutoStart
+
+
+;-------------------------------------------------------------------------------
+;include Pictures
+Path: <..\..\..\Bitmaps\monochrome>
+LOGO = 6
+Picture: LOGO <howtouselogo1.bmp>
+
+
+; define font
+ARIAL = 8
+ExportWinFont: 0	; export all following WinFonts as *.fxt and save to the project folder
+ExportOverview: 0	; export all following WinFonts as BMP-File and save to the project folder
+WinFont: ARIAL, "Arial",0,0, 48,58, 58	; doubleclick 'fontname' to edit, only numbers (48-58 --> 0-9)
+
+
+;-------------------------------------------------------------------------------
+Macro: MnAutoStart
+;--- Place ELECTRONIC ASSEMBLY logo ---
+	#TA				; Terminal off
+	#UI (XPIXEL-PICTURE_W(LOGO))/2,0,LOGO			; place logo
+
+;--- Place stripes ---
+xs = 0
+xe = XMAX
+yh = 4
+pitch = 4
+ys=YPIXEL-9*yh-8*pitch
+y=ys
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+y+=yh+pitch
+	#RS xs,y,xe,y+yh	; fill area (all pixels on)
+
+
+
+
+
+	
+;--- Place information ---
+	#ZF GENEVA10			; use font Geneva 10
+					; same as #ZF 4 (see default_font line 10)
+	#ZZ 1,1			; set font zoom factor to 1(x-axses), 1(y-axes) (default)
+	#ZC 20, 45, "Set"			; place text
+	#ZC 65, 45, "Delete"			; place text
+	#ZC 110,45, "Invers"			; place text
+	#ZC 160,45, "Replace"			; place text
+	#ZC 210, 40, "Inverse|Replace"	; place text
+
+	
+	
+
+;--- Text link modes ---
+	#ZF ARIAL		; set text font (Arial see line 42)
+
+	#ZV 1				; text link mode: 1 = set
+	#ZC 20, 68, "8"		; place text in the box
+	#ZV 2				; text link mode: 2 = delete
+	#ZC 65,68,"8"			; place text in the box
+	#ZV 3				; text link mode: 3 = inverse
+	#ZC 110,68, "8"		; place text in the box
+	#ZV 4				; text link mode: 4 = replace
+	#ZC 160,68, "8"		; place text in the box
+	#ZV 5				; text link mode: 5 = inverse replace
+	#ZR 235,68, "8"		; place text in the box
+	
+
+	

@@ -1,0 +1,138 @@
+; specify pictures for piano
+Path<.\Piano\>
+PianoLeft   = 10
+PianoMiddle = PianoLeft + 1
+PianoRight  = PianoLeft + 2
+PianoBlack  = PianoLeft + 3
+Button: PianoLeft   <PianoWhiteLeft.G16>
+Button: PianoMiddle <PianoWhiteMiddle.G16>
+Button: PianoRight  <PianoWhiteRight.G16>
+Button: PianoBlack  <PianoBlack.G16>
+
+;------------------------------------------------------------------------------
+
+TouchMakro: Piano
+	#AL 0,1
+	#A- SNDKEY, 0,255	; no sound play if touch is pressed
+	#DL
+	#MN BACK2
+
+	#ZF TAHOMA
+	#FZ WHITE,TRANSPARENT
+	#ZL 30,50, "Example for new Soundmodule,|enjoy playing!"
+
+!SPACELINES! = "||||||"	; this constant is important, to place text not in the middle of a toucharea (piano is labled at the buttom of each touch field)
+w = BUTTON_W(PianoLeft)
+h = BUTTON_H(PianoLeft)
+x = (XPIXEL - w *14) / 2
+y =  YPIXEL - h-100
+t = PLAY ; constant for touch macro, it's incrementen every time you place button, please refer to the lines where a button is placed
+bt_down_offset=12
+	#AF SWISS30B ; touch label font
+	#FA GREY,BLACK ; touch label color
+	#AO 0,bt_down_offset ; offset for touch strings at button down event
+	#AC PianoLeft,0,1,1				; use left piano button as button picture
+	#AU x+w* 0,y, t++,STOP_PLAY, !SPACELINES!,"CC"	; place button, touchmacro is set with constant t and incremented for next touchbutton
+	#AC PianoMiddle,0,1,1
+	#AU x+w* 1,y, t++,STOP_PLAY, !SPACELINES!,"D"
+	#AC PianoRight,0,1,1
+	#AU x+w* 2,y, t++,STOP_PLAY, !SPACELINES!,"E"
+	#AC PianoLeft,0,1,1
+	#AU x+w* 3,y, t++,STOP_PLAY, !SPACELINES!,"F"
+	#AC PianoMiddle,0,1,1
+	#AU x+w* 4,y, t++,STOP_PLAY, !SPACELINES!,"G"
+	#AU x+w* 5,y, t++,STOP_PLAY, !SPACELINES!,"A"
+	#AC PianoRight,0,1,1
+	#AU x+w* 6,y, t++,STOP_PLAY, !SPACELINES!,"H"
+
+	#AC PianoLeft,0,1,1
+	#AU x+w* 7,y, t++,STOP_PLAY, !SPACELINES!,"c"
+	#AC PianoMiddle,0,1,1
+	#AU x+w* 8,y, t++,STOP_PLAY, !SPACELINES!,"d"
+	#AC PianoRight,0,1,1
+	#AU x+w* 9,y, t++,STOP_PLAY, !SPACELINES!,"e"
+	#AC PianoLeft,0,1,1
+	#AU x+w*10,y, t++,STOP_PLAY, !SPACELINES!,"f"
+	#AC PianoMiddle,0,1,1
+	#AU x+w*11,y, t++,STOP_PLAY, !SPACELINES!,"g"
+	#AU x+w*12,y, t++,STOP_PLAY, !SPACELINES!,"a"
+	#AC PianoRight,0,1,1
+	#AU x+w*13,y, t++,STOP_PLAY, !SPACELINES!,"h"
+
+!SPACELINES! = "|||||"
+x = x + w - BUTTON_W(PianoBlack) / 2
+	#AF CHICAGO14
+	#FA GREY,WHITE
+	#AO 0,2
+	#AC PianoBlack,0,1,1
+	#AU x+w*0,y, t++,STOP_PLAY, !SPACELINES!,"CCIS"
+	#AU x+w*1,y, t++,STOP_PLAY, !SPACELINES!,"DIS"
+	#AU x+w*3,y, t++,STOP_PLAY, !SPACELINES!,"FIS"
+	#AU x+w*4,y, t++,STOP_PLAY, !SPACELINES!,"GIS"
+	#AU x+w*5,y, t++,STOP_PLAY, !SPACELINES!,"AIS"
+
+	#AU x+w* 7,y, t++,STOP_PLAY, !SPACELINES!,"cis"
+	#AU x+w* 8,y, t++,STOP_PLAY, !SPACELINES!,"dis"
+	#AU x+w*10,y, t++,STOP_PLAY, !SPACELINES!,"fis"
+	#AU x+w*11,y, t++,STOP_PLAY, !SPACELINES!,"gis"
+	#AU x+w*12,y, t++,STOP_PLAY, !SPACELINES!,"ais"
+	
+	#MG RETURNMACRO,MainMenueTime
+
+;------------------------------------------------------------------------------
+t=PLAY
+TouchMacro: t++
+	#YT "C" ; play note
+TouchMacro: t++
+	#YT "D"
+TouchMacro: t++
+	#YT "E"
+TouchMacro: t++
+	#YT "F"
+TouchMacro: t++
+	#YT "G"
+TouchMacro: t++
+	#YT "A"
+TouchMacro: t++
+	#YT "H"
+
+TouchMacro: t++
+	#YT "c"
+TouchMacro: t++
+	#YT "d"
+TouchMacro: t++
+	#YT "e"
+TouchMacro: t++
+	#YT "f"
+TouchMacro: t++
+	#YT "g"
+TouchMacro: t++
+	#YT "a"
+TouchMacro: t++
+	#YT "h"
+
+TouchMacro: t++
+	#YT "#C"
+TouchMacro: t++
+	#YT "#D"
+TouchMacro: t++
+	#YT "#F"
+TouchMacro: t++
+	#YT "#G"
+TouchMacro: t++
+	#YT "#A"
+
+TouchMacro: t++
+	#YT "#c"
+TouchMacro: t++
+	#YT "#d"
+TouchMacro: t++
+	#YT "#f"
+TouchMacro: t++
+	#YT "#g"
+TouchMacro: t++
+	#YT "#a"
+
+TouchMacro: STOP_PLAY
+	#YT "" ; stop playing
+
